@@ -1081,7 +1081,7 @@
     }
   },
   "modelDescriptions": {
-    "pianissimo": "Klangs svenska modell, tränad även på dialekter. Snabb även på enkla datorer.",
+    "pianissimo": "Klangs svenska modell, tränad på cirka 50 000 timmar svenskt tal. Snabb även på enkla datorer.",
     "kbSmall": "Kungliga bibliotekets svenska modell. Bra balans mellan träffsäkerhet och fart.",
     "kbBase": "Minst och snabbast, för de svagaste datorerna. Gör fler fel.",
     "kbMedium": "Träffsäkrast av KB-modellerna, men kräver en snabbare dator.",

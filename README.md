@@ -33,7 +33,7 @@ Du väljer en eller flera modeller och byter när du vill. Modellerna laddas ned
 
 | Modell | Språk | Storlek | Passar för |
 | --- | --- | --- | --- |
-| Klang Pianissimo | Svenska | ca 740 MB | Rekommenderas. Snabb och träffsäker, tränad även på dialekter. |
+| Klang Pianissimo | Svenska | ca 740 MB | Rekommenderas. Snabb och träffsäker, tränad på cirka 50 000 timmar svenskt tal. |
 | KB-Whisper Small | Svenska | ca 170 MB | Bra balans för vanliga arbetsdatorer. |
 | KB-Whisper Base | Svenska | ca 55 MB | De svagaste datorerna. Gör fler fel. |
 | KB-Whisper Medium | Svenska | ca 540 MB | Högst träffsäkerhet, kräver en snabbare dator. |

@@ -1081,7 +1081,7 @@
     }
   },
   "modelDescriptions": {
-    "pianissimo": "Klang's Swedish model, trained on dialects too. Fast even on basic computers.",
+    "pianissimo": "Klang's Swedish model, trained on about 50,000 hours of Swedish speech. Fast even on basic computers.",
     "kbSmall": "The National Library of Sweden's Swedish model. Good balance of accuracy and speed.",
     "kbBase": "Smallest and fastest, for the weakest computers. Makes more mistakes.",
     "kbMedium": "The most accurate KB model, but needs a faster computer.",

@@ -20,7 +20,7 @@
     {
       "id": "pianissimo-sv",
       "name": "Klang Pianissimo (svenska)",
-      "description": "Klangs svenska talmodell byggd på Nvidia Parakeet, tränad även på dialekter. Snabb på processorn.",
+      "description": "Klangs svenska talmodell byggd på Nvidia Parakeet, tränad på cirka 50 000 timmar svenskt tal. Snabb på processorn.",
       "repository": "KlangAI/pianissimo-sv-gguf",
       "revision": "3db1f0f9e0e8a26cf367416f5238420728332874",
       "license": "cc-by-4.0",
