@@ -79,3 +79,26 @@ Färdiga filer hamnar i `src-tauri/target/release/bundle/` som `Diktera.app` och
 ## Översättning
 
 Översättningen kräver att Ollama är igång. Startar du Ollama-appen i menyraden behöver du inte göra något mer.
+
+## Git och GitHub
+
+Repot finns på https://github.com/Xiramis/Diktera. Handys original heter `upstream`.
+
+**Ladda upp dina ändringar:**
+
+```bash
+git add -A
+git commit -m "Kort beskrivning av ändringen"
+git push
+```
+
+Varje push till `main` startar ett Windows-bygge. Den färdiga installationsfilen hittar du under **Actions → Bygg Diktera → senaste körningen → Artifacts**.
+
+**Bygga för Mac också:** gå till **Actions → Bygg Diktera → Run workflow**, kryssa i "Bygg även för Mac" och starta.
+
+**Hämta nyheter från Handy (avancerat):**
+
+```bash
+git fetch upstream
+git merge upstream/main
+```
