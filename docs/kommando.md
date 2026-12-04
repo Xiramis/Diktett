@@ -1,4 +1,4 @@
-# Diktera – kommandon
+# Diktett – kommandon
 
 Allt körs i Terminalen på Macen.
 
@@ -41,19 +41,19 @@ bun install
 **Se introduktionen igen.** Raderar bara inställningarna, modellerna ligger kvar. Stäng appen först.
 
 ```bash
-rm ~/Library/Application\ Support/se.diktera.app/settings_store.json
+rm ~/Library/Application\ Support/se.diktett.app/settings_store.json
 ```
 
 **Helt från noll.** Raderar även modeller och historik, så modellerna laddas ned på nytt.
 
 ```bash
-rm -rf ~/Library/Application\ Support/se.diktera.app
+rm -rf ~/Library/Application\ Support/se.diktett.app
 ```
 
 **Öppna appens datamapp i Finder:**
 
 ```bash
-open ~/Library/Application\ Support/se.diktera.app
+open ~/Library/Application\ Support/se.diktett.app
 ```
 
 ## Inne i appen
@@ -74,7 +74,7 @@ bun run check:translations   # kollar att alla språk har alla texter
 bun run tauri build
 ```
 
-Färdiga filer hamnar i `src-tauri/target/release/bundle/` som `Diktera.app` och en `.dmg`. Appen är inte signerad än, så första gången öppnar du den med högerklick → Öppna. Windows-versionen byggs via GitHub.
+Färdiga filer hamnar i `src-tauri/target/release/bundle/` som `Diktett.app` och en `.dmg`. Appen är inte signerad än, så första gången öppnar du den med högerklick → Öppna. Windows-versionen byggs via GitHub.
 
 ## Översättning
 
@@ -82,7 +82,7 @@ Färdiga filer hamnar i `src-tauri/target/release/bundle/` som `Diktera.app` och
 
 ## Git och GitHub
 
-Repot finns på https://github.com/Xiramis/Diktera. Handys original heter `upstream`.
+Repot finns på https://github.com/Xiramis/Diktett. Handys original heter `upstream`.
 
 **Ladda upp dina ändringar:**
 

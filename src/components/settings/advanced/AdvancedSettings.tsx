@@ -10,7 +10,7 @@ import { ClipboardHandlingSetting } from "../ClipboardHandling";
 import { PostProcessingToggle } from "../PostProcessingToggle";
 
 /**
- * Diktera's advanced settings: Handy's, minus what the fork doesn't need
+ * Diktett's advanced settings: Handy's, minus what the fork doesn't need
  * (auto-submit, translation, experimental and engine tuning). Their stored
  * values keep their safe defaults.
  */

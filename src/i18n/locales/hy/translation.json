@@ -27,7 +27,7 @@
     "customModelDescription": "Պաշտոնապես չի աջակցվում",
     "migration": {
       "title": "Ձեր մոդելները թարմացման կարիք ունեն",
-      "description": "Diktera-ն այժմ օգտագործում է ավելի նոր տեսակի մոդելներ։ Տառադարձումը շարունակելու համար ներբեռնեք նոր տարբերակը։ Հին տարբերակները կջնջվեն։",
+      "description": "Diktett-ն այժմ օգտագործում է ավելի նոր տեսակի մոդելներ։ Տառադարձումը շարունակելու համար ներբեռնեք նոր տարբերակը։ Հին տարբերակները կջնջվեն։",
       "replaces": "Փոխարինում է {{name}}-ին",
       "oldFormat": "Հին ձևաչափ",
       "failed": "Ներբեռնումը ձախողվեց",
@@ -64,11 +64,11 @@
     "permissions": {
       "microphone": {
         "name": "Խոսափող",
-        "why": "Որպեսզի Diktera-ն կարողանա լսել ձեզ։ Ձայնը տեքստի է վերածվում հենց այս համակարգչում և երբեք չի վերբեռնվում։"
+        "why": "Որպեսզի Diktett-ն կարողանա լսել ձեզ։ Ձայնը տեքստի է վերածվում հենց այս համակարգչում և երբեք չի վերբեռնվում։"
       },
       "accessibility": {
         "name": "Մատչելիություն",
-        "why": "Որպեսզի ձեր դյուրանցումն աշխատի բոլոր հավելվածներում, և Diktera-ն կարողանա տեքստը մուտքագրել այնտեղ, որտեղ կուրսորն է։"
+        "why": "Որպեսզի ձեր դյուրանցումն աշխատի բոլոր հավելվածներում, և Diktett-ն կարողանա տեքստը մուտքագրել այնտեղ, որտեղ կուրսորն է։"
       },
       "errors": {
         "checkFailed": "Չհաջողվեց ստուգել թույլտվությունները։ Խնդրում ենք կրկին փորձել։",
@@ -82,12 +82,12 @@
       "openSettings": "Բացել կարգավորումները",
       "allowed": "Թույլատրված է",
       "waiting": "Սպասում է",
-      "turnOnMac": "Միացրեք Diktera-ն Համակարգի կարգավորումներում, ապա վերադարձեք այստեղ։",
+      "turnOnMac": "Միացրեք Diktett-ն Համակարգի կարգավորումներում, ապա վերադարձեք այստեղ։",
       "turnOnWindows": "Միացրեք խոսափողից օգտվելու թույլտվությունը Windows-ի Կարգավորումներում, ապա վերադարձեք այստեղ։",
       "hintBoth": "Տվեք երկու թույլտվությունն էլ՝ շարունակելու համար",
       "hintMicrophone": "Թույլ տվեք օգտագործել խոսափողը՝ շարունակելու համար",
       "welcomeBack": "Բարի վերադարձ։ Շարունակում ենք այնտեղից, որտեղ կանգ էիք առել։",
-      "relaunch": "Դրանից հետո դյուրանցումը չի՞ արձագանքում։ <relaunch>Վերագործարկեք Diktera-ն</relaunch>, և կվերադառնաք հենց այստեղ։"
+      "relaunch": "Դրանից հետո դյուրանցումը չի՞ արձագանքում։ <relaunch>Վերագործարկեք Diktett-ն</relaunch>, և կվերադառնաք հենց այստեղ։"
     },
     "shell": {
       "back": "Հետ",
@@ -98,11 +98,11 @@
       "title": "Խոսեք մուտքագրելու փոխարեն՝ ցանկացած հավելվածում",
       "subtitle": "Ընտրեք լեզուները, որոնցով թելադրելու եք",
       "languagesLabel": "Լեզուներ",
-      "noMatch": "«{{query}}»-ին համապատասխանող լեզու չկա։ Diktera-ի մոդելներն ընդգրկում են մոտ 100 լեզու․ մյուսները Կարգավորումներում են։",
+      "noMatch": "«{{query}}»-ին համապատասխանող լեզու չկա։ Diktett-ի մոդելներն ընդգրկում են մոտ 100 լեզու․ մյուսները Կարգավորումներում են։",
       "appLanguage": "Հավելվածի լեզու",
       "menusIn": "Ընտրացանկերը՝ <b>{{language}}</b>",
       "chinese": {
-        "question": "Դուք խոսում եք {{languages}}։ Ո՞ր հիերոգլիֆներով պետք է գրի Diktera-ն։",
+        "question": "Դուք խոսում եք {{languages}}։ Ո՞ր հիերոգլիֆներով պետք է գրի Diktett-ն։",
         "label": "Չինական հիերոգլիֆներ",
         "zh-Hans": "Պարզեցված",
         "zh-Hant": "Թայվան",
@@ -172,7 +172,7 @@
     },
     "try": {
       "title": "Փորձե՜ք",
-      "subtitle": "Diktera-ն անկյունում է՝ ձեզ ուղեկցելու համար",
+      "subtitle": "Diktett-ն անկյունում է՝ ձեզ ուղեկցելու համար",
       "noteLabel": "Նշում",
       "placeholder": "Նոր նշում",
       "hold": "Սեղմած պահեք <keys/> և խոսեք։",
@@ -200,14 +200,14 @@
     },
     "done": {
       "title": "Ամեն ինչ պատրաստ է",
-      "subMac": "Diktera-ն այժմ ձեր ընտրացանկի գոտում է։ Խոսելու համար ցանկացած հավելվածում սեղմած պահեք կամ սեղմեք <keys/>։",
-      "subTray": "Diktera-ն այժմ ձեր համակարգային վահանակում է։ Խոսելու համար ցանկացած հավելվածում սեղմած պահեք կամ սեղմեք <keys/>։",
+      "subMac": "Diktett-ն այժմ ձեր ընտրացանկի գոտում է։ Խոսելու համար ցանկացած հավելվածում սեղմած պահեք կամ սեղմեք <keys/>։",
+      "subTray": "Diktett-ն այժմ ձեր համակարգային վահանակում է։ Խոսելու համար ցանկացած հավելվածում սեղմած պահեք կամ սեղմեք <keys/>։",
       "hint": "Սրանք կարող եք հետագայում փոխել Կարգավորումներում",
       "highFiveLabel": "Տվեք հինգ",
-      "atLogin": "Գործարկել Diktera-ն մուտք գործելիս",
+      "atLogin": "Գործարկել Diktett-ն մուտք գործելիս",
       "finish": "Պատրաստ է",
       "panel": {
-        "name": "Diktera",
+        "name": "Diktett",
         "ready": "Պատրաստ է",
         "languages": "Լեզուներ",
         "model": "Խոսքի մոդել",
@@ -220,9 +220,9 @@
       "tryIt": "Չի՞ աշխատում։ <guide>Linux-ի կարգավորման ուղեցույց</guide>",
       "done": "Այլ հավելվածներում չի՞ աշխատում։ <guide>Linux-ի կարգավորման ուղեցույց</guide>"
     },
-    "diktera": {
+    "diktett": {
       "welcome": {
-        "title": "Speak.\nDiktera writes.",
+        "title": "Speak.\nDiktett writes.",
         "body": "Hold a shortcut and say what you want to write. The text lands where your cursor is, in any app.",
         "private": "Everything happens on your computer. Audio is never sent anywhere.",
         "languagesTitle": "Which languages do you speak?",
@@ -370,7 +370,7 @@
     "general": {
       "title": "Ընդհանուր",
       "shortcut": {
-        "title": "Diktera-ի դյուրանցումներ",
+        "title": "Diktett-ի դյուրանցումներ",
         "description": "Կարգավորեք ստեղնային դյուրանցումները՝ խոսքից տեքստ ձայնագրումը սկսելու համար",
         "loading": "Բեռնվում են դյուրանցումները…",
         "none": "Դյուրանցումներ սահմանված չեն",
@@ -412,7 +412,7 @@
       },
       "preferredLanguages": {
         "title": "Նախընտրելի լեզուներ",
-        "description": "Լեզուները, որոնցով խոսում եք։ Diktera-ն դրանք օգտագործում է մոդելներ առաջարկելու համար։",
+        "description": "Լեզուները, որոնցով խոսում եք։ Diktett-ն դրանք օգտագործում է մոդելներ առաջարկելու համար։",
         "noMatch": "«{{query}}»-ին համապատասխանող լեզու չկա",
         "weak": "Դեռևս ոչ մի մոդել լավ չի ճանաչում {{languages}}։"
       },
@@ -439,17 +439,17 @@
         "fits": "Ձեր լեզուների համար",
         "untested": "Չփորձարկված"
       },
-      "untestedNote": "Diktera-ի հետ չեն փորձարկվել։ Կարող են ավելի դանդաղ լինել կամ ավելի շատ սխալներ թույլ տալ։",
+      "untestedNote": "Diktett-ի հետ չեն փորձարկվել։ Կարող են ավելի դանդաղ լինել կամ ավելի շատ սխալներ թույլ տալ։",
       "untestedHidden_one": "Եվս {{count}} մոդել հարմարեցված չէ թելադրման համար։ Որոնեք՝ այն գտնելու համար։",
       "untestedHidden_other": "Եվս {{count}} մոդել հարմարեցված չէ թելադրման համար։ Որոնեք՝ դրանցից մեկը գտնելու համար։",
-      "emptyYours": "Մոդելներ դեռ չկան։ Ստորև ընտրեք մեկը՝ կներբեռնվի, և Diktera-ն կօգտագործի այն։",
+      "emptyYours": "Մոդելներ դեռ չկան։ Ստորև ընտրեք մեկը՝ կներբեռնվի, և Diktett-ն կօգտագործի այն։",
       "showMore": "Ցույց տալ ևս {{count}}",
       "showFewer": "Ցույց տալ ավելի քիչ",
       "download": "Ներբեռնել և օգտագործել",
       "downloadingThenUse": "{{percent}}%՝ {{total}}-ից, ապա կանցնի դրան",
       "loading": "Բեռնվում է…",
       "deleteAsk": "Ջնջե՞լ {{name}}-ը։ Կազատվի {{size}}։",
-      "deleteAskActive": "Ջնջե՞լ {{name}}-ը։ Diktera-ն չի կարողանա տառադարձել, մինչև մեկ այլ մոդել չընտրեք։",
+      "deleteAskActive": "Ջնջե՞լ {{name}}-ը։ Diktett-ն չի կարողանա տառադարձել, մինչև մեկ այլ մոդել չընտրեք։",
       "cancel": "Չեղարկել",
       "deleteModel": "Ջնջել {{name}}-ը",
       "cancelDownload": "Դադարեցնել {{name}}-ի ներբեռնումը",
@@ -463,14 +463,14 @@
         "marks": "«?» — դեռ չի չափվել։ «—» — չի հասկանում այդ լեզուն։"
       },
       "retiredNotice": {
-        "title": "Հին մոդելներն այլևս չեն աշխատում Diktera-ի հետ",
+        "title": "Հին մոդելներն այլևս չեն աշխատում Diktett-ի հետ",
         "description": "Դրանք ձեր համակարգչում զբաղեցնում են {{size}}։",
         "delete": "Ջնջել մոդելները",
         "deleteFailed": "Որոշ հին մոդելներ չհաջողվեց ջնջել։ Մանրամասների համար ստուգեք մատյանը։"
       },
       "rescan": {
         "label": "Կրկին սկանավորել",
-        "tooltip": "Կրկին սկանավորել՝ Diktera-ից դուրս մոդելների պանակում կամ Hugging Face-ի քեշում ավելացված մոդելները գտնելու համար"
+        "tooltip": "Կրկին սկանավորել՝ Diktett-ից դուրս մոդելների պանակում կամ Hugging Face-ի քեշում ավելացված մոդելները գտնելու համար"
       }
     },
     "languages": {
@@ -540,11 +540,11 @@
       },
       "autostart": {
         "label": "Գործարկել համակարգի հետ",
-        "description": "Ավտոմատ գործարկել Diktera-ն համակարգիչ մուտք գործելիս։"
+        "description": "Ավտոմատ գործարկել Diktett-ն համակարգիչ մուտք գործելիս։"
       },
       "showTrayIcon": {
         "label": "Ցուցադրել համակարգային վահանակի պատկերակը",
-        "description": "Ցուցադրել Diktera-ի պատկերակը համակարգային վահանակում։"
+        "description": "Ցուցադրել Diktett-ի պատկերակը համակարգային վահանակում։"
       },
       "overlay": {
         "style": {
@@ -757,7 +757,7 @@
       "showLess": "Ցույց տալ ավելի քիչ",
       "dropTitle": "Բաց թողեք՝ տառադարձելու համար",
       "dropDescription": "Այն կհայտնվի Պատմությունում։",
-      "off": "History is off. Diktera keeps no recordings or text. Turn it on under General → History and privacy."
+      "off": "History is off. Diktett keeps no recordings or text. Turn it on under General → History and privacy."
     },
     "debug": {
       "title": "Վրիպազերծում",
@@ -782,7 +782,7 @@
       },
       "updateChecks": {
         "label": "Ստուգել թարմացումները",
-        "description": "Ավտոմատ ստուգել Diktera-ի նոր տարբերակների առկայությունը",
+        "description": "Ավտոմատ ստուգել Diktett-ի նոր տարբերակների առկայությունը",
         "lockedDescription": "Անջատված է համակարգի կարգավորմամբ (HANDY_DISABLE_UPDATER)"
       },
       "whatsNewPreview": {
@@ -889,7 +889,7 @@
       },
       "keyboardDiagnostic": {
         "title": "Ստեղնաշարի ախտորոշում",
-        "description": "Ստուգում է՝ արդյոք ստեղնաշարի իրադարձությունները հասնում են Diktera-ին։ Գրանցվում է միայն իրադարձությունների քանակը, և երբեք չի գրանցվում, թե որ ստեղներն եք սեղմում։",
+        "description": "Ստուգում է՝ արդյոք ստեղնաշարի իրադարձությունները հասնում են Diktett-ին։ Գրանցվում է միայն իրադարձությունների քանակը, և երբեք չի գրանցվում, թե որ ստեղներն եք սեղմում։",
         "run": "Գործարկել 10 վայրկյանանոց ախտորոշում",
         "running": "Լսում է… մի քանի անգամ սեղմեք ձեր դյուրանցումը (օր․՝ Option+Space)",
         "secureInputLabel": "Secure Input",
@@ -903,7 +903,7 @@
         "mouse": "Մկնիկ",
         "verdictBlocked": "Secure Input-ն արգելափակում է ստեղների իրադարձությունները — ստեղնային դյուրանցումները չեն կարող աշխատել, մինչև խնդիրը չլուծվի։",
         "verdictSuspicious": "Փոփոխիչ ստեղների իրադարձությունները հասել են, բայց ստեղների իրադարձություններ չկան — ինչ-որ բան արգելափակում է ստեղները, թեև Secure Input-ը հաղորդում է, որ անջատված է։ Խնդրում ենք հայտնել այս մասին GitHub-ում։",
-        "verdictOk": "Ստեղների իրադարձությունները բնականոն կերպով հասնում են Diktera-ին։",
+        "verdictOk": "Ստեղների իրադարձությունները բնականոն կերպով հասնում են Diktett-ին։",
         "verdictNoEvents": "Ոչ մի իրադարձություն չի գրանցվել — թեստի ընթացքում ստեղներ սեղմե՞լ եք։",
         "failed": "Ախտորոշումը ձախողվեց՝ {{error}}"
       }
@@ -912,22 +912,22 @@
       "title": "Ծրագրի մասին",
       "version": {
         "title": "Տարբերակ",
-        "description": "Diktera-ի ընթացիկ տարբերակը"
+        "description": "Diktett-ի ընթացիկ տարբերակը"
       },
       "whatsNewUpdates": {
         "label": "Ցուցադրել նորույթները",
-        "description": "Ցուցադրել թողարկման նշումները Diktera-ի թարմացումից հետո"
+        "description": "Ցուցադրել թողարկման նշումները Diktett-ի թարմացումից հետո"
       },
       "appDataDirectory": {
         "title": "Հավելվածի տվյալների պանակ",
-        "description": "Վայրը, որտեղ Diktera-ն պահում է իր տվյալները"
+        "description": "Վայրը, որտեղ Diktett-ն պահում է իր տվյալները"
       },
       "acknowledgments": {
         "title": "Շնորհակալություններ",
         "handy": {
           "title": "Handy",
-          "description": "Diktera is built on Handy, an open speech-to-text app by CJ Pais.",
-          "details": "Handy is free software under the MIT license. Diktera is an independent fork with its own design and Swedish voice models."
+          "description": "Diktett is built on Handy, an open speech-to-text app by CJ Pais.",
+          "details": "Handy is free software under the MIT license. Diktett is an independent fork with its own design and Swedish voice models."
         },
         "kbWhisper": {
           "title": "KB-Whisper",
@@ -942,7 +942,7 @@
         "ggml": {
           "title": "ggml",
           "description": "Բարձր արտադրողականությամբ թենզորային գրադարան՝ սարքի վրա մեքենայական ուսուցման արտածման համար",
-          "details": "Diktera-ի տեղային խոսքից տեքստ փոխակերպումը կառուցված է transcribe.cpp-ի և ggml-ի վրա։ Շնորհակալություն Գեորգի Գերգանովին և մշակման մասնակիցներին՝ հրաշալի աշխատանքի համար։"
+          "details": "Diktett-ի տեղային խոսքից տեքստ փոխակերպումը կառուցված է transcribe.cpp-ի և ggml-ի վրա։ Շնորհակալություն Գեորգի Գերգանովին և մշակման մասնակիցներին՝ հրաշալի աշխատանքի համար։"
         }
       },
       "privacy": {
@@ -957,7 +957,7 @@
       "title": "History and privacy"
     },
     "words": {
-      "intro": "Add names, terms and abbreviations Diktera should spell right, such as names of systems, places and colleagues."
+      "intro": "Add names, terms and abbreviations Diktett should spell right, such as names of systems, places and colleagues."
     },
     "translation": {
       "title": "Translate into",
@@ -993,7 +993,7 @@
     "portableUpdateBrowseButton": "Բացել GitHub-ի թողարկումները"
   },
   "whatsNew": {
-    "title": "Նորույթներ Diktera v{{version}}-ում"
+    "title": "Նորույթներ Diktett v{{version}}-ում"
   },
   "common": {
     "playbackPosition": "Նվագարկման դիրք",
@@ -1020,7 +1020,7 @@
     "microphoneSilentTitle": "Խոսափողը լուռ է",
     "microphoneSilent": "Ձեր խոսափողից միայն լռություն է ստացվել։ Ստուգեք, որ այն անձայնացված չէ, կամ Կարգավորումներում ընտրեք այլ խոսափող։",
     "recordingFailedTitle": "Ձայնագրումը չսկսվեց",
-    "modelLoadFailed": "Diktera-ն չկարողացավ բեռնել այս մոդելը։ Կրկին փորձեք կամ ընտրեք այլ մոդել։",
+    "modelLoadFailed": "Diktett-ն չկարողացավ բեռնել այս մոդելը։ Կրկին փորձեք կամ ընտրեք այլ մոդել։",
     "modelLoadFailedTitle": "Մոդելը չբեռնվեց",
     "noModelSelected": "Ներբեռնեք կամ ընտրեք մոդել Կարգավորումներ > Մոդելներ բաժնում։",
     "noModelSelectedTitle": "Մոդել ընտրված չէ",
@@ -1028,7 +1028,7 @@
     "pasteFailedTitle": "Տեքստը չտեղադրվեց",
     "pasteFailed": "Տեքստը չհաջողվեց տեղադրել ակտիվ հավելվածում։",
     "pasteBlockedElevatedTitle": "Չի տեղադրվում ադմին հավելվածում",
-    "pasteBlockedElevated": "Ակտիվ հավելվածն աշխատում է ադմինիստրատորի իրավունքներով, ուստի Diktera-ն չի կարող տեքստ տեղադրել դրանում։ Կարող եք պատճենել տառադարձումը Պատմությունից։",
+    "pasteBlockedElevated": "Ակտիվ հավելվածն աշխատում է ադմինիստրատորի իրավունքներով, ուստի Diktett-ն չի կարող տեքստ տեղադրել դրանում։ Կարող եք պատճենել տառադարձումը Պատմությունից։",
     "postProcessFailedTitle": "Տեղադրվեց առանց հետմշակման",
     "postProcessFailed": "Հետմշակումը չավարտվեց, ուստի տառադարձումը տեղադրվեց ինչպես կա։",
     "filePostProcessFailedTitle": "Տառադարձվեց առանց հետմշակման",
@@ -1045,11 +1045,11 @@
   },
   "appLanguage": {
     "title": "Հավելվածի լեզու",
-    "description": "Փոխել Diktera-ի միջերեսի լեզուն"
+    "description": "Փոխել Diktett-ի միջերեսի լեզուն"
   },
   "theme": {
     "title": "Հավելվածի թեմա",
-    "description": "Ընտրեք՝ Diktera-ն հետևի համակարգի թեմային, թե մնա բաց կամ մուգ",
+    "description": "Ընտրեք՝ Diktett-ն հետևի համակարգի թեմային, թե մնա բաց կամ մուգ",
     "options": {
       "system": "Համակարգային",
       "light": "Բաց",

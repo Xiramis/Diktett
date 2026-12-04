@@ -22,7 +22,7 @@ const TARGETS: { code: string; english: string }[] = [
   { code: "so", english: "Somali" },
 ];
 
-/** Marks Diktera's translation prompt; the target's English name follows. */
+/** Marks Diktett's translation prompt; the target's English name follows. */
 const MARKER = "Translate the transcript above into ";
 
 const promptFor = (english: string) =>
@@ -40,10 +40,10 @@ const targetOf = (prompt: string): string | null => {
 };
 
 const OFF = "off";
-const PREVIOUS_KEY = "diktera.translate.previousPrompt";
+const PREVIOUS_KEY = "diktett.translate.previousPrompt";
 
 /**
- * Diktera: translate with the local post-processing model. Picking a target
+ * Diktett: translate with the local post-processing model. Picking a target
  * language writes (or rewrites) one translation prompt and selects it, so the
  * post-processing shortcut dictates in your language and pastes the
  * translation. "Off" goes back to the prompt used before.

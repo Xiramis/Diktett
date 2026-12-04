@@ -41,7 +41,7 @@
 /* Onboarding's scale in px (rem steps land on fractions at a 15px root).
    Names avoid Tailwind's defaults, which Settings still uses. */
 @theme {
-  /* Diktera: Lexend everywhere (bundled, @fontsource-variable/lexend), a
+  /* Diktett: Lexend everywhere (bundled, @fontsource-variable/lexend), a
      typeface designed for easier reading. */
   --font-sans:
     "Lexend Variable", system-ui, -apple-system, "Segoe UI", sans-serif;

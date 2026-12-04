@@ -1,4 +1,4 @@
-# Bidra till Diktera
+# Bidra till Diktett
 
 Tack för att du vill hjälpa till!
 
@@ -8,4 +8,4 @@ Tack för att du vill hjälpa till!
 
 Hur du kommer igång står i [docs/kommando.md](docs/kommando.md) och [BUILD.md](BUILD.md).
 
-Fel som också finns i Handy, programmet Diktera bygger på, kan vara värda att rapportera till [Handy](https://github.com/cjpais/Handy) också.
+Fel som också finns i Handy, programmet Diktett bygger på, kan vara värda att rapportera till [Handy](https://github.com/cjpais/Handy) också.

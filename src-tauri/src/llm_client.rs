@@ -279,7 +279,7 @@ fn shared_client(base_url: &str) -> Result<&'static reqwest::Client, String> {
     Ok(cell.get_or_init(|| client))
 }
 
-/// Diktera: whether the URL points at this computer or the local network:
+/// Diktett: whether the URL points at this computer or the local network:
 /// loopback, private IPv4 ranges, IPv6 unique-local addresses, or a local
 /// hostname suffix. Post-processing refuses anything else, so a transcript can
 /// never be sent to an internet service.
@@ -308,7 +308,7 @@ pub fn is_local_network(url: &str) -> bool {
 fn create_client(provider: &PostProcessProvider, api_key: &str) -> Result<ProviderClient, String> {
     if !is_local_network(&provider.base_url) {
         return Err(
-            "Diktera only sends text to models on this computer or the local network".to_string(),
+            "Diktett only sends text to models on this computer or the local network".to_string(),
         );
     }
     Ok(ProviderClient {

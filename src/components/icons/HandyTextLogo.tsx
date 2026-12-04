@@ -1,9 +1,9 @@
 /**
- * Diktera's logo: the speech-bubble mark in the palette's accent, then the
+ * Diktett's logo: the speech-bubble mark in the palette's accent, then the
  * name. Kept under Handy's component name so callers needn't change.
  */
 /** The product name, a brand mark rather than translatable copy. */
-const APP_NAME = "Diktera";
+const APP_NAME = "Diktett";
 
 const HandyTextLogo = ({
   width,

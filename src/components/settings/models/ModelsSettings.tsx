@@ -50,7 +50,7 @@ const GLOBE = svg(
 );
 
 /**
- * Diktera's voice model page, after the design sketch: one card per model
+ * Diktett's voice model page, after the design sketch: one card per model
  * with what it's good at, the wait, the size and its languages, and plain
  * actions (Download, Use, Remove). Handy's table stays in ModelsTableSettings.
  */
@@ -196,7 +196,7 @@ export const ModelsSettings: React.FC<ModelsSettingsProps> = ({
                   <span className="text-[17px] font-semibold">{m.name}</span>
                   {role && (
                     <span className="rounded-full bg-logo-primary/15 px-[9px] py-[2px] text-[12.5px] font-medium text-accent-ink">
-                      {t(`onboarding.diktera.model.role.${role}`)}
+                      {t(`onboarding.diktett.model.role.${role}`)}
                     </span>
                   )}
                 </div>
@@ -208,7 +208,7 @@ export const ModelsSettings: React.FC<ModelsSettingsProps> = ({
                 <span className="flex flex-wrap gap-x-[16px] gap-y-[4px] text-[13.5px] text-ink-2">
                   {wait != null && (
                     <Fact icon={CLOCK}>
-                      {t("onboarding.diktera.model.wait", {
+                      {t("onboarding.diktett.model.wait", {
                         seconds: Math.max(1, Math.round(wait)),
                       })}
                     </Fact>
@@ -252,7 +252,7 @@ export const ModelsSettings: React.FC<ModelsSettingsProps> = ({
         ))}
       </div>
       <p className="m-0 px-[4px] text-[13px] text-ink-3">
-        {t("onboarding.diktera.model.waitNote")}
+        {t("onboarding.diktett.model.waitNote")}
       </p>
     </div>
   );

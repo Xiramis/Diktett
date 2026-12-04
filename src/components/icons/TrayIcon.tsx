@@ -1,4 +1,4 @@
-/** Diktera's tray icon, matching src-tauri/resources/tray_*.png; uses currentColor like a macOS template image. */
+/** Diktett's tray icon, matching src-tauri/resources/tray_*.png; uses currentColor like a macOS template image. */
 type TrayIconState = "idle" | "recording" | "transcribing";
 
 const BUBBLE =

@@ -27,7 +27,7 @@
     "customModelDescription": "Не се поддържа официално",
     "migration": {
       "title": "Моделите ви се нуждаят от обновяване",
-      "description": "Diktera вече използва по-нов вид модели. Изтеглете новата версия, за да продължите да транскрибирате. Старите версии ще бъдат премахнати.",
+      "description": "Diktett вече използва по-нов вид модели. Изтеглете новата версия, за да продължите да транскрибирате. Старите версии ще бъдат премахнати.",
       "replaces": "Заменя {{name}}",
       "oldFormat": "Стар формат",
       "failed": "Изтеглянето е неуспешно",
@@ -64,11 +64,11 @@
     "permissions": {
       "microphone": {
         "name": "Микрофон",
-        "why": "За да може Diktera да ви чува. Звукът се превръща в текст на този компютър и никога не се качва никъде."
+        "why": "За да може Diktett да ви чува. Звукът се превръща в текст на този компютър и никога не се качва никъде."
       },
       "accessibility": {
         "name": "Достъпност",
-        "why": "За да работи бързият ви клавиш във всяко приложение и Diktera да въвежда текста там, където е курсорът ви."
+        "why": "За да работи бързият ви клавиш във всяко приложение и Diktett да въвежда текста там, където е курсорът ви."
       },
       "errors": {
         "checkFailed": "Проверката на разрешенията не бе успешна. Опитайте отново.",
@@ -82,12 +82,12 @@
       "openSettings": "Отвори настройките",
       "allowed": "Разрешено",
       "waiting": "Изчакване",
-      "turnOnMac": "Включете Diktera в Системни настройки, после се върнете тук.",
+      "turnOnMac": "Включете Diktett в Системни настройки, после се върнете тук.",
       "turnOnWindows": "Включете достъпа до микрофона в Настройки на Windows, после се върнете тук.",
       "hintBoth": "Разрешете и двете, за да продължите",
       "hintMicrophone": "Разрешете микрофона, за да продължите",
       "welcomeBack": "Добре дошли отново. Продължаваме от където спряхте.",
-      "relaunch": "Бързият клавиш не реагира след това? <relaunch>Рестартирайте Diktera</relaunch> и ще се озовете точно тук."
+      "relaunch": "Бързият клавиш не реагира след това? <relaunch>Рестартирайте Diktett</relaunch> и ще се озовете точно тук."
     },
     "shell": {
       "back": "Назад",
@@ -98,11 +98,11 @@
       "title": "Говорете вместо да пишете, във всяко приложение",
       "subtitle": "Изберете езиците, на които ще диктувате",
       "languagesLabel": "Езици",
-      "noMatch": "Няма език, който съвпада с „{{query}}“. Моделите на Diktera покриват около 100 езика; още има в настройките.",
+      "noMatch": "Няма език, който съвпада с „{{query}}“. Моделите на Diktett покриват около 100 езика; още има в настройките.",
       "appLanguage": "Език на приложението",
       "menusIn": "Менюта на <b>{{language}}</b>",
       "chinese": {
-        "question": "Говорите {{languages}}. Кои йероглифи да пише Diktera?",
+        "question": "Говорите {{languages}}. Кои йероглифи да пише Diktett?",
         "label": "Китайски йероглифи",
         "zh-Hans": "Опростени",
         "zh-Hant": "Тайван",
@@ -172,7 +172,7 @@
     },
     "try": {
       "title": "Пробвайте!",
-      "subtitle": "Diktera е в ъгъла, за да ви води стъпка по стъпка",
+      "subtitle": "Diktett е в ъгъла, за да ви води стъпка по стъпка",
       "noteLabel": "Бележка",
       "placeholder": "Нова бележка",
       "hold": "Задръжте <keys/> и говорете.",
@@ -200,14 +200,14 @@
     },
     "done": {
       "title": "Всичко е готово",
-      "subMac": "Diktera вече е в лентата с менюта. Задръжте или натиснете <keys/> във всяко приложение, за да говорите.",
-      "subTray": "Diktera вече е в системната област. Задръжте или натиснете <keys/> във всяко приложение, за да говорите.",
+      "subMac": "Diktett вече е в лентата с менюта. Задръжте или натиснете <keys/> във всяко приложение, за да говорите.",
+      "subTray": "Diktett вече е в системната област. Задръжте или натиснете <keys/> във всяко приложение, за да говорите.",
       "hint": "Можете да промените това по-късно в Настройки",
       "highFiveLabel": "Дай пет",
-      "atLogin": "Стартирай Diktera при влизане в системата",
+      "atLogin": "Стартирай Diktett при влизане в системата",
       "finish": "Готово",
       "panel": {
-        "name": "Diktera",
+        "name": "Diktett",
         "ready": "Готов",
         "languages": "Езици",
         "model": "Модел за реч",
@@ -220,9 +220,9 @@
       "tryIt": "Не работи? <guide>Ръководство за настройка на Linux</guide>",
       "done": "Не работи в други приложения? <guide>Ръководство за настройка на Linux</guide>"
     },
-    "diktera": {
+    "diktett": {
       "welcome": {
-        "title": "Speak.\nDiktera writes.",
+        "title": "Speak.\nDiktett writes.",
         "body": "Hold a shortcut and say what you want to write. The text lands where your cursor is, in any app.",
         "private": "Everything happens on your computer. Audio is never sent anywhere.",
         "languagesTitle": "Which languages do you speak?",
@@ -370,7 +370,7 @@
     "general": {
       "title": "Общи",
       "shortcut": {
-        "title": "Бързи клавиши на Diktera",
+        "title": "Бързи клавиши на Diktett",
         "description": "Настройте клавишни комбинации за стартиране на запис за реч към текст",
         "loading": "Зареждане на бързите клавиши...",
         "none": "Няма настроени бързи клавиши",
@@ -412,7 +412,7 @@
       },
       "preferredLanguages": {
         "title": "Предпочитани езици",
-        "description": "Езиците, на които говорите. Diktera ги използва, за да препоръчва модели.",
+        "description": "Езиците, на които говорите. Diktett ги използва, за да препоръчва модели.",
         "noMatch": "Няма език, който съвпада с „{{query}}“",
         "weak": "Все още няма модел, който разпознава добре {{languages}}."
       },
@@ -439,17 +439,17 @@
         "fits": "За вашите езици",
         "untested": "Нетествани"
       },
-      "untestedNote": "Не са тествани с Diktera. Може да са по-бавни или да правят повече грешки.",
+      "untestedNote": "Не са тествани с Diktett. Може да са по-бавни или да правят повече грешки.",
       "untestedHidden_one": "{{count}} друг модел не е пригоден за диктуване. Потърсете, за да го намерите.",
       "untestedHidden_other": "{{count}} други модела не са пригодени за диктуване. Потърсете, за да намерите някой.",
-      "emptyYours": "Още няма модели. Изберете един по-долу: изтегля се и Diktera го използва.",
+      "emptyYours": "Още няма модели. Изберете един по-долу: изтегля се и Diktett го използва.",
       "showMore": "Покажи още {{count}}",
       "showFewer": "Покажи по-малко",
       "download": "Изтегли и използвай",
       "downloadingThenUse": "{{percent}}% от {{total}}, после превключва",
       "loading": "Зареждане…",
       "deleteAsk": "Да се изтрие ли {{name}}? Освобождава {{size}}.",
-      "deleteAskActive": "Да се изтрие ли {{name}}? Diktera не може да транскрибира, докато не изберете друг.",
+      "deleteAskActive": "Да се изтрие ли {{name}}? Diktett не може да транскрибира, докато не изберете друг.",
       "cancel": "Отказ",
       "deleteModel": "Изтрий {{name}}",
       "cancelDownload": "Спри изтеглянето на {{name}}",
@@ -463,14 +463,14 @@
         "marks": "? още не е измерено. — не разбира този език."
       },
       "retiredNotice": {
-        "title": "Старите модели вече не работят с Diktera",
+        "title": "Старите модели вече не работят с Diktett",
         "description": "Заемат {{size}} на компютъра ви.",
         "delete": "Изтрий моделите",
         "deleteFailed": "Някои стари модели не можаха да бъдат изтрити. Проверете журнала за подробности."
       },
       "rescan": {
         "label": "Сканиране отново",
-        "tooltip": "Сканиране отново за модели, добавени в папката с модели или кеша на Hugging Face извън Diktera"
+        "tooltip": "Сканиране отново за модели, добавени в папката с модели или кеша на Hugging Face извън Diktett"
       }
     },
     "languages": {
@@ -540,11 +540,11 @@
       },
       "autostart": {
         "label": "Стартиране със системата",
-        "description": "Автоматично стартиране на Diktera при влизане в профила ви."
+        "description": "Автоматично стартиране на Diktett при влизане в профила ви."
       },
       "showTrayIcon": {
         "label": "Икона в системната област",
-        "description": "Показване на иконата на Diktera в системната област."
+        "description": "Показване на иконата на Diktett в системната област."
       },
       "overlay": {
         "style": {
@@ -757,7 +757,7 @@
       "showLess": "Покажи по-малко",
       "dropTitle": "Пуснете за транскрибиране",
       "dropDescription": "Ще се появи в Историята.",
-      "off": "History is off. Diktera keeps no recordings or text. Turn it on under General → History and privacy."
+      "off": "History is off. Diktett keeps no recordings or text. Turn it on under General → History and privacy."
     },
     "debug": {
       "title": "Отстраняване",
@@ -782,7 +782,7 @@
       },
       "updateChecks": {
         "label": "Проверка за актуализации",
-        "description": "Автоматична проверка за нови версии на Diktera",
+        "description": "Автоматична проверка за нови версии на Diktett",
         "lockedDescription": "Деактивирано от системната конфигурация (HANDY_DISABLE_UPDATER)"
       },
       "whatsNewPreview": {
@@ -889,7 +889,7 @@
       },
       "keyboardDiagnostic": {
         "title": "Диагностика на клавиатурата",
-        "description": "Проверява дали клавиатурните събития достигат до Diktera. Записва се само броят на събитията — никога кои клавиши натискате.",
+        "description": "Проверява дали клавиатурните събития достигат до Diktett. Записва се само броят на събитията — никога кои клавиши натискате.",
         "run": "Стартиране на 10-секундна диагностика",
         "running": "Слушане… натиснете бързия си клавиш няколко пъти (напр. Option+Space)",
         "secureInputLabel": "Secure Input",
@@ -903,7 +903,7 @@
         "mouse": "Мишка",
         "verdictBlocked": "Secure Input блокира клавишните събития — бързите клавиши с обикновен клавиш не могат да работят, докато това не бъде решено.",
         "verdictSuspicious": "Пристигнаха събития от модификатори, но нито едно клавишно събитие — нещо потиска клавишите, въпреки че Secure Input се отчита като изключен. Моля, съобщете за това в GitHub.",
-        "verdictOk": "Клавишните събития достигат до Diktera нормално.",
+        "verdictOk": "Клавишните събития достигат до Diktett нормално.",
         "verdictNoEvents": "Не са уловени събития — натиснахте ли някакви клавиши по време на теста?",
         "failed": "Диагностиката е неуспешна: {{error}}"
       }
@@ -912,22 +912,22 @@
       "title": "За приложението",
       "version": {
         "title": "Версия",
-        "description": "Текуща версия на Diktera"
+        "description": "Текуща версия на Diktett"
       },
       "whatsNewUpdates": {
         "label": "Показвай новостите",
-        "description": "Показвай бележки към изданието след актуализации на Diktera"
+        "description": "Показвай бележки към изданието след актуализации на Diktett"
       },
       "appDataDirectory": {
         "title": "Папка с данни на приложението",
-        "description": "Мястото, където Diktera съхранява данните си"
+        "description": "Мястото, където Diktett съхранява данните си"
       },
       "acknowledgments": {
         "title": "Благодарности",
         "handy": {
           "title": "Handy",
-          "description": "Diktera is built on Handy, an open speech-to-text app by CJ Pais.",
-          "details": "Handy is free software under the MIT license. Diktera is an independent fork with its own design and Swedish voice models."
+          "description": "Diktett is built on Handy, an open speech-to-text app by CJ Pais.",
+          "details": "Handy is free software under the MIT license. Diktett is an independent fork with its own design and Swedish voice models."
         },
         "kbWhisper": {
           "title": "KB-Whisper",
@@ -942,7 +942,7 @@
         "ggml": {
           "title": "ggml",
           "description": "Високопроизводително изпълнение на автоматичния модел за разпознаване на реч Whisper на OpenAI",
-          "details": "Diktera използва ggml за бързо локално реч-към-текст. Благодарности на Georgi Gerganov и сътрудниците за отличната работа."
+          "details": "Diktett използва ggml за бързо локално реч-към-текст. Благодарности на Georgi Gerganov и сътрудниците за отличната работа."
         }
       },
       "privacy": {
@@ -957,7 +957,7 @@
       "title": "History and privacy"
     },
     "words": {
-      "intro": "Add names, terms and abbreviations Diktera should spell right, such as names of systems, places and colleagues."
+      "intro": "Add names, terms and abbreviations Diktett should spell right, such as names of systems, places and colleagues."
     },
     "translation": {
       "title": "Translate into",
@@ -993,7 +993,7 @@
     "portableUpdateBrowseButton": "Отвори GitHub Releases"
   },
   "whatsNew": {
-    "title": "Ново в Diktera v{{version}}"
+    "title": "Ново в Diktett v{{version}}"
   },
   "common": {
     "playbackPosition": "Позиция на възпроизвеждане",
@@ -1020,7 +1020,7 @@
     "microphoneSilentTitle": "Микрофонът е безмълвен",
     "microphoneSilent": "Микрофонът изпраща само тишина. Проверете дали не е заглушен или изберете друг микрофон от Настройки.",
     "recordingFailedTitle": "Записът не стартира",
-    "modelLoadFailed": "Diktera не можа да зареди този модел. Опитайте отново или изберете друг.",
+    "modelLoadFailed": "Diktett не можа да зареди този модел. Опитайте отново или изберете друг.",
     "modelLoadFailedTitle": "Моделът не се зареди",
     "noModelSelected": "Изтеглете или изберете модел от Настройки > Модели.",
     "noModelSelectedTitle": "Няма избран модел",
@@ -1028,7 +1028,7 @@
     "pasteFailedTitle": "Неуспешно поставяне на текст",
     "pasteFailed": "Текстът не можа да бъде поставен в активното приложение.",
     "pasteBlockedElevatedTitle": "Поставянето е блокирано",
-    "pasteBlockedElevated": "Активното приложение работи като администратор, затова Diktera не може да поставя в него. Можете да копирате транскрипцията от История.",
+    "pasteBlockedElevated": "Активното приложение работи като администратор, затова Diktett не може да поставя в него. Можете да копирате транскрипцията от История.",
     "postProcessFailedTitle": "Поставено без постобработка",
     "postProcessFailed": "Постобработката не завърши, затова транскрипцията беше поставена без промени.",
     "filePostProcessFailedTitle": "Транскрибирано без постобработка",
@@ -1045,11 +1045,11 @@
   },
   "appLanguage": {
     "title": "Език на приложението",
-    "description": "Промяна на езика на интерфейса на Diktera"
+    "description": "Промяна на езика на интерфейса на Diktett"
   },
   "theme": {
     "title": "Тема на приложението",
-    "description": "Изберете дали Diktera да следва системната тема, или да остане светла или тъмна",
+    "description": "Изберете дали Diktett да следва системната тема, или да остане светла или тъмна",
     "options": {
       "system": "Системна",
       "light": "Светла",

@@ -22,7 +22,7 @@ jobs:
       platform: "windows-latest"
       target: "x86_64-pc-windows-msvc"
       build-args: ""
-      asset-prefix: "diktera"
+      asset-prefix: "diktett"
       upload-artifacts: true
       sign-binaries: false
     secrets: inherit

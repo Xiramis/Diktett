@@ -4,12 +4,12 @@ import HandyHand from "../icons/HandyHand";
 interface MascotProps {
   /** Height in px. */
   size: number;
-  /** Kept for Handy's callers; Diktera's mark stays still. */
+  /** Kept for Handy's callers; Diktett's mark stays still. */
   animation?: "wave" | "slap" | null;
 }
 
 /**
- * Diktera's mark in place of Handy's glove mascot: the speech bubble on an
+ * Diktett's mark in place of Handy's glove mascot: the speech bubble on an
  * accent tile, in the active palette.
  */
 export const Mascot: React.FC<MascotProps> = ({ size }) => (

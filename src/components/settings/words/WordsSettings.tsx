@@ -4,7 +4,7 @@ import { SettingsGroup } from "../../ui/SettingsGroup";
 import { CustomWords } from "../CustomWords";
 import { FillerWordRemoval } from "../FillerWordRemoval";
 
-/** Diktera: words the model should get right, and filler words to drop. */
+/** Diktett: words the model should get right, and filler words to drop. */
 export const WordsSettings: React.FC = () => {
   const { t } = useTranslation();
   return (

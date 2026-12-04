@@ -14,7 +14,7 @@ assignees: ""
 
 ## Dator
 
-- **Diktera-version:** <!-- Inställningar → Om -->
+- **Diktett-version:** <!-- Inställningar → Om -->
 - **Operativsystem:** <!-- t.ex. Windows 11 eller macOS 15 -->
 - **Röstmodell:** <!-- t.ex. Klang Pianissimo -->
 

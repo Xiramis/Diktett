@@ -90,10 +90,10 @@ export const Welcome: React.FC<WelcomeProps> = ({ progress, onContinue }) => {
         <div className="flex min-h-0 flex-col justify-center gap-[18px]">
           <HandyTextLogo width={150} className="block" />
           <h1 className="m-0 whitespace-pre-line font-display text-[34px] font-semibold leading-[1.2] tracking-[-0.01em]">
-            {t("onboarding.diktera.welcome.title")}
+            {t("onboarding.diktett.welcome.title")}
           </h1>
           <p className="m-0 text-[16.5px] leading-[1.6] text-ink-2">
-            {t("onboarding.diktera.welcome.body")}
+            {t("onboarding.diktett.welcome.body")}
           </p>
           <div className="flex items-center gap-[10px] rounded-[14px] bg-logo-primary/12 px-[14px] py-[12px] text-[14.5px] leading-[1.4]">
             <svg
@@ -111,16 +111,16 @@ export const Welcome: React.FC<WelcomeProps> = ({ progress, onContinue }) => {
               <rect x="5" y="11" width="14" height="10" rx="2" />
               <path d="M8 11V7a4 4 0 0 1 8 0v4" />
             </svg>
-            {t("onboarding.diktera.welcome.private")}
+            {t("onboarding.diktett.welcome.private")}
           </div>
         </div>
 
         <div className="flex min-h-0 flex-col">
           <p className="mt-[8px] mb-[2px] text-[17px] font-semibold">
-            {t("onboarding.diktera.welcome.languagesTitle")}
+            {t("onboarding.diktett.welcome.languagesTitle")}
           </p>
           <p className="mt-0 mb-[12px] text-[14px] leading-[1.5] text-ink-2">
-            {t("onboarding.diktera.welcome.languagesSub")}
+            {t("onboarding.diktett.welcome.languagesSub")}
           </p>
           <div className="flex min-h-0 w-full flex-1 flex-col overflow-hidden rounded-[18px] border-[1.5px] border-line bg-surface">
             <LanguageSearchField

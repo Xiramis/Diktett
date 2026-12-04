@@ -27,7 +27,7 @@
     "customModelDescription": "非官方支持",
     "migration": {
       "title": "您的模型需要更新",
-      "description": "Diktera 现在使用一种更新的模型类型。请下载新版本以继续转录。旧版本将被移除。",
+      "description": "Diktett 现在使用一种更新的模型类型。请下载新版本以继续转录。旧版本将被移除。",
       "replaces": "替代 {{name}}",
       "oldFormat": "旧格式",
       "failed": "下载失败",
@@ -64,11 +64,11 @@
     "permissions": {
       "microphone": {
         "name": "麦克风",
-        "why": "这样 Diktera 才能听到您说话。音频只在这台电脑上转成文字，绝不会上传。"
+        "why": "这样 Diktett 才能听到您说话。音频只在这台电脑上转成文字，绝不会上传。"
       },
       "accessibility": {
         "name": "辅助功能",
-        "why": "这样快捷键在每个应用中都能使用，Diktera 也能把文字输入到光标所在的位置。"
+        "why": "这样快捷键在每个应用中都能使用，Diktett 也能把文字输入到光标所在的位置。"
       },
       "errors": {
         "checkFailed": "检查权限失败。请重试。",
@@ -82,12 +82,12 @@
       "openSettings": "打开设置",
       "allowed": "已允许",
       "waiting": "等待中",
-      "turnOnMac": "请在“系统设置”中打开 Diktera，然后回到这里。",
+      "turnOnMac": "请在“系统设置”中打开 Diktett，然后回到这里。",
       "turnOnWindows": "请在“Windows 设置”中打开麦克风访问权限，然后回到这里。",
       "hintBoth": "请允许两项权限后继续",
       "hintMicrophone": "请允许使用麦克风后继续",
       "welcomeBack": "欢迎回来，我们接着刚才的步骤继续。",
-      "relaunch": "之后快捷键没有反应？<relaunch>重新启动 Diktera</relaunch>，您会直接回到这里。"
+      "relaunch": "之后快捷键没有反应？<relaunch>重新启动 Diktett</relaunch>，您会直接回到这里。"
     },
     "shell": {
       "back": "返回",
@@ -98,11 +98,11 @@
       "title": "在任何应用中，动口不动手",
       "subtitle": "选择您要用来听写的语言",
       "languagesLabel": "语言",
-      "noMatch": "没有与“{{query}}”匹配的语言。Diktera 的模型涵盖约 100 种语言，更多语言可在设置中找到。",
+      "noMatch": "没有与“{{query}}”匹配的语言。Diktett 的模型涵盖约 100 种语言，更多语言可在设置中找到。",
       "appLanguage": "应用语言",
       "menusIn": "菜单语言：<b>{{language}}</b>",
       "chinese": {
-        "question": "您说{{languages}}。Diktera 应该写哪种汉字？",
+        "question": "您说{{languages}}。Diktett 应该写哪种汉字？",
         "label": "汉字",
         "zh-Hans": "简体",
         "zh-Hant": "台湾繁体",
@@ -172,7 +172,7 @@
     },
     "try": {
       "title": "来试一试吧！",
-      "subtitle": "Diktera 就在角落里，带您一步步体验",
+      "subtitle": "Diktett 就在角落里，带您一步步体验",
       "noteLabel": "备忘录",
       "placeholder": "新备忘录",
       "hold": "按住 <keys/> 并说话。",
@@ -200,14 +200,14 @@
     },
     "done": {
       "title": "一切就绪",
-      "subMac": "Diktera 现在位于菜单栏中。在任何应用里按住或轻按 <keys/> 即可说话。",
-      "subTray": "Diktera 现在位于系统托盘中。在任何应用里按住或轻按 <keys/> 即可说话。",
+      "subMac": "Diktett 现在位于菜单栏中。在任何应用里按住或轻按 <keys/> 即可说话。",
+      "subTray": "Diktett 现在位于系统托盘中。在任何应用里按住或轻按 <keys/> 即可说话。",
       "hint": "这些内容以后可以在“设置”中更改",
       "highFiveLabel": "击掌",
-      "atLogin": "登录时启动 Diktera",
+      "atLogin": "登录时启动 Diktett",
       "finish": "完成",
       "panel": {
-        "name": "Diktera",
+        "name": "Diktett",
         "ready": "已就绪",
         "languages": "语言",
         "model": "语音模型",
@@ -220,9 +220,9 @@
       "tryIt": "不起作用？<guide>Linux 设置指南</guide>",
       "done": "在其他应用中不起作用？<guide>Linux 设置指南</guide>"
     },
-    "diktera": {
+    "diktett": {
       "welcome": {
-        "title": "Speak.\nDiktera writes.",
+        "title": "Speak.\nDiktett writes.",
         "body": "Hold a shortcut and say what you want to write. The text lands where your cursor is, in any app.",
         "private": "Everything happens on your computer. Audio is never sent anywhere.",
         "languagesTitle": "Which languages do you speak?",
@@ -370,7 +370,7 @@
     "general": {
       "title": "通用",
       "shortcut": {
-        "title": "Diktera 快捷键",
+        "title": "Diktett 快捷键",
         "description": "配置启动语音转文字录制的键盘快捷键",
         "loading": "加载快捷键中...",
         "none": "未配置快捷键",
@@ -412,7 +412,7 @@
       },
       "preferredLanguages": {
         "title": "常用语言",
-        "description": "您会说的语言。Diktera 会据此推荐模型。",
+        "description": "您会说的语言。Diktett 会据此推荐模型。",
         "noMatch": "没有与“{{query}}”匹配的语言",
         "weak": "目前还没有模型能很好地识别{{languages}}。"
       },
@@ -439,17 +439,17 @@
         "fits": "适合您的语言",
         "untested": "未测试"
       },
-      "untestedNote": "尚未经过 Diktera 测试，可能更慢或错误更多。",
+      "untestedNote": "尚未经过 Diktett 测试，可能更慢或错误更多。",
       "untestedHidden_one": "另有 {{count}} 个模型未针对听写优化，可通过搜索找到。",
       "untestedHidden_other": "另有 {{count}} 个模型未针对听写优化，可通过搜索找到。",
-      "emptyYours": "还没有模型。请在下方选择一个：它会先下载，然后由 Diktera 使用。",
+      "emptyYours": "还没有模型。请在下方选择一个：它会先下载，然后由 Diktett 使用。",
       "showMore": "再显示 {{count}} 个",
       "showFewer": "收起",
       "download": "下载并使用",
       "downloadingThenUse": "{{percent}}%（共 {{total}}），完成后自动切换",
       "loading": "加载中…",
       "deleteAsk": "删除{{name}}？这将释放 {{size}}。",
-      "deleteAskActive": "删除{{name}}？在您选择其他模型之前，Diktera 无法转录。",
+      "deleteAskActive": "删除{{name}}？在您选择其他模型之前，Diktett 无法转录。",
       "cancel": "取消",
       "deleteModel": "删除{{name}}",
       "cancelDownload": "停止下载{{name}}",
@@ -463,14 +463,14 @@
         "marks": "? 表示尚未测量。— 表示听不懂该语言。"
       },
       "retiredNotice": {
-        "title": "旧模型已无法在 Diktera 中使用",
+        "title": "旧模型已无法在 Diktett 中使用",
         "description": "它们占用了您电脑上 {{size}} 的空间。",
         "delete": "删除模型",
         "deleteFailed": "部分旧模型无法删除。请查看日志了解详情。"
       },
       "rescan": {
         "label": "重新扫描",
-        "tooltip": "重新扫描在 Diktera 之外添加到模型文件夹或 Hugging Face 缓存中的模型"
+        "tooltip": "重新扫描在 Diktett 之外添加到模型文件夹或 Hugging Face 缓存中的模型"
       }
     },
     "languages": {
@@ -540,11 +540,11 @@
       },
       "autostart": {
         "label": "开机启动",
-        "description": "登录计算机时自动启动 Diktera。"
+        "description": "登录计算机时自动启动 Diktett。"
       },
       "showTrayIcon": {
         "label": "显示托盘图标",
-        "description": "在系统托盘中显示 Diktera 图标。"
+        "description": "在系统托盘中显示 Diktett 图标。"
       },
       "overlay": {
         "style": {
@@ -757,7 +757,7 @@
       "showLess": "收起",
       "dropTitle": "拖放到此处进行转录",
       "dropDescription": "它会出现在历史记录中。",
-      "off": "History is off. Diktera keeps no recordings or text. Turn it on under General → History and privacy."
+      "off": "History is off. Diktett keeps no recordings or text. Turn it on under General → History and privacy."
     },
     "debug": {
       "title": "调试",
@@ -782,7 +782,7 @@
       },
       "updateChecks": {
         "label": "检查更新",
-        "description": "自动检查 Diktera 的新版本",
+        "description": "自动检查 Diktett 的新版本",
         "lockedDescription": "已被系统配置禁用 (HANDY_DISABLE_UPDATER)"
       },
       "whatsNewPreview": {
@@ -889,7 +889,7 @@
       },
       "keyboardDiagnostic": {
         "title": "键盘诊断",
-        "description": "检查键盘事件是否能到达 Diktera。仅记录事件数量，绝不记录您按了哪些键。",
+        "description": "检查键盘事件是否能到达 Diktett。仅记录事件数量，绝不记录您按了哪些键。",
         "run": "运行 10 秒诊断",
         "running": "正在监听… 请按几次您的快捷键（例如 Option+Space）",
         "secureInputLabel": "Secure Input",
@@ -903,7 +903,7 @@
         "mouse": "鼠标",
         "verdictBlocked": "Secure Input 正在阻止按键事件——在问题解决前，包含普通按键的快捷键无法工作。",
         "verdictSuspicious": "收到了修饰键事件，但没有按键事件——尽管 Secure Input 报告为已禁用，仍有程序在抑制按键。请在 GitHub 上反馈此问题。",
-        "verdictOk": "按键事件正常到达 Diktera。",
+        "verdictOk": "按键事件正常到达 Diktett。",
         "verdictNoEvents": "未捕获到任何事件——测试期间您按过键吗？",
         "failed": "诊断失败：{{error}}"
       }
@@ -912,22 +912,22 @@
       "title": "关于",
       "version": {
         "title": "版本",
-        "description": "Diktera 的当前版本"
+        "description": "Diktett 的当前版本"
       },
       "whatsNewUpdates": {
         "label": "显示新功能",
-        "description": "Diktera 更新后显示发行说明"
+        "description": "Diktett 更新后显示发行说明"
       },
       "appDataDirectory": {
         "title": "应用数据目录",
-        "description": "Diktera 存储数据的位置"
+        "description": "Diktett 存储数据的位置"
       },
       "acknowledgments": {
         "title": "致谢",
         "handy": {
           "title": "Handy",
-          "description": "Diktera is built on Handy, an open speech-to-text app by CJ Pais.",
-          "details": "Handy is free software under the MIT license. Diktera is an independent fork with its own design and Swedish voice models."
+          "description": "Diktett is built on Handy, an open speech-to-text app by CJ Pais.",
+          "details": "Handy is free software under the MIT license. Diktett is an independent fork with its own design and Swedish voice models."
         },
         "kbWhisper": {
           "title": "KB-Whisper",
@@ -942,7 +942,7 @@
         "ggml": {
           "title": "ggml",
           "description": "OpenAI Whisper 自动语音识别模型的高性能推理",
-          "details": "Diktera 使用 ggml 进行快速的本地语音转文字处理。感谢 Georgi Gerganov 和贡献者们的出色工作。"
+          "details": "Diktett 使用 ggml 进行快速的本地语音转文字处理。感谢 Georgi Gerganov 和贡献者们的出色工作。"
         }
       },
       "privacy": {
@@ -957,7 +957,7 @@
       "title": "History and privacy"
     },
     "words": {
-      "intro": "Add names, terms and abbreviations Diktera should spell right, such as names of systems, places and colleagues."
+      "intro": "Add names, terms and abbreviations Diktett should spell right, such as names of systems, places and colleagues."
     },
     "translation": {
       "title": "Translate into",
@@ -993,7 +993,7 @@
     "portableUpdateBrowseButton": "打开 GitHub Releases"
   },
   "whatsNew": {
-    "title": "Diktera v{{version}} 新功能"
+    "title": "Diktett v{{version}} 新功能"
   },
   "common": {
     "playbackPosition": "播放位置",
@@ -1020,7 +1020,7 @@
     "microphoneSilentTitle": "麦克风没有声音",
     "microphoneSilent": "麦克风只传来了静音。请检查它是否已静音，或在 设置 中选择其他麦克风。",
     "recordingFailedTitle": "录音启动失败",
-    "modelLoadFailed": "Diktera 无法加载此模型。请重试或选择其他模型。",
+    "modelLoadFailed": "Diktett 无法加载此模型。请重试或选择其他模型。",
     "modelLoadFailedTitle": "加载模型失败",
     "noModelSelected": "请在 设置 > 模型 中下载或选择一个模型。",
     "noModelSelectedTitle": "未选择模型",
@@ -1028,7 +1028,7 @@
     "pasteFailedTitle": "粘贴文本失败",
     "pasteFailed": "无法将文本粘贴到当前活动的应用程序中。",
     "pasteBlockedElevatedTitle": "无法粘贴到管理员应用",
-    "pasteBlockedElevated": "当前活动的应用程序以管理员身份运行，因此 Diktera 无法粘贴到其中。可以从历史记录中复制转录内容。",
+    "pasteBlockedElevated": "当前活动的应用程序以管理员身份运行，因此 Diktett 无法粘贴到其中。可以从历史记录中复制转录内容。",
     "postProcessFailedTitle": "已粘贴，未经后处理",
     "postProcessFailed": "后处理未完成，因此按原样粘贴转录内容。",
     "filePostProcessFailedTitle": "已转录，未经后处理",
@@ -1045,11 +1045,11 @@
   },
   "appLanguage": {
     "title": "应用语言",
-    "description": "更改 Diktera 界面的语言"
+    "description": "更改 Diktett 界面的语言"
   },
   "theme": {
     "title": "应用主题",
-    "description": "选择 Diktera 跟随系统主题，还是保持浅色或深色",
+    "description": "选择 Diktett 跟随系统主题，还是保持浅色或深色",
     "options": {
       "system": "跟随系统",
       "light": "浅色",

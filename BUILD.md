@@ -1,6 +1,6 @@
 # Build Instructions
 
-This guide covers how to set up the development environment and build Diktera from source across different platforms.
+This guide covers how to set up the development environment and build Diktett from source across different platforms.
 
 ## Prerequisites
 

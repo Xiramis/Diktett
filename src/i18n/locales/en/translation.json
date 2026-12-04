@@ -27,7 +27,7 @@
     "customModelDescription": "Not officially supported",
     "migration": {
       "title": "Your models need an update",
-      "description": "Diktera now uses a newer kind of model. Download the new version to keep transcribing. Old versions will be removed.",
+      "description": "Diktett now uses a newer kind of model. Download the new version to keep transcribing. Old versions will be removed.",
       "replaces": "Replaces {{name}}",
       "oldFormat": "Old format",
       "failed": "Download failed",
@@ -64,11 +64,11 @@
     "permissions": {
       "microphone": {
         "name": "Microphone",
-        "why": "So Diktera can hear you. Audio is turned into text on this computer and never uploaded."
+        "why": "So Diktett can hear you. Audio is turned into text on this computer and never uploaded."
       },
       "accessibility": {
         "name": "Accessibility",
-        "why": "So your shortcut works in every app, and Diktera can type the text where your cursor is."
+        "why": "So your shortcut works in every app, and Diktett can type the text where your cursor is."
       },
       "errors": {
         "checkFailed": "Failed to check permissions. Please try again.",
@@ -82,12 +82,12 @@
       "openSettings": "Open settings",
       "allowed": "Allowed",
       "waiting": "Waiting",
-      "turnOnMac": "Turn on Diktera in System Settings, then come back here.",
+      "turnOnMac": "Turn on Diktett in System Settings, then come back here.",
       "turnOnWindows": "Turn on microphone access in Windows Settings, then come back here.",
       "hintBoth": "Allow both to continue",
       "hintMicrophone": "Allow the microphone to continue",
       "welcomeBack": "Welcome back. Picking up where you left off.",
-      "relaunch": "Shortcut not responding after this? <relaunch>Relaunch Diktera</relaunch> and you'll land right back here."
+      "relaunch": "Shortcut not responding after this? <relaunch>Relaunch Diktett</relaunch> and you'll land right back here."
     },
     "shell": {
       "back": "Back",
@@ -98,11 +98,11 @@
       "title": "Speak instead of typing, in any app",
       "subtitle": "Pick the languages you will dictate in",
       "languagesLabel": "Languages",
-      "noMatch": "No language matches “{{query}}”. Diktera's models cover about 100 languages; more are in settings.",
+      "noMatch": "No language matches “{{query}}”. Diktett's models cover about 100 languages; more are in settings.",
       "appLanguage": "App language",
       "menusIn": "Menus in <b>{{language}}</b>",
       "chinese": {
-        "question": "You speak {{languages}}. Which characters should Diktera write?",
+        "question": "You speak {{languages}}. Which characters should Diktett write?",
         "label": "Chinese characters",
         "zh-Hans": "Simplified",
         "zh-Hant": "Taiwan",
@@ -172,7 +172,7 @@
     },
     "try": {
       "title": "Give it a try!",
-      "subtitle": "Diktera's in the corner to help walk you through it",
+      "subtitle": "Diktett's in the corner to help walk you through it",
       "noteLabel": "Note",
       "placeholder": "New note",
       "hold": "Hold <keys/> and talk.",
@@ -200,14 +200,14 @@
     },
     "done": {
       "title": "You're all set",
-      "subMac": "Diktera's in your menu bar now. Hold or tap <keys/> in any app to talk.",
-      "subTray": "Diktera's in your system tray now. Hold or tap <keys/> in any app to talk.",
+      "subMac": "Diktett's in your menu bar now. Hold or tap <keys/> in any app to talk.",
+      "subTray": "Diktett's in your system tray now. Hold or tap <keys/> in any app to talk.",
       "hint": "You can change these later in Settings",
       "highFiveLabel": "High five",
-      "atLogin": "Start Diktera when I log in",
+      "atLogin": "Start Diktett when I log in",
       "finish": "Done",
       "panel": {
-        "name": "Diktera",
+        "name": "Diktett",
         "ready": "Ready",
         "languages": "Languages",
         "model": "Speech model",
@@ -220,9 +220,9 @@
       "tryIt": "Not working? <guide>Linux setup guide</guide>",
       "done": "Not working in other apps? <guide>Linux setup guide</guide>"
     },
-    "diktera": {
+    "diktett": {
       "welcome": {
-        "title": "Speak.\nDiktera writes.",
+        "title": "Speak.\nDiktett writes.",
         "body": "Hold a shortcut and say what you want to write. The text lands where your cursor is, in any app.",
         "private": "Everything happens on your computer. Audio is never sent anywhere.",
         "languagesTitle": "Which languages do you speak?",
@@ -370,7 +370,7 @@
     "general": {
       "title": "General",
       "shortcut": {
-        "title": "Diktera Shortcuts",
+        "title": "Diktett Shortcuts",
         "description": "Configure keyboard shortcuts to trigger speech-to-text recording",
         "loading": "Loading shortcuts...",
         "none": "No shortcuts configured",
@@ -412,7 +412,7 @@
       },
       "preferredLanguages": {
         "title": "Preferred Languages",
-        "description": "The languages you speak. Diktera uses them to recommend models.",
+        "description": "The languages you speak. Diktett uses them to recommend models.",
         "noMatch": "No language matches “{{query}}”",
         "weak": "No model recognizes {{languages}} well yet."
       },
@@ -439,17 +439,17 @@
         "fits": "For your languages",
         "untested": "Untested"
       },
-      "untestedNote": "Not tested with Diktera. They may be slower or make more mistakes.",
+      "untestedNote": "Not tested with Diktett. They may be slower or make more mistakes.",
       "untestedHidden_one": "{{count}} more model isn’t tuned for dictation. Search to find it.",
       "untestedHidden_other": "{{count}} more models aren’t tuned for dictation. Search to find one.",
-      "emptyYours": "No models yet. Pick one below: it downloads, then Diktera uses it.",
+      "emptyYours": "No models yet. Pick one below: it downloads, then Diktett uses it.",
       "showMore": "Show {{count}} more",
       "showFewer": "Show fewer",
       "download": "Download and use",
       "downloadingThenUse": "{{percent}}% of {{total}}, then switches",
       "loading": "Loading…",
       "deleteAsk": "Delete {{name}}? It frees {{size}}.",
-      "deleteAskActive": "Delete {{name}}? Diktera can’t transcribe until you pick another.",
+      "deleteAskActive": "Delete {{name}}? Diktett can’t transcribe until you pick another.",
       "cancel": "Cancel",
       "deleteModel": "Delete {{name}}",
       "cancelDownload": "Stop downloading {{name}}",
@@ -463,14 +463,14 @@
         "marks": "? hasn’t been measured yet. — doesn’t hear that language."
       },
       "retiredNotice": {
-        "title": "Old models no longer work with Diktera",
+        "title": "Old models no longer work with Diktett",
         "description": "They're taking up {{size}} on your computer.",
         "delete": "Delete models",
         "deleteFailed": "Some old models couldn't be deleted. Check the log for details."
       },
       "rescan": {
         "label": "Rescan",
-        "tooltip": "Rescan for models added to the models folder or Hugging Face cache outside Diktera"
+        "tooltip": "Rescan for models added to the models folder or Hugging Face cache outside Diktett"
       }
     },
     "languages": {
@@ -540,11 +540,11 @@
       },
       "autostart": {
         "label": "Launch on Startup",
-        "description": "Automatically start Diktera when you log in to your computer."
+        "description": "Automatically start Diktett when you log in to your computer."
       },
       "showTrayIcon": {
         "label": "Show Tray Icon",
-        "description": "Display the Diktera icon in the system tray."
+        "description": "Display the Diktett icon in the system tray."
       },
       "overlay": {
         "style": {
@@ -757,7 +757,7 @@
       "showLess": "Show less",
       "dropTitle": "Drop to transcribe",
       "dropDescription": "It'll show up in History.",
-      "off": "History is off. Diktera keeps no recordings or text. Turn it on under General → History and privacy."
+      "off": "History is off. Diktett keeps no recordings or text. Turn it on under General → History and privacy."
     },
     "debug": {
       "title": "Debug",
@@ -782,7 +782,7 @@
       },
       "updateChecks": {
         "label": "Check for Updates",
-        "description": "Automatically check for new versions of Diktera",
+        "description": "Automatically check for new versions of Diktett",
         "lockedDescription": "Disabled by system configuration (HANDY_DISABLE_UPDATER)"
       },
       "whatsNewPreview": {
@@ -889,7 +889,7 @@
       },
       "keyboardDiagnostic": {
         "title": "Keyboard Diagnostic",
-        "description": "Checks whether keyboard events reach Diktera. Only event counts are recorded — never which keys you press.",
+        "description": "Checks whether keyboard events reach Diktett. Only event counts are recorded — never which keys you press.",
         "run": "Run 10s diagnostic",
         "running": "Listening… press your shortcut a few times (e.g. Option+Space)",
         "secureInputLabel": "Secure Input",
@@ -903,7 +903,7 @@
         "mouse": "Mouse",
         "verdictBlocked": "Secure Input is blocking key events — keyed shortcuts cannot work until it is resolved.",
         "verdictSuspicious": "Modifier events arrived but no key events — something is suppressing keys even though Secure Input reports disabled. Please report this on GitHub.",
-        "verdictOk": "Key events are reaching Diktera normally.",
+        "verdictOk": "Key events are reaching Diktett normally.",
         "verdictNoEvents": "No events captured — did you press any keys during the test?",
         "failed": "Diagnostic failed: {{error}}"
       }
@@ -912,22 +912,22 @@
       "title": "About",
       "version": {
         "title": "Version",
-        "description": "Current version of Diktera"
+        "description": "Current version of Diktett"
       },
       "whatsNewUpdates": {
         "label": "Show What's New",
-        "description": "Show release notes after Diktera updates"
+        "description": "Show release notes after Diktett updates"
       },
       "appDataDirectory": {
         "title": "App Data Directory",
-        "description": "Location where Diktera stores its data"
+        "description": "Location where Diktett stores its data"
       },
       "acknowledgments": {
         "title": "Acknowledgments",
         "handy": {
           "title": "Handy",
-          "description": "Diktera is built on Handy, an open speech-to-text app by CJ Pais.",
-          "details": "Handy is free software under the MIT license. Diktera is an independent fork with its own design and Swedish voice models."
+          "description": "Diktett is built on Handy, an open speech-to-text app by CJ Pais.",
+          "details": "Handy is free software under the MIT license. Diktett is an independent fork with its own design and Swedish voice models."
         },
         "kbWhisper": {
           "title": "KB-Whisper",
@@ -957,7 +957,7 @@
       "title": "History and privacy"
     },
     "words": {
-      "intro": "Add names, terms and abbreviations Diktera should spell right, such as names of systems, places and colleagues."
+      "intro": "Add names, terms and abbreviations Diktett should spell right, such as names of systems, places and colleagues."
     },
     "translation": {
       "title": "Translate into",
@@ -993,7 +993,7 @@
     "portableUpdateBrowseButton": "Open GitHub Releases"
   },
   "whatsNew": {
-    "title": "New in Diktera v{{version}}"
+    "title": "New in Diktett v{{version}}"
   },
   "common": {
     "playbackPosition": "Playback position",
@@ -1020,7 +1020,7 @@
     "microphoneSilentTitle": "Microphone Is Silent",
     "microphoneSilent": "Your microphone sent only silence. Check that it isn't muted, or choose a different microphone in Settings.",
     "recordingFailedTitle": "Failed to Start Recording",
-    "modelLoadFailed": "Diktera couldn't load this model. Try again or choose a different one.",
+    "modelLoadFailed": "Diktett couldn't load this model. Try again or choose a different one.",
     "modelLoadFailedTitle": "Failed to Load Model",
     "noModelSelected": "Download or select a model in Settings > Models.",
     "noModelSelectedTitle": "No Model Selected",
@@ -1028,7 +1028,7 @@
     "pasteFailedTitle": "Failed to Paste Text",
     "pasteFailed": "Text could not be pasted into the active application.",
     "pasteBlockedElevatedTitle": "Can't Paste into Admin Apps",
-    "pasteBlockedElevated": "The active application is running as administrator, so Diktera can't paste into it. You can copy the transcript from History.",
+    "pasteBlockedElevated": "The active application is running as administrator, so Diktett can't paste into it. You can copy the transcript from History.",
     "postProcessFailedTitle": "Pasted Without Post-Processing",
     "postProcessFailed": "Post Process didn't finish, so the transcript was pasted as is.",
     "filePostProcessFailedTitle": "Transcribed Without Post-Processing",
@@ -1045,11 +1045,11 @@
   },
   "appLanguage": {
     "title": "Application Language",
-    "description": "Change the language of the Diktera interface"
+    "description": "Change the language of the Diktett interface"
   },
   "theme": {
     "title": "Application Theme",
-    "description": "Choose whether Diktera follows your system theme or stays light or dark",
+    "description": "Choose whether Diktett follows your system theme or stays light or dark",
     "options": {
       "system": "System",
       "light": "Light",

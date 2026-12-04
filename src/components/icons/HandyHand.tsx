@@ -1,5 +1,5 @@
 /**
- * Diktera's mark (a speech bubble with a text cursor), drawn in the current
+ * Diktett's mark (a speech bubble with a text cursor), drawn in the current
  * text color. Kept under Handy's component name so callers needn't change.
  */
 const HandyHand = ({

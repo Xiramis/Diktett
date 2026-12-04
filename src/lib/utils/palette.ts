@@ -1,7 +1,7 @@
 import { emit } from "@tauri-apps/api/event";
 
 /**
- * Diktera's color palettes, orthogonal to the light/dark `theme` setting:
+ * Diktett's color palettes, orthogonal to the light/dark `theme` setting:
  *  - `barnsten` (warm orange, the default: no attribute)
  *  - `lagun` (turquoise-blue: `data-palette="lagun"` on the document root)
  *
@@ -12,7 +12,7 @@ export type Palette = "barnsten" | "lagun";
 
 export const PALETTE_OPTIONS: Palette[] = ["barnsten", "lagun"];
 
-const STORAGE_KEY = "diktera.palette";
+const STORAGE_KEY = "diktett.palette";
 export const PALETTE_EVENT = "palette-changed";
 
 const isPalette = (value: unknown): value is Palette =>

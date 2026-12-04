@@ -86,7 +86,7 @@ const Check = () => (
 );
 
 /**
- * Diktera's model step, after the design sketch: a few plain cards that say
+ * Diktett's model step, after the design sketch: a few plain cards that say
  * what each model is good at, how long you wait and how big it is, then
  * "More models" for the rest. Replaces Handy's grade table.
  */
@@ -126,7 +126,7 @@ export const Model: React.FC<ModelProps> = ({
     const s = grading.wait(m);
     return s == null
       ? null
-      : t("onboarding.diktera.model.wait", {
+      : t("onboarding.diktett.model.wait", {
           seconds: Math.max(1, Math.round(s)),
         });
   };
@@ -135,7 +135,7 @@ export const Model: React.FC<ModelProps> = ({
     <OnboardingShell
       progress={progress}
       onBack={onBack}
-      hint={t("onboarding.diktera.model.waitNote")}
+      hint={t("onboarding.diktett.model.waitNote")}
       primary={
         <Button
           variant="primary"
@@ -145,20 +145,20 @@ export const Model: React.FC<ModelProps> = ({
         >
           {selectedInfo?.is_downloaded
             ? t("onboarding.shell.continue")
-            : t("onboarding.diktera.model.download")}
+            : t("onboarding.diktett.model.download")}
         </Button>
       }
     >
       <div className="flex h-full min-h-0 flex-col px-[28px] pt-[4px]">
         <h1 className="m-0 font-display text-[28px] font-semibold leading-[1.2] tracking-[-0.01em]">
-          {t("onboarding.diktera.model.title")}
+          {t("onboarding.diktett.model.title")}
         </h1>
         <p className="mt-[6px] mb-[18px] text-[16px] leading-[1.5] text-ink-2">
-          {t("onboarding.diktera.model.subtitle")}
+          {t("onboarding.diktett.model.subtitle")}
         </p>
         <div
           role="radiogroup"
-          aria-label={t("onboarding.diktera.model.title")}
+          aria-label={t("onboarding.diktett.model.title")}
           className="-mx-[6px] grid min-h-0 flex-1 grid-cols-2 content-start gap-[14px] overflow-y-auto px-[6px] pb-[12px]"
         >
           {visible.map((m) => {
@@ -184,12 +184,12 @@ export const Model: React.FC<ModelProps> = ({
                   <span className="flex flex-wrap gap-[6px]">
                     {role && (
                       <span className="rounded-full bg-logo-primary/15 px-[10px] py-[3px] text-[12.5px] font-medium text-accent-ink">
-                        {t(`onboarding.diktera.model.role.${role}`)}
+                        {t(`onboarding.diktett.model.role.${role}`)}
                       </span>
                     )}
                     {info?.is_downloaded && (
                       <span className="rounded-full bg-moss-wash px-[10px] py-[3px] text-[12.5px] font-medium text-moss">
-                        {t("onboarding.diktera.model.downloaded")}
+                        {t("onboarding.diktett.model.downloaded")}
                       </span>
                     )}
                   </span>
@@ -245,7 +245,7 @@ export const Model: React.FC<ModelProps> = ({
               onClick={() => setShowAll(true)}
               className="col-span-2 cursor-pointer justify-self-start rounded-full px-[12px] py-[8px] text-[15px] font-medium text-accent-ink hover:bg-logo-primary/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-logo-primary"
             >
-              {t("onboarding.diktera.model.more", { count: hidden })}
+              {t("onboarding.diktett.model.more", { count: hidden })}
             </button>
           )}
         </div>

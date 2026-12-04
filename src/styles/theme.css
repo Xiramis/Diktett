@@ -1,4 +1,4 @@
-/* Diktera colors (fork of Handy): every color the app uses comes from here.
+/* Diktett colors (fork of Handy): every color the app uses comes from here.
  * Two palettes the user picks between, each with light and dark: Bärnsten
  * (warm orange, the default, values in :root) and Lagun (turquoise-blue,
  * `:root[data-palette="lagun"]` at the end). logo-primary is the bright accent
@@ -29,7 +29,7 @@
   --dark-color-logo-primary: #ee8a4e;
   --dark-color-tint: #5a3a22;
 
-  /* Diktera: card surface, and accent-colored text that passes 4.5:1 on the
+  /* Diktett: card surface, and accent-colored text that passes 4.5:1 on the
      background in each mode. */
   --light-color-surface: #ffffff;
   --dark-color-surface: color-mix(in srgb, #ffffff 6%, var(--dark-color-background));

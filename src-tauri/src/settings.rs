@@ -221,7 +221,7 @@ pub enum AutoSubmitKey {
 #[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq, Type)]
 #[serde(rename_all = "snake_case")]
 pub enum RecordingRetentionPeriod {
-    /// Diktera: keep no history at all. No recording is written to disk and
+    /// Diktett: keep no history at all. No recording is written to disk and
     /// no transcript is stored; starred entries and transcribed files stay.
     Off,
     Never,
@@ -502,7 +502,7 @@ pub struct AppSettings {
     pub post_process_selected_prompt_id: Option<String>,
     #[serde(default)]
     pub mute_while_recording: bool,
-    /// Diktera: on by default, so consecutive dictations don't run together.
+    /// Diktett: on by default, so consecutive dictations don't run together.
     #[serde(default = "default_append_trailing_space")]
     pub append_trailing_space: bool,
     #[serde(default = "default_app_language")]
@@ -613,7 +613,7 @@ fn default_update_checks_enabled() -> bool {
 }
 
 fn default_show_whats_new_on_update() -> bool {
-    // Diktera has no release notes of its own yet.
+    // Diktett has no release notes of its own yet.
     false
 }
 
@@ -704,7 +704,7 @@ fn default_append_trailing_space() -> bool {
 }
 
 fn default_recording_retention_period() -> RecordingRetentionPeriod {
-    // Diktera: nothing is stored unless the user turns history on.
+    // Diktett: nothing is stored unless the user turns history on.
     RecordingRetentionPeriod::Off
 }
 
@@ -735,11 +735,11 @@ fn default_show_tray_icon() -> bool {
 }
 
 fn default_post_process_provider_id() -> String {
-    // Diktera: post-processing only ever talks to a local model.
+    // Diktett: post-processing only ever talks to a local model.
     "custom".to_string()
 }
 
-/// Diktera keeps only post-processing providers that run on this computer or
+/// Diktett keeps only post-processing providers that run on this computer or
 /// the local network: Apple Intelligence (on-device) and the custom provider,
 /// whose address `llm_client` restricts to local hosts. Handy's cloud
 /// providers are dropped, so transcripts never leave the organisation.
@@ -909,7 +909,7 @@ fn default_typing_tool() -> TypingTool {
 
 fn ensure_post_process_defaults(settings: &mut AppSettings) -> bool {
     let mut changed = false;
-    // Diktera: drop any cloud provider (and its key) an older settings file has.
+    // Diktett: drop any cloud provider (and its key) an older settings file has.
     let before = settings.post_process_providers.len();
     settings
         .post_process_providers
@@ -1508,15 +1508,15 @@ fn self_update_possible() -> bool {
 /// `HANDY_DISABLE_UPDATER` is set — e.g. by the Nix package, since self-update
 /// can't work against an immutable /nix/store install — or when this build
 /// cannot install its own update (see `linux_self_update_possible`).
-/// Diktera has no update server yet. Handy's would replace this fork with
-/// Handy, so self-update stays off until Diktera publishes its own releases.
-const DIKTERA_UPDATER_ENABLED: bool = false;
+/// Diktett has no update server yet. Handy's would replace this fork with
+/// Handy, so self-update stays off until Diktett publishes its own releases.
+const DIKTETT_UPDATER_ENABLED: bool = false;
 
 pub fn update_checks_forced_disabled() -> bool {
     use std::sync::OnceLock;
     static IS_UPDATER_DISABLED: OnceLock<bool> = OnceLock::new();
     *IS_UPDATER_DISABLED.get_or_init(|| {
-        !DIKTERA_UPDATER_ENABLED
+        !DIKTETT_UPDATER_ENABLED
             || utils::env_flag_enabled("HANDY_DISABLE_UPDATER")
             || !self_update_possible()
     })
@@ -2148,7 +2148,7 @@ mod tests {
 
     #[test]
     fn post_process_defaults_keep_only_local_providers() {
-        // Diktera: cloud providers from an older settings file are dropped,
+        // Diktett: cloud providers from an older settings file are dropped,
         // the custom provider's chosen format is kept.
         let mut settings = get_default_settings();
         settings.post_process_providers.push(PostProcessProvider {

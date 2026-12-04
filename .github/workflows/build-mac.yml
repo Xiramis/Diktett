@@ -20,7 +20,7 @@ jobs:
       platform: "macos-26"
       target: "aarch64-apple-darwin"
       build-args: "--target aarch64-apple-darwin"
-      asset-prefix: "diktera"
+      asset-prefix: "diktett"
       upload-artifacts: true
       sign-binaries: false
     secrets: inherit

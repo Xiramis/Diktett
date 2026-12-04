@@ -51,7 +51,7 @@ export const useModelText = (spoken: string[]) => {
         label:
           m.languages.length === 1
             ? name(m.languages[0], false)
-            : t("onboarding.diktera.model.languages", {
+            : t("onboarding.diktett.model.languages", {
                 count: m.languages.length,
               }),
       };
@@ -62,13 +62,13 @@ export const useModelText = (spoken: string[]) => {
         kind: "all",
         label:
           spoken.length > 3
-            ? t("onboarding.diktera.model.allYours")
+            ? t("onboarding.diktett.model.allYours")
             : spoken.map((l, i) => name(l, i > 0)).join(" + "),
       };
     }
     return {
       kind: "some",
-      label: t("onboarding.diktera.model.only", {
+      label: t("onboarding.diktett.model.only", {
         languages: heard.map((l) => name(l, true)).join(" + "),
       }),
     };

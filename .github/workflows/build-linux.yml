@@ -27,7 +27,7 @@ jobs:
       platform: ${{ matrix.platform }}
       target: "x86_64-unknown-linux-gnu"
       build-args: ${{ matrix.args }}
-      asset-prefix: "diktera"
+      asset-prefix: "diktett"
       upload-artifacts: true
       sign-binaries: false
     secrets: inherit
