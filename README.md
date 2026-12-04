@@ -48,7 +48,7 @@ Du väljer en eller flera modeller och byter när du vill. Modellerna laddas ned
 
 ## Installera
 
-Färdiga installationsfiler byggs automatiskt under [Actions](../../actions) (välj senaste körningen av "Bygg Diktera" och ladda ned filen under *Artifacts*). Programmet är ännu inte kodsignerat, så Windows kan visa en varning första gången: välj **Mer info → Kör ändå**.
+Färdiga installationsfiler byggs automatiskt under [Actions](../../actions) (välj senaste körningen av "Bygg Windows", "Bygg Mac" eller "Bygg Linux" och ladda ned filen under *Artifacts*). Programmet är ännu inte kodsignerat, så Windows kan visa en varning första gången: välj **Mer info → Kör ändå**.
 
 ## Bygga själv
 

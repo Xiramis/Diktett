@@ -92,9 +92,9 @@ git commit -m "Kort beskrivning av ändringen"
 git push
 ```
 
-Varje push till `main` startar ett Windows-bygge. Den färdiga installationsfilen hittar du under **Actions → Bygg Diktera → senaste körningen → Artifacts**.
+Varje push till `main` startar ett Windows-bygge. Den färdiga installationsfilen hittar du under **Actions → Bygg Windows → senaste körningen → Artifacts**.
 
-**Bygga för Mac också:** gå till **Actions → Bygg Diktera → Run workflow**, kryssa i "Bygg även för Mac" och starta.
+**Bygga för Mac eller Linux:** gå till **Actions → Bygg Mac** (eller **Bygg Linux**) **→ Run workflow** och starta.
 
 **Hämta nyheter från Handy (avancerat):**
 

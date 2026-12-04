@@ -1,0 +1,28 @@
+name: "Bygg Windows"
+
+# Körs vid varje push till main och när man startar den för hand under
+# Actions. Installationsfilerna (.msi och -setup.exe) sparas i 30 dagar
+# under körningen (Artifacts). Ingen kodsignering ännu.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows:
+    permissions:
+      contents: write
+    uses: ./.github/workflows/build.yml
+    with:
+      platform: "windows-latest"
+      target: "x86_64-pc-windows-msvc"
+      build-args: ""
+      asset-prefix: "diktera"
+      upload-artifacts: true
+      sign-binaries: false
+    secrets: inherit

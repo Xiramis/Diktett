@@ -1,0 +1,33 @@
+name: "Bygg Linux"
+
+# Startas för hand under Actions. Ger .deb (Ubuntu/Debian), AppImage och
+# .rpm (Fedora m.fl.) för vanliga Intel/AMD-datorer.
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  linux:
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: "ubuntu-22.04"
+            args: "--bundles deb"
+          - platform: "ubuntu-24.04"
+            args: "--bundles appimage,rpm"
+    uses: ./.github/workflows/build.yml
+    with:
+      platform: ${{ matrix.platform }}
+      target: "x86_64-unknown-linux-gnu"
+      build-args: ${{ matrix.args }}
+      asset-prefix: "diktera"
+      upload-artifacts: true
+      sign-binaries: false
+    secrets: inherit
