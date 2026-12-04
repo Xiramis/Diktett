@@ -19,13 +19,15 @@
     "postProcessing": "Постобробка",
     "history": "Історія",
     "debug": "Дебаг",
-    "about": "Інфо"
+    "about": "Інфо",
+    "words": "Custom words",
+    "label": "Settings"
   },
   "onboarding": {
     "customModelDescription": "Офіційно не підтримується",
     "migration": {
       "title": "Ваші моделі потребують оновлення",
-      "description": "Handy тепер використовує моделі нового типу. Завантажте нову версію, щоб і далі транскрибувати. Старі версії буде видалено.",
+      "description": "Diktera тепер використовує моделі нового типу. Завантажте нову версію, щоб і далі транскрибувати. Старі версії буде видалено.",
       "replaces": "Замінює {{name}}",
       "oldFormat": "Старий формат",
       "failed": "Помилка завантаження",
@@ -62,11 +64,11 @@
     "permissions": {
       "microphone": {
         "name": "Мікрофон",
-        "why": "Щоб Handy міг вас чути. Звук перетворюється на текст на цьому комп'ютері й нікуди не надсилається."
+        "why": "Щоб Diktera міг вас чути. Звук перетворюється на текст на цьому комп'ютері й нікуди не надсилається."
       },
       "accessibility": {
         "name": "Універсальний доступ",
-        "why": "Щоб ваша комбінація клавіш працювала в усіх програмах, а Handy міг вводити текст там, де стоїть курсор."
+        "why": "Щоб ваша комбінація клавіш працювала в усіх програмах, а Diktera міг вводити текст там, де стоїть курсор."
       },
       "errors": {
         "checkFailed": "Не вдалося перевірити дозволи. Будь ласка, спробуйте ще раз.",
@@ -80,12 +82,12 @@
       "openSettings": "Відкрити налаштування",
       "allowed": "Дозволено",
       "waiting": "Очікування",
-      "turnOnMac": "Увімкніть Handy в Системних налаштуваннях і поверніться сюди.",
+      "turnOnMac": "Увімкніть Diktera в Системних налаштуваннях і поверніться сюди.",
       "turnOnWindows": "Увімкніть доступ до мікрофона в Параметрах Windows і поверніться сюди.",
       "hintBoth": "Дозвольте обидва, щоб продовжити",
       "hintMicrophone": "Дозвольте мікрофон, щоб продовжити",
       "welcomeBack": "З поверненням. Продовжуємо з того місця, де ви зупинилися.",
-      "relaunch": "Комбінація клавіш після цього не реагує? <relaunch>Перезапустіть Handy</relaunch>, і ви повернетеся просто сюди."
+      "relaunch": "Комбінація клавіш після цього не реагує? <relaunch>Перезапустіть Diktera</relaunch>, і ви повернетеся просто сюди."
     },
     "shell": {
       "back": "Назад",
@@ -96,11 +98,11 @@
       "title": "Говоріть замість друку, в будь-якій програмі",
       "subtitle": "Оберіть мови, якими ви диктуватимете",
       "languagesLabel": "Мови",
-      "noMatch": "Жодна мова не відповідає «{{query}}». Моделі Handy охоплюють близько 100 мов; решту можна знайти в налаштуваннях.",
+      "noMatch": "Жодна мова не відповідає «{{query}}». Моделі Diktera охоплюють близько 100 мов; решту можна знайти в налаштуваннях.",
       "appLanguage": "Мова застосунку",
       "menusIn": "Меню мовою: <b>{{language}}</b>",
       "chinese": {
-        "question": "Ви говорите такими мовами: {{languages}}. Якими ієрогліфами Handy має писати?",
+        "question": "Ви говорите такими мовами: {{languages}}. Якими ієрогліфами Diktera має писати?",
         "label": "Китайські ієрогліфи",
         "zh-Hans": "Спрощені",
         "zh-Hant": "Тайвань",
@@ -170,7 +172,7 @@
     },
     "try": {
       "title": "Спробуйте!",
-      "subtitle": "Handy в кутку допоможе вам пройти цей шлях",
+      "subtitle": "Diktera в кутку допоможе вам пройти цей шлях",
       "noteLabel": "Нотатка",
       "placeholder": "Нова нотатка",
       "hold": "Утримуйте <keys/> і говоріть.",
@@ -198,14 +200,14 @@
     },
     "done": {
       "title": "Усе готово",
-      "subMac": "Handy тепер у рядку меню. Утримуйте або натискайте <keys/> у будь-якій програмі, щоб говорити.",
-      "subTray": "Handy тепер у системному треї. Утримуйте або натискайте <keys/> у будь-якій програмі, щоб говорити.",
+      "subMac": "Diktera тепер у рядку меню. Утримуйте або натискайте <keys/> у будь-якій програмі, щоб говорити.",
+      "subTray": "Diktera тепер у системному треї. Утримуйте або натискайте <keys/> у будь-якій програмі, щоб говорити.",
       "hint": "Ви можете змінити це пізніше в налаштуваннях",
       "highFiveLabel": "Дай п'ять",
-      "atLogin": "Запускати Handy під час входу в систему",
+      "atLogin": "Запускати Diktera під час входу в систему",
       "finish": "Готово",
       "panel": {
-        "name": "Handy",
+        "name": "Diktera",
         "ready": "Готово",
         "languages": "Мови",
         "model": "Модель розпізнавання мовлення",
@@ -217,6 +219,44 @@
     "linux": {
       "tryIt": "Не працює? <guide>Посібник із налаштування для Linux</guide>",
       "done": "Не працює в інших програмах? <guide>Посібник із налаштування для Linux</guide>"
+    },
+    "diktera": {
+      "welcome": {
+        "title": "Speak.\nDiktera writes.",
+        "body": "Hold a shortcut and say what you want to write. The text lands where your cursor is, in any app.",
+        "private": "Everything happens on your computer. Audio is never sent anywhere.",
+        "languagesTitle": "Which languages do you speak?",
+        "languagesSub": "Pick one or more. The next step suggests a model that handles them."
+      },
+      "model": {
+        "title": "Choose a voice model",
+        "subtitle": "The model downloads once and then runs on your computer. You can switch any time.",
+        "download": "Download and continue",
+        "downloaded": "Downloaded",
+        "more_one": "More models ({{count}})",
+        "more_other": "More models ({{count}})",
+        "languages_one": "{{count}} language",
+        "languages_other": "{{count}} languages",
+        "wait": "About {{seconds}} s",
+        "waitNote": "Time is the wait after 30 seconds of speech",
+        "role": {
+          "pick": "Recommended",
+          "faster": "Faster",
+          "accurate": "Most accurate"
+        },
+        "allYours": "All your languages",
+        "only": "Only {{languages}}"
+      },
+      "try": {
+        "title": "Try it",
+        "sub": "Hold the keys and speak. Let go when you're done.",
+        "label": "Write here by speaking",
+        "placeholder": "For example: I spoke with the family and we'll meet on Thursday.",
+        "tip": "It works in every app, just like here.",
+        "done": "Done",
+        "downloading": "{{model}} is downloading. Try it once it's ready, or press Done and try later.",
+        "microphone": "Microphone"
+      }
     }
   },
   "modelTable": {
@@ -372,7 +412,7 @@
       },
       "preferredLanguages": {
         "title": "Бажані мови",
-        "description": "Мови, якими ви говорите. Handy використовує їх, щоб рекомендувати моделі.",
+        "description": "Мови, якими ви говорите. Diktera використовує їх, щоб рекомендувати моделі.",
         "noMatch": "Жодна мова не відповідає «{{query}}»",
         "weak": "Жодна модель поки що не розпізнає добре: {{languages}}."
       },
@@ -399,17 +439,17 @@
         "fits": "Для ваших мов",
         "untested": "Не перевірені"
       },
-      "untestedNote": "Не перевірені з Handy. Вони можуть працювати повільніше або робити більше помилок.",
+      "untestedNote": "Не перевірені з Diktera. Вони можуть працювати повільніше або робити більше помилок.",
       "untestedHidden_one": "Ще {{count}} модель не налаштована для диктування. Скористайтеся пошуком, щоб її знайти.",
       "untestedHidden_other": "Ще {{count}} моделей не налаштовано для диктування. Скористайтеся пошуком, щоб знайти потрібну.",
-      "emptyYours": "Моделей поки немає. Оберіть одну нижче: вона завантажиться, і Handy її використає.",
+      "emptyYours": "Моделей поки немає. Оберіть одну нижче: вона завантажиться, і Diktera її використає.",
       "showMore": "Показати ще {{count}}",
       "showFewer": "Показати менше",
       "download": "Завантажити й використовувати",
       "downloadingThenUse": "{{percent}}% з {{total}}, потім перемкнеться",
       "loading": "Завантаження…",
       "deleteAsk": "Видалити {{name}}? Це звільнить {{size}}.",
-      "deleteAskActive": "Видалити {{name}}? Handy не зможе транскрибувати, доки ви не оберете іншу модель.",
+      "deleteAskActive": "Видалити {{name}}? Diktera не зможе транскрибувати, доки ви не оберете іншу модель.",
       "cancel": "Скасувати",
       "deleteModel": "Видалити {{name}}",
       "cancelDownload": "Зупинити завантаження {{name}}",
@@ -423,14 +463,14 @@
         "marks": "? ще не виміряно. — не розпізнає цю мову."
       },
       "retiredNotice": {
-        "title": "Старі моделі більше не працюють з Handy",
+        "title": "Старі моделі більше не працюють з Diktera",
         "description": "Вони займають {{size}} на вашому комп'ютері.",
         "delete": "Видалити моделі",
         "deleteFailed": "Не вдалося видалити деякі старі моделі. Подробиці дивіться в журналі."
       },
       "rescan": {
         "label": "Пересканувати",
-        "tooltip": "Пересканувати моделі, додані до папки моделей або кешу Hugging Face поза межами Handy"
+        "tooltip": "Пересканувати моделі, додані до папки моделей або кешу Hugging Face поза межами Diktera"
       }
     },
     "languages": {
@@ -500,11 +540,11 @@
       },
       "autostart": {
         "label": "Запуск при старті системи",
-        "description": "Автоматично запускати Handy при вході в систему"
+        "description": "Автоматично запускати Diktera при вході в систему"
       },
       "showTrayIcon": {
         "label": "Показати значок у треї",
-        "description": "Відображати значок Handy у системному треї."
+        "description": "Відображати значок Diktera у системному треї."
       },
       "overlay": {
         "style": {
@@ -716,7 +756,8 @@
       "showMore": "Показати більше",
       "showLess": "Показати менше",
       "dropTitle": "Відпустіть, щоб розшифрувати",
-      "dropDescription": "Він з'явиться в історії."
+      "dropDescription": "Він з'явиться в історії.",
+      "off": "History is off. Diktera keeps no recordings or text. Turn it on under General → History and privacy."
     },
     "debug": {
       "title": "Дебаг",
@@ -741,7 +782,7 @@
       },
       "updateChecks": {
         "label": "Перевірка оновлень",
-        "description": "Автоматично перевіряти наявність нових версій Handy",
+        "description": "Автоматично перевіряти наявність нових версій Diktera",
         "lockedDescription": "Вимкнено системною конфігурацією (HANDY_DISABLE_UPDATER)"
       },
       "whatsNewPreview": {
@@ -794,7 +835,8 @@
         "days3": "Через 3 дні",
         "weeks2": "Через 2 тижні",
         "months3": "Через 3 місяці",
-        "placeholder": "Оберіть період зберігання..."
+        "placeholder": "Оберіть період зберігання...",
+        "off": "Don't save"
       },
       "alwaysOnMicrophone": {
         "label": "Постійно активний мікрофон",
@@ -847,7 +889,7 @@
       },
       "keyboardDiagnostic": {
         "title": "Діагностика клавіатури",
-        "description": "Перевіряє, чи доходять події клавіатури до Handy. Записується лише кількість подій — ніколи те, які клавіші ви натискаєте.",
+        "description": "Перевіряє, чи доходять події клавіатури до Diktera. Записується лише кількість подій — ніколи те, які клавіші ви натискаєте.",
         "run": "Запустити 10-секундну діагностику",
         "running": "Прослуховування… натисніть свою комбінацію кілька разів (наприклад, Option+Space)",
         "secureInputLabel": "Secure Input",
@@ -861,7 +903,7 @@
         "mouse": "Миша",
         "verdictBlocked": "Secure Input блокує події клавіш — комбінації зі звичайною клавішею не працюватимуть, доки це не буде усунуто.",
         "verdictSuspicious": "Події модифікаторів надходять, а події клавіш — ні: щось пригнічує клавіші, хоча Secure Input позначено як вимкнений. Будь ласка, повідомте про це на GitHub.",
-        "verdictOk": "Події клавіш надходять до Handy нормально.",
+        "verdictOk": "Події клавіш надходять до Diktera нормально.",
         "verdictNoEvents": "Подій не зафіксовано — ви натискали клавіші під час тесту?",
         "failed": "Не вдалося виконати діагностику: {{error}}"
       }
@@ -870,34 +912,69 @@
       "title": "Інфо",
       "version": {
         "title": "Версія",
-        "description": "Поточна версія Handy"
+        "description": "Поточна версія Diktera"
       },
       "whatsNewUpdates": {
         "label": "Показувати новини",
-        "description": "Показувати примітки до випуску після оновлень Handy"
+        "description": "Показувати примітки до випуску після оновлень Diktera"
       },
       "appDataDirectory": {
         "title": "Папка даних програми",
-        "description": "Розташування даних Handy"
-      },
-      "sourceCode": {
-        "title": "Вихідний код",
-        "description": "Переглянути вихідний код та зробити внесок",
-        "button": "Переглянути на GitHub"
-      },
-      "supportDevelopment": {
-        "title": "Підтримати розробку",
-        "description": "Допоможіть нам продовжувати розвивати Handy",
-        "button": "Підтримати"
+        "description": "Розташування даних Diktera"
       },
       "acknowledgments": {
         "title": "Подяки",
+        "handy": {
+          "title": "Handy",
+          "description": "Diktera is built on Handy, an open speech-to-text app by CJ Pais.",
+          "details": "Handy is free software under the MIT license. Diktera is an independent fork with its own design and Swedish voice models."
+        },
+        "kbWhisper": {
+          "title": "KB-Whisper",
+          "description": "Swedish voice models from KBLab at the National Library of Sweden.",
+          "details": "Trained on tens of thousands of hours of Swedish speech and released openly for everyone."
+        },
+        "pianissimo": {
+          "title": "Klang Pianissimo",
+          "description": "Swedish voice model from Klang.",
+          "details": "A fast, accurate model for Swedish, made to run locally."
+        },
         "ggml": {
           "title": "ggml",
           "description": "Високопродуктивний інференс моделі автоматичного розпізнавання мовлення Whisper від OpenAI",
-          "details": "Handy використовує ggml для швидкої локальної обробки мовлення в текст. Дякуємо за чудову роботу Георгію Герганову та контриб'юторам."
+          "details": "Diktera використовує ggml для швидкої локальної обробки мовлення в текст. Дякуємо за чудову роботу Георгію Герганову та контриб'юторам."
         }
+      },
+      "privacy": {
+        "title": "Everything stays on this computer",
+        "description": "Audio and text are never sent to an external server. Speech recognition runs entirely on this computer."
       }
+    },
+    "appearance": {
+      "title": "Appearance"
+    },
+    "privacy": {
+      "title": "History and privacy"
+    },
+    "words": {
+      "intro": "Add names, terms and abbreviations Diktera should spell right, such as names of systems, places and colleagues."
+    },
+    "translation": {
+      "title": "Translate into",
+      "description": "With the post-processing shortcut, the local model translates what you say. The regular shortcut writes as usual.",
+      "off": "No translation",
+      "promptName": "Translate into {{language}}"
+    },
+    "voiceModels": {
+      "intro": "Models for {{languages}}. You can download several and switch any time.",
+      "changeLanguages": "Change languages",
+      "download": "Download",
+      "use": "Use",
+      "inUse": "In use",
+      "cancel": "Cancel",
+      "checking": "Checking…",
+      "remove": "Remove {{model}}",
+      "own": "Your own model"
     }
   },
   "footer": {
@@ -916,7 +993,7 @@
     "portableUpdateBrowseButton": "Відкрити GitHub Releases"
   },
   "whatsNew": {
-    "title": "Нове в Handy v{{version}}"
+    "title": "Нове в Diktera v{{version}}"
   },
   "common": {
     "playbackPosition": "Позиція відтворення",
@@ -943,7 +1020,7 @@
     "microphoneSilentTitle": "Мікрофон мовчить",
     "microphoneSilent": "Мікрофон передає лише тишу. Перевірте, чи не вимкнено звук, або виберіть інший мікрофон у Налаштуваннях.",
     "recordingFailedTitle": "Не вдалося розпочати запис",
-    "modelLoadFailed": "Handy не вдалося завантажити цю модель. Спробуйте ще раз або виберіть іншу.",
+    "modelLoadFailed": "Diktera не вдалося завантажити цю модель. Спробуйте ще раз або виберіть іншу.",
     "modelLoadFailedTitle": "Не вдалося завантажити модель",
     "noModelSelected": "Завантажте або виберіть модель у розділі Налаштування > Моделі.",
     "noModelSelectedTitle": "Модель не вибрано",
@@ -951,7 +1028,7 @@
     "pasteFailedTitle": "Не вдалося вставити текст",
     "pasteFailed": "Не вдалося вставити текст до активної програми.",
     "pasteBlockedElevatedTitle": "Вставлення заблоковано",
-    "pasteBlockedElevated": "Активна програма запущена від імені адміністратора, тому Handy не може вставити в неї текст. Розшифровку можна скопіювати з Історії.",
+    "pasteBlockedElevated": "Активна програма запущена від імені адміністратора, тому Diktera не може вставити в неї текст. Розшифровку можна скопіювати з Історії.",
     "postProcessFailedTitle": "Вставлено без постобробки",
     "postProcessFailed": "Постобробка не завершилася, тому розшифровку вставлено як є.",
     "filePostProcessFailedTitle": "Розшифровано без постобробки",
@@ -968,11 +1045,11 @@
   },
   "appLanguage": {
     "title": "Мова інтерфейсу",
-    "description": "Змінити мову інтерфейсу Handy"
+    "description": "Змінити мову інтерфейсу Diktera"
   },
   "theme": {
     "title": "Тема застосунку",
-    "description": "Виберіть, чи має Handy слідувати темі системи, чи залишатися світлою або темною",
+    "description": "Виберіть, чи має Diktera слідувати темі системи, чи залишатися світлою або темною",
     "options": {
       "system": "Системна",
       "light": "Світла",
@@ -994,5 +1071,22 @@
     "learnMore": "Як це виправити",
     "recorderBlocked": "Зараз неможливо записати комбінацію — Secure Input у macOS блокує події клавіш. Спершу усуньте попередження про Secure Input.",
     "dismiss": "Приховати"
+  },
+  "palette": {
+    "title": "Color theme",
+    "description": "Choose the color for buttons, highlights and the recording bar",
+    "options": {
+      "barnsten": "Bärnsten",
+      "lagun": "Lagun"
+    }
+  },
+  "modelDescriptions": {
+    "pianissimo": "Klang's Swedish model, trained on dialects too. Fast even on basic computers.",
+    "kbSmall": "The National Library of Sweden's Swedish model. Good balance of accuracy and speed.",
+    "kbBase": "Smallest and fastest, for the weakest computers. Makes more mistakes.",
+    "kbMedium": "The most accurate KB model, but needs a faster computer.",
+    "parakeetV3": "Fast and accurate in 25 European languages. Good if you speak several languages.",
+    "whisperSmall": "A small model that handles many languages, but makes more mistakes.",
+    "whisperTurbo": "Accurate in many languages, but slow without a graphics card."
   }
 }

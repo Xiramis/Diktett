@@ -19,13 +19,15 @@
     "postProcessing": "עיבוד משלים",
     "history": "היסטוריה",
     "debug": "ניפוי שגיאות",
-    "about": "אודות"
+    "about": "אודות",
+    "words": "Custom words",
+    "label": "Settings"
   },
   "onboarding": {
     "customModelDescription": "לא נתמך באופן רשמי",
     "migration": {
       "title": "המודלים שלך צריכים עדכון",
-      "description": "Handy משתמש כעת בסוג חדש יותר של מודלים. יש להוריד את הגרסה החדשה כדי להמשיך לתמלל. גרסאות ישנות יוסרו.",
+      "description": "Diktera משתמש כעת בסוג חדש יותר של מודלים. יש להוריד את הגרסה החדשה כדי להמשיך לתמלל. גרסאות ישנות יוסרו.",
       "replaces": "מחליף את {{name}}",
       "oldFormat": "פורמט ישן",
       "failed": "ההורדה נכשלה",
@@ -62,11 +64,11 @@
     "permissions": {
       "microphone": {
         "name": "מיקרופון",
-        "why": "כדי ש-Handy ישמע אותך. השמע הופך לטקסט במחשב הזה ולא מועלה לשום מקום."
+        "why": "כדי ש-Diktera ישמע אותך. השמע הופך לטקסט במחשב הזה ולא מועלה לשום מקום."
       },
       "accessibility": {
         "name": "נגישות",
-        "why": "כדי שקיצור המקשים שלך יעבוד בכל אפליקציה, ו-Handy יוכל להקליד את הטקסט איפה שהסמן נמצא."
+        "why": "כדי שקיצור המקשים שלך יעבוד בכל אפליקציה, ו-Diktera יוכל להקליד את הטקסט איפה שהסמן נמצא."
       },
       "errors": {
         "checkFailed": "בדיקת ההרשאות נכשלה. נסה שוב.",
@@ -80,12 +82,12 @@
       "openSettings": "פתח הגדרות",
       "allowed": "מאושר",
       "waiting": "ממתין",
-      "turnOnMac": "הפעל את Handy בהגדרות המערכת ואז חזור לכאן.",
+      "turnOnMac": "הפעל את Diktera בהגדרות המערכת ואז חזור לכאן.",
       "turnOnWindows": "הפעל גישה למיקרופון ב-הגדרות Windows ואז חזור לכאן.",
       "hintBoth": "אשר את שתיהן כדי להמשיך",
       "hintMicrophone": "אשר את המיקרופון כדי להמשיך",
       "welcomeBack": "ברוך שובך. ממשיכים מהמקום שבו עצרת.",
-      "relaunch": "קיצור המקשים לא מגיב אחרי זה? <relaunch>הפעל מחדש את Handy</relaunch> ותחזור בדיוק לכאן."
+      "relaunch": "קיצור המקשים לא מגיב אחרי זה? <relaunch>הפעל מחדש את Diktera</relaunch> ותחזור בדיוק לכאן."
     },
     "shell": {
       "back": "חזרה",
@@ -96,11 +98,11 @@
       "title": "דבר במקום להקליד, בכל אפליקציה",
       "subtitle": "בחר את השפות שבהן תכתיב",
       "languagesLabel": "שפות",
-      "noMatch": "אין שפה שתואמת ל„{{query}}”. המודלים של Handy מכסים כ-100 שפות; עוד שפות זמינות בהגדרות.",
+      "noMatch": "אין שפה שתואמת ל„{{query}}”. המודלים של Diktera מכסים כ-100 שפות; עוד שפות זמינות בהגדרות.",
       "appLanguage": "שפת האפליקציה",
       "menusIn": "תפריטים ב<b>{{language}}</b>",
       "chinese": {
-        "question": "אתה מדבר {{languages}}. באילו תווים Handy צריך לכתוב?",
+        "question": "אתה מדבר {{languages}}. באילו תווים Diktera צריך לכתוב?",
         "label": "תווים סיניים",
         "zh-Hans": "מפושטת",
         "zh-Hant": "טייוואן",
@@ -170,7 +172,7 @@
     },
     "try": {
       "title": "בוא ננסה!",
-      "subtitle": "Handy בפינה, ילווה אותך בדרך",
+      "subtitle": "Diktera בפינה, ילווה אותך בדרך",
       "noteLabel": "פתק",
       "placeholder": "פתק חדש",
       "hold": "החזק את <keys/> ודבר.",
@@ -198,14 +200,14 @@
     },
     "done": {
       "title": "הכול מוכן",
-      "subMac": "Handy נמצא עכשיו בשורת התפריטים. החזק או הקש על <keys/> בכל אפליקציה כדי לדבר.",
-      "subTray": "Handy נמצא עכשיו במגש המערכת. החזק או הקש על <keys/> בכל אפליקציה כדי לדבר.",
+      "subMac": "Diktera נמצא עכשיו בשורת התפריטים. החזק או הקש על <keys/> בכל אפליקציה כדי לדבר.",
+      "subTray": "Diktera נמצא עכשיו במגש המערכת. החזק או הקש על <keys/> בכל אפליקציה כדי לדבר.",
       "hint": "אפשר לשנות את אלה אחר כך בהגדרות",
       "highFiveLabel": "כיף",
-      "atLogin": "הפעל את Handy כשאני נכנס למערכת",
+      "atLogin": "הפעל את Diktera כשאני נכנס למערכת",
       "finish": "סיום",
       "panel": {
-        "name": "Handy",
+        "name": "Diktera",
         "ready": "מוכן",
         "languages": "שפות",
         "model": "מודל דיבור",
@@ -217,6 +219,44 @@
     "linux": {
       "tryIt": "לא עובד? <guide>מדריך ההתקנה ללינוקס</guide>",
       "done": "לא עובד באפליקציות אחרות? <guide>מדריך ההתקנה ללינוקס</guide>"
+    },
+    "diktera": {
+      "welcome": {
+        "title": "Speak.\nDiktera writes.",
+        "body": "Hold a shortcut and say what you want to write. The text lands where your cursor is, in any app.",
+        "private": "Everything happens on your computer. Audio is never sent anywhere.",
+        "languagesTitle": "Which languages do you speak?",
+        "languagesSub": "Pick one or more. The next step suggests a model that handles them."
+      },
+      "model": {
+        "title": "Choose a voice model",
+        "subtitle": "The model downloads once and then runs on your computer. You can switch any time.",
+        "download": "Download and continue",
+        "downloaded": "Downloaded",
+        "more_one": "More models ({{count}})",
+        "more_other": "More models ({{count}})",
+        "languages_one": "{{count}} language",
+        "languages_other": "{{count}} languages",
+        "wait": "About {{seconds}} s",
+        "waitNote": "Time is the wait after 30 seconds of speech",
+        "role": {
+          "pick": "Recommended",
+          "faster": "Faster",
+          "accurate": "Most accurate"
+        },
+        "allYours": "All your languages",
+        "only": "Only {{languages}}"
+      },
+      "try": {
+        "title": "Try it",
+        "sub": "Hold the keys and speak. Let go when you're done.",
+        "label": "Write here by speaking",
+        "placeholder": "For example: I spoke with the family and we'll meet on Thursday.",
+        "tip": "It works in every app, just like here.",
+        "done": "Done",
+        "downloading": "{{model}} is downloading. Try it once it's ready, or press Done and try later.",
+        "microphone": "Microphone"
+      }
     }
   },
   "modelTable": {
@@ -330,7 +370,7 @@
     "general": {
       "title": "כללי",
       "shortcut": {
-        "title": "קיצורי מקשים של Handy",
+        "title": "קיצורי מקשים של Diktera",
         "description": "הגדר קיצורי מקשים כדי להפעיל הקלטה ותמלול דיבור",
         "loading": "טוען קיצורי מקשים...",
         "none": "לא הוגדרו קיצורי מקשים",
@@ -372,7 +412,7 @@
       },
       "preferredLanguages": {
         "title": "שפות מועדפות",
-        "description": "השפות שאתה מדבר. Handy משתמש בהן כדי להמליץ על מודלים.",
+        "description": "השפות שאתה מדבר. Diktera משתמש בהן כדי להמליץ על מודלים.",
         "noMatch": "אין שפה שתואמת ל„{{query}}”",
         "weak": "עדיין אין מודל שמזהה היטב את {{languages}}."
       },
@@ -399,17 +439,17 @@
         "fits": "עבור השפות שלך",
         "untested": "לא נבדקו"
       },
-      "untestedNote": "לא נבדקו עם Handy. ייתכן שהם איטיים יותר או שיעשו יותר טעויות.",
+      "untestedNote": "לא נבדקו עם Diktera. ייתכן שהם איטיים יותר או שיעשו יותר טעויות.",
       "untestedHidden_one": "עוד מודל {{count}} לא מותאם להכתבה. חפש כדי למצוא אותו.",
       "untestedHidden_other": "עוד {{count}} מודלים לא מותאמים להכתבה. חפש כדי למצוא אותם.",
-      "emptyYours": "עדיין אין מודלים. בחר אחד למטה: הוא יורד, ואז Handy משתמש בו.",
+      "emptyYours": "עדיין אין מודלים. בחר אחד למטה: הוא יורד, ואז Diktera משתמש בו.",
       "showMore": "הצג עוד {{count}}",
       "showFewer": "הצג פחות",
       "download": "הורד והשתמש",
       "downloadingThenUse": "{{percent}}% מתוך {{total}}, ואז עובר אליו",
       "loading": "טוען…",
       "deleteAsk": "למחוק את {{name}}? זה ישחרר {{size}}.",
-      "deleteAskActive": "למחוק את {{name}}? Handy לא יוכל לתמלל עד שתבחר מודל אחר.",
+      "deleteAskActive": "למחוק את {{name}}? Diktera לא יוכל לתמלל עד שתבחר מודל אחר.",
       "cancel": "ביטול",
       "deleteModel": "מחק את {{name}}",
       "cancelDownload": "הפסק להוריד את {{name}}",
@@ -423,14 +463,14 @@
         "marks": "? עדיין לא נמדד. — לא שומע את השפה הזו."
       },
       "retiredNotice": {
-        "title": "מודלים ישנים כבר לא עובדים עם Handy",
+        "title": "מודלים ישנים כבר לא עובדים עם Diktera",
         "description": "הם תופסים {{size}} במחשב שלך.",
         "delete": "מחיקת מודלים",
         "deleteFailed": "לא ניתן היה למחוק חלק מהמודלים הישנים. פרטים נוספים ביומן."
       },
       "rescan": {
         "label": "סריקה מחדש",
-        "tooltip": "סריקה מחדש לאיתור מודלים שנוספו לתיקיית המודלים או למטמון של Hugging Face מחוץ ל-Handy"
+        "tooltip": "סריקה מחדש לאיתור מודלים שנוספו לתיקיית המודלים או למטמון של Hugging Face מחוץ ל-Diktera"
       }
     },
     "languages": {
@@ -500,11 +540,11 @@
       },
       "autostart": {
         "label": "הפעל עם עליית המערכת",
-        "description": "הפעל את Handy אוטומטית כשאתה מתחבר למחשב."
+        "description": "הפעל את Diktera אוטומטית כשאתה מתחבר למחשב."
       },
       "showTrayIcon": {
         "label": "הצג אייקון במגש",
-        "description": "הצג את האייקון של Handy במגש המערכת."
+        "description": "הצג את האייקון של Diktera במגש המערכת."
       },
       "overlay": {
         "style": {
@@ -716,7 +756,8 @@
       "showMore": "הצג עוד",
       "showLess": "הצג פחות",
       "dropTitle": "שחררו כדי לתמלל",
-      "dropDescription": "הוא יופיע בהיסטוריה."
+      "dropDescription": "הוא יופיע בהיסטוריה.",
+      "off": "History is off. Diktera keeps no recordings or text. Turn it on under General → History and privacy."
     },
     "debug": {
       "title": "ניפוי שגיאות",
@@ -741,7 +782,7 @@
       },
       "updateChecks": {
         "label": "בדוק עדכונים",
-        "description": "בדוק אוטומטית אם קיימות גרסאות חדשות של Handy",
+        "description": "בדוק אוטומטית אם קיימות גרסאות חדשות של Diktera",
         "lockedDescription": "מושבת על ידי תצורת המערכת (HANDY_DISABLE_UPDATER)"
       },
       "whatsNewPreview": {
@@ -794,7 +835,8 @@
         "days3": "אחרי 3 ימים",
         "weeks2": "אחרי שבועיים",
         "months3": "אחרי 3 חודשים",
-        "placeholder": "בחר משך שמירה..."
+        "placeholder": "בחר משך שמירה...",
+        "off": "Don't save"
       },
       "alwaysOnMicrophone": {
         "label": "מיקרופון תמיד פעיל",
@@ -847,7 +889,7 @@
       },
       "keyboardDiagnostic": {
         "title": "אבחון מקלדת",
-        "description": "בודק אם אירועי מקלדת מגיעים ל-Handy. נרשם רק מספר האירועים — לעולם לא אילו מקשים הקשת.",
+        "description": "בודק אם אירועי מקלדת מגיעים ל-Diktera. נרשם רק מספר האירועים — לעולם לא אילו מקשים הקשת.",
         "run": "הרצת אבחון של 10 שניות",
         "running": "מאזין… הקש על קיצור המקשים שלך כמה פעמים (למשל Option+Space)",
         "secureInputLabel": "Secure Input",
@@ -861,7 +903,7 @@
         "mouse": "עכבר",
         "verdictBlocked": "Secure Input חוסם אירועי מקשים — קיצורים הכוללים מקש רגיל לא יוכלו לפעול עד שהבעיה תיפתר.",
         "verdictSuspicious": "הגיעו אירועים של מקשי החלפה אך לא אירועי מקשים — משהו מדכא מקשים למרות ש-Secure Input מדווח כמושבת. אנא דווח על כך ב-GitHub.",
-        "verdictOk": "אירועי מקשים מגיעים ל-Handy כרגיל.",
+        "verdictOk": "אירועי מקשים מגיעים ל-Diktera כרגיל.",
         "verdictNoEvents": "לא נקלטו אירועים — האם הקשת על מקשים במהלך הבדיקה?",
         "failed": "האבחון נכשל: {{error}}"
       }
@@ -870,34 +912,69 @@
       "title": "אודות",
       "version": {
         "title": "גרסה",
-        "description": "הגרסה הנוכחית של Handy"
+        "description": "הגרסה הנוכחית של Diktera"
       },
       "whatsNewUpdates": {
         "label": "הצג מה חדש",
-        "description": "הצג הערות גרסה לאחר עדכוני Handy"
+        "description": "הצג הערות גרסה לאחר עדכוני Diktera"
       },
       "appDataDirectory": {
         "title": "תיקיית נתוני אפליקציה",
-        "description": "המיקום שבו Handy שומר את הנתונים שלו"
-      },
-      "sourceCode": {
-        "title": "קוד מקור",
-        "description": "צפה בקוד המקור ותרום",
-        "button": "צפה ב-GitHub"
-      },
-      "supportDevelopment": {
-        "title": "תמיכה בפיתוח",
-        "description": "עזור לנו להמשיך לבנות את Handy",
-        "button": "תרומה"
+        "description": "המיקום שבו Diktera שומר את הנתונים שלו"
       },
       "acknowledgments": {
         "title": "תודות",
+        "handy": {
+          "title": "Handy",
+          "description": "Diktera is built on Handy, an open speech-to-text app by CJ Pais.",
+          "details": "Handy is free software under the MIT license. Diktera is an independent fork with its own design and Swedish voice models."
+        },
+        "kbWhisper": {
+          "title": "KB-Whisper",
+          "description": "Swedish voice models from KBLab at the National Library of Sweden.",
+          "details": "Trained on tens of thousands of hours of Swedish speech and released openly for everyone."
+        },
+        "pianissimo": {
+          "title": "Klang Pianissimo",
+          "description": "Swedish voice model from Klang.",
+          "details": "A fast, accurate model for Swedish, made to run locally."
+        },
         "ggml": {
           "title": "ggml",
           "description": "הסקה מהירה לביצועים גבוהים עבור מודל זיהוי הדיבור Whisper של OpenAI",
-          "details": "Handy משתמש ב-ggml לתמלול מהיר ומקומי. תודה לעבודה המדהימה של Georgi Gerganov וכל התורמים."
+          "details": "Diktera משתמש ב-ggml לתמלול מהיר ומקומי. תודה לעבודה המדהימה של Georgi Gerganov וכל התורמים."
         }
+      },
+      "privacy": {
+        "title": "Everything stays on this computer",
+        "description": "Audio and text are never sent to an external server. Speech recognition runs entirely on this computer."
       }
+    },
+    "appearance": {
+      "title": "Appearance"
+    },
+    "privacy": {
+      "title": "History and privacy"
+    },
+    "words": {
+      "intro": "Add names, terms and abbreviations Diktera should spell right, such as names of systems, places and colleagues."
+    },
+    "translation": {
+      "title": "Translate into",
+      "description": "With the post-processing shortcut, the local model translates what you say. The regular shortcut writes as usual.",
+      "off": "No translation",
+      "promptName": "Translate into {{language}}"
+    },
+    "voiceModels": {
+      "intro": "Models for {{languages}}. You can download several and switch any time.",
+      "changeLanguages": "Change languages",
+      "download": "Download",
+      "use": "Use",
+      "inUse": "In use",
+      "cancel": "Cancel",
+      "checking": "Checking…",
+      "remove": "Remove {{model}}",
+      "own": "Your own model"
     }
   },
   "footer": {
@@ -916,7 +993,7 @@
     "portableUpdateBrowseButton": "פתח את GitHub Releases"
   },
   "whatsNew": {
-    "title": "חדש ב-Handy v{{version}}"
+    "title": "חדש ב-Diktera v{{version}}"
   },
   "common": {
     "playbackPosition": "מיקום ההשמעה",
@@ -943,7 +1020,7 @@
     "microphoneSilentTitle": "המיקרופון שקט",
     "microphoneSilent": "המיקרופון שלח רק שקט. ודאו שהוא לא מושתק, או בחרו מיקרופון אחר בהגדרות.",
     "recordingFailedTitle": "הפעלת ההקלטה נכשלה",
-    "modelLoadFailed": "Handy לא הצליח לטעון את המודל הזה. נסו שוב או בחרו מודל אחר.",
+    "modelLoadFailed": "Diktera לא הצליח לטעון את המודל הזה. נסו שוב או בחרו מודל אחר.",
     "modelLoadFailedTitle": "טעינת המודל נכשלה",
     "noModelSelected": "הורידו או בחרו מודל בהגדרות > מודלים.",
     "noModelSelectedTitle": "לא נבחר מודל",
@@ -951,7 +1028,7 @@
     "pasteFailedTitle": "ההדבקה נכשלה",
     "pasteFailed": "לא ניתן היה להדביק את הטקסט ביישום הפעיל.",
     "pasteBlockedElevatedTitle": "לא ניתן להדביק ביישומי מנהל",
-    "pasteBlockedElevated": "היישום הפעיל רץ כמנהל מערכת, ולכן Handy לא יכול להדביק בו. אפשר להעתיק את התמלול מההיסטוריה.",
+    "pasteBlockedElevated": "היישום הפעיל רץ כמנהל מערכת, ולכן Diktera לא יכול להדביק בו. אפשר להעתיק את התמלול מההיסטוריה.",
     "postProcessFailedTitle": "הודבק ללא עיבוד משלים",
     "postProcessFailed": "העיבוד המשלים לא הסתיים, ולכן התמלול הודבק כפי שהוא.",
     "filePostProcessFailedTitle": "תומלל ללא עיבוד משלים",
@@ -968,11 +1045,11 @@
   },
   "appLanguage": {
     "title": "שפת האפליקציה",
-    "description": "שנה את שפת הממשק של Handy"
+    "description": "שנה את שפת הממשק של Diktera"
   },
   "theme": {
     "title": "ערכת נושא של האפליקציה",
-    "description": "בחר אם Handy יעקוב אחר ערכת הנושא של המערכת או יישאר בהיר או כהה",
+    "description": "בחר אם Diktera יעקוב אחר ערכת הנושא של המערכת או יישאר בהיר או כהה",
     "options": {
       "system": "מערכת",
       "light": "בהיר",
@@ -994,5 +1071,22 @@
     "learnMore": "איך לתקן את זה",
     "recorderBlocked": "לא ניתן להקליט קיצורים כרגע — Secure Input של macOS חוסם אירועי מקשים. פתור תחילה את אזהרת Secure Input.",
     "dismiss": "התעלם"
+  },
+  "palette": {
+    "title": "Color theme",
+    "description": "Choose the color for buttons, highlights and the recording bar",
+    "options": {
+      "barnsten": "Bärnsten",
+      "lagun": "Lagun"
+    }
+  },
+  "modelDescriptions": {
+    "pianissimo": "Klang's Swedish model, trained on dialects too. Fast even on basic computers.",
+    "kbSmall": "The National Library of Sweden's Swedish model. Good balance of accuracy and speed.",
+    "kbBase": "Smallest and fastest, for the weakest computers. Makes more mistakes.",
+    "kbMedium": "The most accurate KB model, but needs a faster computer.",
+    "parakeetV3": "Fast and accurate in 25 European languages. Good if you speak several languages.",
+    "whisperSmall": "A small model that handles many languages, but makes more mistakes.",
+    "whisperTurbo": "Accurate in many languages, but slow without a graphics card."
   }
 }

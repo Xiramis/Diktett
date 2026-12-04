@@ -1,22 +1,23 @@
 import React from "react";
-import HandyMascot from "../icons/HandyMascot";
+import HandyHand from "../icons/HandyHand";
 
 interface MascotProps {
   /** Height in px. */
   size: number;
-  /** Wave once on arrival, or high-five (re-key it to play again). */
+  /** Kept for Handy's callers; Diktera's mark stays still. */
   animation?: "wave" | "slap" | null;
 }
 
-// The design's 357×400 image box, kept so sizes and the wave's pivot match it.
-const BOX_ASPECT = 357 / 400;
-
-/** Handy's mascot glove, optionally animated. */
-export const Mascot: React.FC<MascotProps> = ({ size, animation = null }) => (
+/**
+ * Diktera's mark in place of Handy's glove mascot: the speech bubble on an
+ * accent tile, in the active palette.
+ */
+export const Mascot: React.FC<MascotProps> = ({ size }) => (
   <span
-    style={{ width: size * BOX_ASPECT, height: size }}
-    className={`relative block origin-[50%_90%] rotate-[-8deg] select-none ${animation === "wave" ? "animate-wave" : animation === "slap" ? "animate-slap" : ""}`}
+    aria-hidden="true"
+    style={{ width: size, height: size, borderRadius: size * 0.26 }}
+    className="flex shrink-0 select-none items-center justify-center bg-logo-primary text-white"
   >
-    <HandyMascot className="absolute start-[12.6%] top-[7.25%] h-[85.25%] w-auto" />
+    <HandyHand width={size * 0.58} height={size * 0.58} />
   </span>
 );

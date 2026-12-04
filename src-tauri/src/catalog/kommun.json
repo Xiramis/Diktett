@@ -1,0 +1,224 @@
+{
+  "schema": 1,
+  "_comment": "Svenska modeller för den kommunala versionen. Samma fält som catalog.json (@handy-computer/models), plus rank/recommended. Revisioner och sha256 är låsta mot Hugging Face. results: svenskt FLEURS-fel enligt modellernas egna kort (KBLab, Klang), hastighet (realtidsfaktor på Ryzen 4750U) lånad från basmodellerna whisper-base/small/medium och parakeet-tdt-0.6b-v3 i Handys katalog. includeFromCatalog: modeller ur Handys katalog som också erbjuds (flerspråkiga), med egen rangordning.",
+  "kommunOnly": true,
+  "includeFromCatalog": [
+    {
+      "id": "parakeet-tdt-0.6b-v3",
+      "rank": 5
+    },
+    {
+      "id": "whisper-small",
+      "rank": 6
+    },
+    {
+      "id": "whisper-large-v3-turbo",
+      "rank": 7
+    }
+  ],
+  "models": [
+    {
+      "id": "pianissimo-sv",
+      "name": "Klang Pianissimo (svenska)",
+      "description": "Klangs svenska talmodell byggd på Nvidia Parakeet, tränad även på dialekter. Snabb på processorn.",
+      "repository": "KlangAI/pianissimo-sv-gguf",
+      "revision": "3db1f0f9e0e8a26cf367416f5238420728332874",
+      "license": "cc-by-4.0",
+      "family": "parakeet",
+      "languages": [
+        "sv"
+      ],
+      "capabilities": {
+        "streaming": false,
+        "translate": false,
+        "languageDetection": false,
+        "timestamps": true
+      },
+      "quant": "Q8_0",
+      "role": "asr",
+      "minEngine": "0.2.4",
+      "files": {
+        "Q8_0": {
+          "filename": "pianissimo-sv-Q8_0.gguf",
+          "size": 739508384,
+          "sha256": "47bf6b32ee2ae7aa284815e08043b69cd3fc332ab7b532a7e7e854cae135da91"
+        },
+        "Q5_K_M": {
+          "filename": "pianissimo-sv-Q5_K_M.gguf",
+          "size": 548946080,
+          "sha256": "f01815c0dcbc6490282e66ba1aa9805d96382385f015210ad636a8fee78cceb1"
+        },
+        "Q4_K_M": {
+          "filename": "pianissimo-sv-Q4_K_M.gguf",
+          "size": 485425312,
+          "sha256": "137c7c5737d3a3df16c42d7a1b9bd0ea01ec92634a8c4657334eef770fe04715"
+        }
+      },
+      "rank": 1,
+      "recommended": true,
+      "previousRevisions": [],
+      "parameters": "0.6B",
+      "curated": true
+    },
+    {
+      "id": "kb-whisper-small",
+      "name": "KB-Whisper Small (svenska)",
+      "description": "Kungliga bibliotekets svenska Whisper. Bra balans mellan träffsäkerhet och hastighet – rekommenderas för vanliga arbetsdatorer.",
+      "repository": "KBLab/kb-whisper-small",
+      "revision": "3564d61a42fc210ceaa55a22a96dd64478959c78",
+      "license": "apache-2.0",
+      "family": "whisper",
+      "languages": [
+        "sv"
+      ],
+      "capabilities": {
+        "streaming": false,
+        "translate": false,
+        "languageDetection": false,
+        "timestamps": true
+      },
+      "quant": "Q5_0",
+      "role": "asr",
+      "minEngine": "0.2.4",
+      "files": {
+        "Q5_0": {
+          "filename": "ggml-model-q5_0.bin",
+          "size": 175209680,
+          "sha256": "6768836a51abc902e420c613153e6d418c90ea2774e913274d02ab23170225b7"
+        },
+        "F16": {
+          "filename": "ggml-model.bin",
+          "size": 487601984,
+          "sha256": "de6911330cbdc131362f7a955682b65c8a5a2394caba73e7ea821a9822efb8c6"
+        }
+      },
+      "rank": 2,
+      "recommended": true,
+      "previousRevisions": [],
+      "parameters": "242M",
+      "curated": true
+    },
+    {
+      "id": "kb-whisper-base",
+      "name": "KB-Whisper Base (svenska)",
+      "description": "Minsta användbara KB-Whisper. Snabbast, för de svagaste datorerna – men gör fler fel.",
+      "repository": "KBLab/kb-whisper-base",
+      "revision": "1499d2d2f0c7ed545bd6f2eec85287cf8d8c8b38",
+      "license": "apache-2.0",
+      "family": "whisper",
+      "languages": [
+        "sv"
+      ],
+      "capabilities": {
+        "streaming": false,
+        "translate": false,
+        "languageDetection": false,
+        "timestamps": true
+      },
+      "quant": "Q5_0",
+      "role": "asr",
+      "minEngine": "0.2.4",
+      "files": {
+        "Q5_0": {
+          "filename": "ggml-model-q5_0.bin",
+          "size": 55295450,
+          "sha256": "aead29b356bca8840e72a8dc2286e2d69e6702639751a1e60cb3c8eacefec546"
+        },
+        "F16": {
+          "filename": "ggml-model.bin",
+          "size": 147951482,
+          "sha256": "f5e3cdb33e537eedfa2a749b5cae28c4c511873a1b13362f87dffbe07891d3fe"
+        }
+      },
+      "rank": 3,
+      "recommended": false,
+      "previousRevisions": [],
+      "parameters": "74M",
+      "curated": true
+    },
+    {
+      "id": "kb-whisper-medium",
+      "name": "KB-Whisper Medium (svenska)",
+      "description": "Större KB-Whisper med högre träffsäkerhet. Kräver en snabbare dator eller transkriberingsserver.",
+      "repository": "KBLab/kb-whisper-medium",
+      "revision": "0abe10b9d7f75d0902656e5c06c5c4d549604dc5",
+      "license": "apache-2.0",
+      "family": "whisper",
+      "languages": [
+        "sv"
+      ],
+      "capabilities": {
+        "streaming": false,
+        "translate": false,
+        "languageDetection": false,
+        "timestamps": true
+      },
+      "quant": "Q5_0",
+      "role": "asr",
+      "minEngine": "0.2.4",
+      "files": {
+        "Q5_0": {
+          "filename": "ggml-model-q5_0.bin",
+          "size": 539212484,
+          "sha256": "7f8762e0ade9e0073674c0d5acae942a0b1ea98add9baa008ee89c94eaba43d0"
+        },
+        "F16": {
+          "filename": "ggml-model.bin",
+          "size": 1533763076,
+          "sha256": "1b7842bc1c3f79fb3bf043a0a3590961d625a49ef3ccbdceb00e738c5dd8b015"
+        }
+      },
+      "rank": 4,
+      "recommended": false,
+      "previousRevisions": [],
+      "parameters": "769M",
+      "curated": true
+    }
+  ],
+  "results": {
+    "pianissimo-sv": {
+      "accuracy": {
+        "sv": {
+          "error": 6.51
+        }
+      },
+      "performance": {
+        "accelerated": 25.065,
+        "cpu": 13.655
+      }
+    },
+    "kb-whisper-small": {
+      "accuracy": {
+        "sv": {
+          "error": 7.3
+        }
+      },
+      "performance": {
+        "accelerated": 11.695,
+        "cpu": 5.86
+      }
+    },
+    "kb-whisper-base": {
+      "accuracy": {
+        "sv": {
+          "error": 9.1
+        }
+      },
+      "performance": {
+        "accelerated": 29.015,
+        "cpu": 19.33
+      }
+    },
+    "kb-whisper-medium": {
+      "accuracy": {
+        "sv": {
+          "error": 6.6
+        }
+      },
+      "performance": {
+        "accelerated": 4.085,
+        "cpu": 1.925
+      }
+    }
+  }
+}

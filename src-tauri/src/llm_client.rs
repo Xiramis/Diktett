@@ -279,8 +279,38 @@ fn shared_client(base_url: &str) -> Result<&'static reqwest::Client, String> {
     Ok(cell.get_or_init(|| client))
 }
 
+/// Diktera: whether the URL points at this computer or the local network:
+/// loopback, private IPv4 ranges, IPv6 unique-local addresses, or a local
+/// hostname suffix. Post-processing refuses anything else, so a transcript can
+/// never be sent to an internet service.
+pub fn is_local_network(url: &str) -> bool {
+    if is_loopback(url) {
+        return true;
+    }
+    let Ok(parsed) = reqwest::Url::parse(url) else {
+        return false;
+    };
+    let Some(host) = parsed.host_str() else {
+        return false;
+    };
+    let host = host.to_ascii_lowercase();
+    let host = host.trim_start_matches('[').trim_end_matches(']');
+    match host.parse::<std::net::IpAddr>() {
+        Ok(std::net::IpAddr::V4(ip)) => ip.is_private() || ip.is_link_local(),
+        Ok(std::net::IpAddr::V6(ip)) => (ip.segments()[0] & 0xfe00) == 0xfc00,
+        Err(_) => [".local", ".lan", ".internal", ".home.arpa"]
+            .iter()
+            .any(|suffix| host.ends_with(suffix)),
+    }
+}
+
 /// Create an HTTP client with provider-specific headers
 fn create_client(provider: &PostProcessProvider, api_key: &str) -> Result<ProviderClient, String> {
+    if !is_local_network(&provider.base_url) {
+        return Err(
+            "Diktera only sends text to models on this computer or the local network".to_string(),
+        );
+    }
     Ok(ProviderClient {
         client: shared_client(&provider.base_url)?,
         headers: build_headers(provider, api_key)?,
@@ -815,6 +845,28 @@ mod tests {
     fn log_url_sanitization_removes_credentials_and_tokens() {
         let url = "https://user:password@example.com/v1/models?api_key=secret#private";
         assert_eq!(sanitized_url_for_log(url), "https://example.com/v1/models");
+    }
+
+    #[test]
+    fn only_local_network_urls_are_allowed() {
+        for url in [
+            "http://localhost:11434/v1",
+            "http://127.0.0.1:8080/v1",
+            "http://192.168.1.20:11434/v1",
+            "http://10.0.0.5/v1",
+            "http://llm.kommun.local/v1",
+            "http://[fd00::1]:8080/v1",
+        ] {
+            assert!(is_local_network(url), "{url} should be allowed");
+        }
+        for url in [
+            "https://api.openai.com/v1",
+            "https://8.8.8.8/v1",
+            "https://example.com/v1",
+            "not a url",
+        ] {
+            assert!(!is_local_network(url), "{url} should be refused");
+        }
     }
 
     #[test]

@@ -35,6 +35,9 @@ const SCHEMA: u32 = 2;
 /// `scripts/mirror_models.py` populates it from this catalog.
 const MIRRORS: &[&str] = &["https://blob.handy.computer"];
 
+/// Schema för `kommun.json`.
+const KOMMUN_SCHEMA: u32 = 1;
+
 /// Handy's list order and onboarding set, keyed by catalog id. Kept from the
 /// previous generator until onboarding moves to the package's recommendations.
 /// `(id, rank, recommended)`: rank is the editorial sort position (lower =
@@ -97,6 +100,40 @@ struct CatalogModel {
     min_engine: Option<String>,
     /// Every published file, keyed by quant.
     files: HashMap<String, CatalogFile>,
+    /// Kommun: editorial rank (lower = higher). Overrides `HANDY_RANKING`.
+    #[serde(default)]
+    rank: Option<u32>,
+    /// Kommun: part of the onboarding/recommended set.
+    #[serde(default)]
+    recommended: Option<bool>,
+    /// Set after parsing: the entry comes from `kommun.json`. Such models are
+    /// fetched straight from their own Hugging Face repo and have no mirror.
+    #[serde(skip)]
+    from_kommun: bool,
+}
+
+#[derive(Deserialize)]
+struct IncludedModel {
+    id: String,
+    rank: u32,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct KommunRoot {
+    schema: u32,
+    /// Kommunversionen: erbjud bara modellerna i `kommun.json`. `false` visar
+    /// även Handys hela katalog. Läses också av frontendens katalog.
+    #[serde(default)]
+    kommun_only: bool,
+    /// Handy catalog models offered alongside the kommun's own (multilingual
+    /// ones), each with its rank in the list.
+    #[serde(default)]
+    include_from_catalog: Vec<IncludedModel>,
+    models: Vec<CatalogModel>,
+    /// Swedish error and speed per model, same shape as the main catalog.
+    #[serde(default)]
+    results: HashMap<String, ModelResults>,
 }
 
 #[derive(Deserialize)]
@@ -264,7 +301,19 @@ impl From<&CatalogModel> for ModelDescriptor {
             .map(|f| f.filename.clone())
             .unwrap_or_default();
         let ranking = HANDY_RANKING.iter().find(|(id, _, _)| *id == m.id);
-        let results = ROOT.results.get(&m.id);
+        let results = if m.from_kommun {
+            KOMMUN.results.get(&m.id)
+        } else {
+            ROOT.results.get(&m.id)
+        };
+        let rank = m
+            .rank
+            .or_else(|| included_rank(&m.id))
+            .or(ranking.map(|(_, rank, _)| *rank));
+        // With kommunOnly, only kommun.json decides what is recommended.
+        let recommended = m.recommended.unwrap_or_else(|| {
+            !KOMMUN.kommun_only && ranking.is_some_and(|(_, _, recommended)| *recommended)
+        });
 
         ModelDescriptor {
             id: format!("{}/{}", m.repository, default_filename),
@@ -295,8 +344,8 @@ impl From<&CatalogModel> for ModelDescriptor {
             // ModelInfo / the UI bars use 0.0–1.0.
             speed_score: speed_score(results) / 100.0,
             accuracy_score: accuracy_score(m, results) / 100.0,
-            recommended_rank: ranking.map(|(_, rank, _)| *rank),
-            recommended: ranking.is_some_and(|(_, _, recommended)| *recommended),
+            recommended_rank: rank,
+            recommended,
         }
     }
 }
@@ -317,16 +366,58 @@ static ROOT: Lazy<CatalogRoot> = Lazy::new(|| {
 /// Transcription models: the only role Handy can load. Language ID, VAD and
 /// diarization models are published alongside them but produce no text.
 fn transcription_models() -> impl Iterator<Item = &'static CatalogModel> {
-    ROOT.models.iter().filter(|m| m.role == "asr")
+    ROOT.models
+        .iter()
+        .filter(|m| !KOMMUN.kommun_only || included_rank(&m.id).is_some())
+        .chain(KOMMUN.models.iter())
+        .filter(|m| m.role == "asr")
 }
+
+/// The rank `kommun.json` gives a Handy catalog model it also offers.
+fn included_rank(id: &str) -> Option<u32> {
+    KOMMUN
+        .include_from_catalog
+        .iter()
+        .find(|m| m.id == id)
+        .map(|m| m.rank)
+}
+
+/// The kommun's own models (`kommun.json`), compiled into the binary like the
+/// main catalog.
+static KOMMUN: Lazy<KommunRoot> = Lazy::new(|| {
+    let root: KommunRoot = serde_json::from_str(include_str!("kommun.json"))
+        .expect("bundled kommun.json is valid JSON matching the catalog schema");
+    assert_eq!(
+        root.schema, KOMMUN_SCHEMA,
+        "bundled kommun.json has an unsupported schema"
+    );
+    let mut root = root;
+    for m in &mut root.models {
+        m.from_kommun = true;
+    }
+    root
+});
 
 /// Every language a transcription model in the catalog hears, as identities:
 /// the languages the frontend's picker offers (its `LANGUAGES`).
+// Kommun: computed over Handy's whole catalog even with `kommunOnly`, so
+// spoken-language suggestions behave as upstream; the kommun's models are
+// Swedish-only and transcribe in Swedish whatever is preferred.
 static LANGUAGES: Lazy<HashSet<String>> = Lazy::new(|| {
-    transcription_models()
+    ROOT.models
+        .iter()
+        .chain(KOMMUN.models.iter())
+        .filter(|m| m.role == "asr")
         .flat_map(|m| m.languages.iter().map(|l| language_identity(l)))
         .collect()
 });
+
+/// Whether only the kommun's own models are offered (`kommunOnly` in
+/// `kommun.json`). Tests that exercise Handy's full catalog skip when set.
+#[cfg_attr(not(test), allow(dead_code))]
+pub(crate) fn kommun_only() -> bool {
+    KOMMUN.kommun_only
+}
 
 /// Whether the picker offers this language identity.
 pub fn offers_language(identity: &str) -> bool {
@@ -398,6 +489,10 @@ pub fn mirror_fallbacks(model_id: &str) -> Vec<MirrorFile> {
     else {
         return Vec::new();
     };
+    if m.from_kommun {
+        // Hosted only in its own Hugging Face repo.
+        return Vec::new();
+    }
     mirror_files(
         &m.repository,
         &m.revision,
@@ -528,6 +623,7 @@ mod tests {
     #[test]
     fn all_flat_asr_models_are_offered_at_the_package_default() {
         for m in transcription_models()
+            .filter(|m| !m.from_kommun)
             .filter(|m| m.default_file().is_some_and(|f| !f.filename.contains('/')))
         {
             let id = format!("{}/{}", m.repository, m.default_file().unwrap().filename);
@@ -557,6 +653,10 @@ mod tests {
 
     #[test]
     fn handy_ranking_names_offered_models() {
+        if KOMMUN.kommun_only {
+            // Handy's own ranking doesn't apply when only kommun models ship.
+            return;
+        }
         for (id, _, _) in HANDY_RANKING {
             let model = transcription_models()
                 .find(|m| m.id == *id)
@@ -573,7 +673,7 @@ mod tests {
     fn every_offered_model_has_mirror_fallbacks_with_hashes() {
         // The mirror fallback is the safety net for HF outages and blocked
         // networks; an offered entry without one silently loses that net.
-        for d in CATALOG.iter() {
+        for d in CATALOG.iter().filter(|d| !is_kommun_model(&d.id)) {
             let mirrors = mirror_fallbacks(&d.id);
             assert!(!mirrors.is_empty(), "{}: no mirror fallbacks", d.id);
             for m in &mirrors {
@@ -636,13 +736,72 @@ mod tests {
 
     #[test]
     fn generated_descriptions_read_naturally() {
-        let gigaam = transcription_models()
+        let gigaam = ROOT
+            .models
+            .iter()
             .find(|m| m.id == "gigaam-v3-ctc")
             .unwrap();
         assert!(generated_description(gigaam).starts_with("Russian speech-to-text"));
-        let whisper = transcription_models()
-            .find(|m| m.id == "whisper-tiny")
-            .unwrap();
+        let whisper = ROOT.models.iter().find(|m| m.id == "whisper-tiny").unwrap();
         assert!(generated_description(whisper).contains("-language speech-to-text with"));
+    }
+
+    fn is_kommun_model(id: &str) -> bool {
+        KOMMUN.models.iter().any(|m| {
+            m.files
+                .values()
+                .any(|f| format!("{}/{}", m.repository, f.filename) == id)
+        })
+    }
+
+    #[test]
+    fn kommun_models_are_offered_and_swedish() {
+        for m in KOMMUN.models.iter() {
+            assert!(m.is_offered(), "{} is not offered", m.id);
+            assert_eq!(
+                m.languages,
+                vec!["sv".to_string()],
+                "{} must be Swedish-only",
+                m.id
+            );
+            let id = format!("{}/{}", m.repository, m.default_file().unwrap().filename);
+            let d = CATALOG
+                .iter()
+                .find(|d| d.id == id)
+                .expect("kommun model in CATALOG");
+            assert!(d.recommended_rank.is_some(), "{} has no rank", m.id);
+            for f in m.files.values() {
+                assert_eq!(f.sha256.len(), 64, "{}: bad sha256", m.id);
+                assert!(f.size > 0, "{}: no size", m.id);
+            }
+            assert_eq!(
+                m.revision.len(),
+                40,
+                "{}: revision must be a pinned commit",
+                m.id
+            );
+        }
+    }
+
+    #[test]
+    fn kommun_includes_multilingual_catalog_models() {
+        for inc in KOMMUN.include_from_catalog.iter() {
+            assert!(
+                CATALOG
+                    .iter()
+                    .any(|d| d.caps.architecture.is_some()
+                        && d.id.contains(&format!("/{}-", inc.id))),
+                "{} is not offered",
+                inc.id
+            );
+        }
+    }
+
+    #[test]
+    fn kommun_offers_pianissimo_and_kb_whisper() {
+        let ids: Vec<&str> = KOMMUN.models.iter().map(|m| m.id.as_str()).collect();
+        assert!(ids.contains(&"pianissimo-sv"));
+        assert!(ids.contains(&"kb-whisper-small"));
+        assert!(CATALOG.iter().filter(|d| d.recommended).count() >= 2);
     }
 }

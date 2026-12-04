@@ -1,4 +1,11 @@
-/* Handy Colors: every color the app uses comes from here. Pick by job:
+/* Diktera colors (fork of Handy): every color the app uses comes from here.
+ * Two palettes the user picks between, each with light and dark: Bärnsten
+ * (warm orange, the default, values in :root) and Lagun (turquoise-blue,
+ * `:root[data-palette="lagun"]` at the end). logo-primary is the bright accent
+ * for fills and decoration; background-ui is the deeper shade primary buttons
+ * use behind white text (both pass 5:1).
+ *
+ * Original Handy note: every color the app uses comes from here. Pick by job:
  * greys (ink-2, ink-3, line-strong, line, wash) for text, edges and fills;
  * logo-primary / background-ui for brand and primary actions; plum for keys
  * and picks (onboarding); moss / warning / error (+ -wash) for status.
@@ -9,14 +16,25 @@
   /* Palette source of truth. Each themed color is defined once as a
      light/dark pair; the active tokens below and the `data-theme` overrides
      in App.css reference these, so a hex value lives in exactly one place. */
-  --light-color-text: #0f0f0f;
-  --light-color-background: #fbfbfb;
-  --light-color-logo-primary: #faa2ca;
-  --light-color-logo-stroke: #382731;
+  /* Bärnsten (default palette). */
+  --light-color-text: #2b2420;
+  --light-color-background: #fbf6f0;
+  --light-color-logo-primary: #d9692a;
+  --light-color-logo-stroke: #2b2420;
+  /* Second tint for the demo wallpaper. */
+  --light-color-tint: #f3d9b8;
 
-  --dark-color-text: #fbfbfb;
-  --dark-color-background: #2c2b29;
-  --dark-color-logo-primary: #f28cbb;
+  --dark-color-text: #f6eee7;
+  --dark-color-background: #231d19;
+  --dark-color-logo-primary: #ee8a4e;
+  --dark-color-tint: #5a3a22;
+
+  /* Diktera: card surface, and accent-colored text that passes 4.5:1 on the
+     background in each mode. */
+  --light-color-surface: #ffffff;
+  --dark-color-surface: color-mix(in srgb, #ffffff 6%, var(--dark-color-background));
+  --light-color-accent-ink: var(--color-background-ui);
+  --dark-color-accent-ink: var(--dark-color-logo-primary);
 
   /* Status colors. Each has a -wash tint below. */
   --light-color-warning: #d97706;
@@ -55,10 +73,10 @@
     ),
     radial-gradient(
       90% 80% at 5% -5%,
-      color-mix(in srgb, #c7b9ef 55%, #fbfbfb) 0%,
+      color-mix(in srgb, var(--light-color-tint) 55%, #fbfbfb) 0%,
       transparent 62%
     ),
-    color-mix(in srgb, #e9e1f3 60%, #fbfbfb);
+    color-mix(in srgb, var(--light-color-tint) 35%, #fbfbfb);
   --dark-demo-wallpaper:
     radial-gradient(
       110% 80% at 90% 105%,
@@ -67,10 +85,10 @@
     ),
     radial-gradient(
       90% 80% at 5% -5%,
-      color-mix(in srgb, #7c68c0 38%, #1b1719) 0%,
+      color-mix(in srgb, var(--dark-color-tint) 38%, #1b1719) 0%,
       transparent 62%
     ),
-    #1f1a1e;
+    color-mix(in srgb, var(--dark-color-tint) 25%, #1b1719);
 
   /* The wordmark. Dark mode outlines it in white to cut down on pinks. */
   --light-color-wordmark: var(--light-color-logo-primary);
@@ -124,13 +142,15 @@
   );
 
   /* Tokens that do not change between light and dark */
-  --color-background-ui: #da5893;
+  --color-background-ui: #a8471a;
   --color-mid-gray: #808080;
 
   /* Active palette — defaults to light, follows the OS via the media query
      below, or is forced by `data-theme` (see the overrides below). */
   --color-text: var(--light-color-text);
   --color-background: var(--light-color-background);
+  --color-surface: var(--light-color-surface);
+  --color-accent-ink: var(--light-color-accent-ink);
   --color-logo-primary: var(--light-color-logo-primary);
   --color-warning: var(--light-color-warning);
   --color-error: var(--light-color-error);
@@ -169,6 +189,8 @@
   :root {
     --color-text: var(--dark-color-text);
     --color-background: var(--dark-color-background);
+    --color-surface: var(--dark-color-surface);
+    --color-accent-ink: var(--dark-color-accent-ink);
     --color-logo-primary: var(--dark-color-logo-primary);
     --color-warning: var(--dark-color-warning);
     --color-error: var(--dark-color-error);
@@ -202,6 +224,8 @@
 :root[data-theme="light"] {
   --color-text: var(--light-color-text);
   --color-background: var(--light-color-background);
+  --color-surface: var(--light-color-surface);
+  --color-accent-ink: var(--light-color-accent-ink);
   --color-logo-primary: var(--light-color-logo-primary);
   --color-warning: var(--light-color-warning);
   --color-error: var(--light-color-error);
@@ -224,6 +248,8 @@
 :root[data-theme="dark"] {
   --color-text: var(--dark-color-text);
   --color-background: var(--dark-color-background);
+  --color-surface: var(--dark-color-surface);
+  --color-accent-ink: var(--dark-color-accent-ink);
   --color-logo-primary: var(--dark-color-logo-primary);
   --color-warning: var(--dark-color-warning);
   --color-error: var(--dark-color-error);
@@ -241,4 +267,21 @@
   --color-moss-wash: var(--dark-color-moss-wash);
   --color-warning-wash: var(--dark-color-warning-wash);
   --color-error-wash: var(--dark-color-error-wash);
+}
+
+/* Lagun: the turquoise-blue palette. Overrides only the palette's source
+   values; every derived token (active colors, washes, wallpaper) follows. */
+:root[data-palette="lagun"] {
+  --light-color-text: #1f2a2c;
+  --light-color-background: #f3f8f8;
+  --light-color-logo-primary: #1c9aa8;
+  --light-color-logo-stroke: #1f2a2c;
+  --light-color-tint: #bfe3e6;
+
+  --dark-color-text: #eaf3f4;
+  --dark-color-background: #172123;
+  --dark-color-logo-primary: #3db6c3;
+  --dark-color-tint: #1d4a50;
+
+  --color-background-ui: #0f6e79;
 }

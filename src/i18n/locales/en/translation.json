@@ -14,18 +14,20 @@
   },
   "sidebar": {
     "general": "General",
-    "models": "Models",
+    "models": "Voice model",
     "advanced": "Advanced",
     "postProcessing": "Post Process",
     "history": "History",
     "debug": "Debug",
-    "about": "About"
+    "about": "About",
+    "words": "Custom words",
+    "label": "Settings"
   },
   "onboarding": {
     "customModelDescription": "Not officially supported",
     "migration": {
       "title": "Your models need an update",
-      "description": "Handy now uses a newer kind of model. Download the new version to keep transcribing. Old versions will be removed.",
+      "description": "Diktera now uses a newer kind of model. Download the new version to keep transcribing. Old versions will be removed.",
       "replaces": "Replaces {{name}}",
       "oldFormat": "Old format",
       "failed": "Download failed",
@@ -62,11 +64,11 @@
     "permissions": {
       "microphone": {
         "name": "Microphone",
-        "why": "So Handy can hear you. Audio is turned into text on this computer and never uploaded."
+        "why": "So Diktera can hear you. Audio is turned into text on this computer and never uploaded."
       },
       "accessibility": {
         "name": "Accessibility",
-        "why": "So your shortcut works in every app, and Handy can type the text where your cursor is."
+        "why": "So your shortcut works in every app, and Diktera can type the text where your cursor is."
       },
       "errors": {
         "checkFailed": "Failed to check permissions. Please try again.",
@@ -80,12 +82,12 @@
       "openSettings": "Open settings",
       "allowed": "Allowed",
       "waiting": "Waiting",
-      "turnOnMac": "Turn on Handy in System Settings, then come back here.",
+      "turnOnMac": "Turn on Diktera in System Settings, then come back here.",
       "turnOnWindows": "Turn on microphone access in Windows Settings, then come back here.",
       "hintBoth": "Allow both to continue",
       "hintMicrophone": "Allow the microphone to continue",
       "welcomeBack": "Welcome back. Picking up where you left off.",
-      "relaunch": "Shortcut not responding after this? <relaunch>Relaunch Handy</relaunch> and you'll land right back here."
+      "relaunch": "Shortcut not responding after this? <relaunch>Relaunch Diktera</relaunch> and you'll land right back here."
     },
     "shell": {
       "back": "Back",
@@ -96,11 +98,11 @@
       "title": "Speak instead of typing, in any app",
       "subtitle": "Pick the languages you will dictate in",
       "languagesLabel": "Languages",
-      "noMatch": "No language matches “{{query}}”. Handy's models cover about 100 languages; more are in settings.",
+      "noMatch": "No language matches “{{query}}”. Diktera's models cover about 100 languages; more are in settings.",
       "appLanguage": "App language",
       "menusIn": "Menus in <b>{{language}}</b>",
       "chinese": {
-        "question": "You speak {{languages}}. Which characters should Handy write?",
+        "question": "You speak {{languages}}. Which characters should Diktera write?",
         "label": "Chinese characters",
         "zh-Hans": "Simplified",
         "zh-Hant": "Taiwan",
@@ -170,7 +172,7 @@
     },
     "try": {
       "title": "Give it a try!",
-      "subtitle": "Handy's in the corner to help walk you through it",
+      "subtitle": "Diktera's in the corner to help walk you through it",
       "noteLabel": "Note",
       "placeholder": "New note",
       "hold": "Hold <keys/> and talk.",
@@ -198,14 +200,14 @@
     },
     "done": {
       "title": "You're all set",
-      "subMac": "Handy's in your menu bar now. Hold or tap <keys/> in any app to talk.",
-      "subTray": "Handy's in your system tray now. Hold or tap <keys/> in any app to talk.",
+      "subMac": "Diktera's in your menu bar now. Hold or tap <keys/> in any app to talk.",
+      "subTray": "Diktera's in your system tray now. Hold or tap <keys/> in any app to talk.",
       "hint": "You can change these later in Settings",
       "highFiveLabel": "High five",
-      "atLogin": "Start Handy when I log in",
+      "atLogin": "Start Diktera when I log in",
       "finish": "Done",
       "panel": {
-        "name": "Handy",
+        "name": "Diktera",
         "ready": "Ready",
         "languages": "Languages",
         "model": "Speech model",
@@ -217,6 +219,44 @@
     "linux": {
       "tryIt": "Not working? <guide>Linux setup guide</guide>",
       "done": "Not working in other apps? <guide>Linux setup guide</guide>"
+    },
+    "diktera": {
+      "welcome": {
+        "title": "Speak.\nDiktera writes.",
+        "body": "Hold a shortcut and say what you want to write. The text lands where your cursor is, in any app.",
+        "private": "Everything happens on your computer. Audio is never sent anywhere.",
+        "languagesTitle": "Which languages do you speak?",
+        "languagesSub": "Pick one or more. The next step suggests a model that handles them."
+      },
+      "model": {
+        "title": "Choose a voice model",
+        "subtitle": "The model downloads once and then runs on your computer. You can switch any time.",
+        "download": "Download and continue",
+        "downloaded": "Downloaded",
+        "more_one": "More models ({{count}})",
+        "more_other": "More models ({{count}})",
+        "languages_one": "{{count}} language",
+        "languages_other": "{{count}} languages",
+        "wait": "About {{seconds}} s",
+        "waitNote": "Roughly how long you wait for the text after 30 seconds of speech",
+        "role": {
+          "pick": "Recommended",
+          "faster": "Faster",
+          "accurate": "Most accurate"
+        },
+        "allYours": "All your languages",
+        "only": "Only {{languages}}"
+      },
+      "try": {
+        "title": "Try it",
+        "sub": "Hold the keys and speak. Let go when you're done.",
+        "label": "Write here by speaking",
+        "placeholder": "For example: I spoke with the family and we'll meet on Thursday.",
+        "tip": "It works in every app, just like here.",
+        "done": "Done",
+        "downloading": "{{model}} is downloading. Try it once it's ready, or press Done and try later.",
+        "microphone": "Microphone"
+      }
     }
   },
   "modelTable": {
@@ -330,7 +370,7 @@
     "general": {
       "title": "General",
       "shortcut": {
-        "title": "Handy Shortcuts",
+        "title": "Diktera Shortcuts",
         "description": "Configure keyboard shortcuts to trigger speech-to-text recording",
         "loading": "Loading shortcuts...",
         "none": "No shortcuts configured",
@@ -372,7 +412,7 @@
       },
       "preferredLanguages": {
         "title": "Preferred Languages",
-        "description": "The languages you speak. Handy uses them to recommend models.",
+        "description": "The languages you speak. Diktera uses them to recommend models.",
         "noMatch": "No language matches “{{query}}”",
         "weak": "No model recognizes {{languages}} well yet."
       },
@@ -399,17 +439,17 @@
         "fits": "For your languages",
         "untested": "Untested"
       },
-      "untestedNote": "Not tested with Handy. They may be slower or make more mistakes.",
+      "untestedNote": "Not tested with Diktera. They may be slower or make more mistakes.",
       "untestedHidden_one": "{{count}} more model isn’t tuned for dictation. Search to find it.",
       "untestedHidden_other": "{{count}} more models aren’t tuned for dictation. Search to find one.",
-      "emptyYours": "No models yet. Pick one below: it downloads, then Handy uses it.",
+      "emptyYours": "No models yet. Pick one below: it downloads, then Diktera uses it.",
       "showMore": "Show {{count}} more",
       "showFewer": "Show fewer",
       "download": "Download and use",
       "downloadingThenUse": "{{percent}}% of {{total}}, then switches",
       "loading": "Loading…",
       "deleteAsk": "Delete {{name}}? It frees {{size}}.",
-      "deleteAskActive": "Delete {{name}}? Handy can’t transcribe until you pick another.",
+      "deleteAskActive": "Delete {{name}}? Diktera can’t transcribe until you pick another.",
       "cancel": "Cancel",
       "deleteModel": "Delete {{name}}",
       "cancelDownload": "Stop downloading {{name}}",
@@ -423,14 +463,14 @@
         "marks": "? hasn’t been measured yet. — doesn’t hear that language."
       },
       "retiredNotice": {
-        "title": "Old models no longer work with Handy",
+        "title": "Old models no longer work with Diktera",
         "description": "They're taking up {{size}} on your computer.",
         "delete": "Delete models",
         "deleteFailed": "Some old models couldn't be deleted. Check the log for details."
       },
       "rescan": {
         "label": "Rescan",
-        "tooltip": "Rescan for models added to the models folder or Hugging Face cache outside Handy"
+        "tooltip": "Rescan for models added to the models folder or Hugging Face cache outside Diktera"
       }
     },
     "languages": {
@@ -500,11 +540,11 @@
       },
       "autostart": {
         "label": "Launch on Startup",
-        "description": "Automatically start Handy when you log in to your computer."
+        "description": "Automatically start Diktera when you log in to your computer."
       },
       "showTrayIcon": {
         "label": "Show Tray Icon",
-        "description": "Display the Handy icon in the system tray."
+        "description": "Display the Diktera icon in the system tray."
       },
       "overlay": {
         "style": {
@@ -716,7 +756,8 @@
       "showMore": "Show more",
       "showLess": "Show less",
       "dropTitle": "Drop to transcribe",
-      "dropDescription": "It'll show up in History."
+      "dropDescription": "It'll show up in History.",
+      "off": "History is off. Diktera keeps no recordings or text. Turn it on under General → History and privacy."
     },
     "debug": {
       "title": "Debug",
@@ -741,7 +782,7 @@
       },
       "updateChecks": {
         "label": "Check for Updates",
-        "description": "Automatically check for new versions of Handy",
+        "description": "Automatically check for new versions of Diktera",
         "lockedDescription": "Disabled by system configuration (HANDY_DISABLE_UPDATER)"
       },
       "whatsNewPreview": {
@@ -787,14 +828,15 @@
         "entries": "entries"
       },
       "recordingRetention": {
-        "title": "Auto-Delete Recordings",
-        "description": "Automatically delete old recordings to save space",
+        "title": "Keep history",
+        "description": "Recordings and text are only stored on this computer. Choose how long, or turn it off. Starred entries are always kept.",
         "never": "Never",
         "preserveLimit": "Keep latest {{count}}",
         "days3": "After 3 days",
         "weeks2": "After 2 weeks",
         "months3": "After 3 months",
-        "placeholder": "Select retention period..."
+        "placeholder": "Select retention period...",
+        "off": "Don't save"
       },
       "alwaysOnMicrophone": {
         "label": "Always-On Microphone",
@@ -847,7 +889,7 @@
       },
       "keyboardDiagnostic": {
         "title": "Keyboard Diagnostic",
-        "description": "Checks whether keyboard events reach Handy. Only event counts are recorded — never which keys you press.",
+        "description": "Checks whether keyboard events reach Diktera. Only event counts are recorded — never which keys you press.",
         "run": "Run 10s diagnostic",
         "running": "Listening… press your shortcut a few times (e.g. Option+Space)",
         "secureInputLabel": "Secure Input",
@@ -861,7 +903,7 @@
         "mouse": "Mouse",
         "verdictBlocked": "Secure Input is blocking key events — keyed shortcuts cannot work until it is resolved.",
         "verdictSuspicious": "Modifier events arrived but no key events — something is suppressing keys even though Secure Input reports disabled. Please report this on GitHub.",
-        "verdictOk": "Key events are reaching Handy normally.",
+        "verdictOk": "Key events are reaching Diktera normally.",
         "verdictNoEvents": "No events captured — did you press any keys during the test?",
         "failed": "Diagnostic failed: {{error}}"
       }
@@ -870,34 +912,69 @@
       "title": "About",
       "version": {
         "title": "Version",
-        "description": "Current version of Handy"
+        "description": "Current version of Diktera"
       },
       "whatsNewUpdates": {
         "label": "Show What's New",
-        "description": "Show release notes after Handy updates"
+        "description": "Show release notes after Diktera updates"
       },
       "appDataDirectory": {
         "title": "App Data Directory",
-        "description": "Location where Handy stores its data"
-      },
-      "sourceCode": {
-        "title": "Source Code",
-        "description": "View source code and contribute",
-        "button": "View on GitHub"
-      },
-      "supportDevelopment": {
-        "title": "Support Development",
-        "description": "Help us continue building Handy",
-        "button": "Donate"
+        "description": "Location where Diktera stores its data"
       },
       "acknowledgments": {
         "title": "Acknowledgments",
+        "handy": {
+          "title": "Handy",
+          "description": "Diktera is built on Handy, an open speech-to-text app by CJ Pais.",
+          "details": "Handy is free software under the MIT license. Diktera is an independent fork with its own design and Swedish voice models."
+        },
+        "kbWhisper": {
+          "title": "KB-Whisper",
+          "description": "Swedish voice models from KBLab at the National Library of Sweden.",
+          "details": "Trained on tens of thousands of hours of Swedish speech and released openly for everyone."
+        },
+        "pianissimo": {
+          "title": "Klang Pianissimo",
+          "description": "Swedish voice model from Klang.",
+          "details": "A fast, accurate model for Swedish, made to run locally."
+        },
         "ggml": {
           "title": "ggml",
-          "description": "High-performance tensor library for on-device machine learning inference",
-          "details": "Handy's local speech-to-text is built on transcribe.cpp and ggml. Thanks to the amazing work by Georgi Gerganov and contributors."
+          "description": "The engine that runs the voice models locally.",
+          "details": "Thanks to Georgi Gerganov and contributors for the work that makes fast speech recognition possible on ordinary computers."
         }
+      },
+      "privacy": {
+        "title": "Everything stays on this computer",
+        "description": "Audio and text are never sent to an external server. Speech recognition runs entirely on this computer."
       }
+    },
+    "appearance": {
+      "title": "Appearance"
+    },
+    "privacy": {
+      "title": "History and privacy"
+    },
+    "words": {
+      "intro": "Add names, terms and abbreviations Diktera should spell right, such as names of systems, places and colleagues."
+    },
+    "translation": {
+      "title": "Translate into",
+      "description": "With the post-processing shortcut, the local model translates what you say. The regular shortcut writes as usual.",
+      "off": "No translation",
+      "promptName": "Translate into {{language}}"
+    },
+    "voiceModels": {
+      "intro": "Models for {{languages}}. You can download several and switch any time.",
+      "changeLanguages": "Change languages",
+      "download": "Download",
+      "use": "Use",
+      "inUse": "In use",
+      "cancel": "Cancel",
+      "checking": "Checking…",
+      "remove": "Remove {{model}}",
+      "own": "Your own model"
     }
   },
   "footer": {
@@ -916,7 +993,7 @@
     "portableUpdateBrowseButton": "Open GitHub Releases"
   },
   "whatsNew": {
-    "title": "New in Handy v{{version}}"
+    "title": "New in Diktera v{{version}}"
   },
   "common": {
     "playbackPosition": "Playback position",
@@ -943,7 +1020,7 @@
     "microphoneSilentTitle": "Microphone Is Silent",
     "microphoneSilent": "Your microphone sent only silence. Check that it isn't muted, or choose a different microphone in Settings.",
     "recordingFailedTitle": "Failed to Start Recording",
-    "modelLoadFailed": "Handy couldn't load this model. Try again or choose a different one.",
+    "modelLoadFailed": "Diktera couldn't load this model. Try again or choose a different one.",
     "modelLoadFailedTitle": "Failed to Load Model",
     "noModelSelected": "Download or select a model in Settings > Models.",
     "noModelSelectedTitle": "No Model Selected",
@@ -951,7 +1028,7 @@
     "pasteFailedTitle": "Failed to Paste Text",
     "pasteFailed": "Text could not be pasted into the active application.",
     "pasteBlockedElevatedTitle": "Can't Paste into Admin Apps",
-    "pasteBlockedElevated": "The active application is running as administrator, so Handy can't paste into it. You can copy the transcript from History.",
+    "pasteBlockedElevated": "The active application is running as administrator, so Diktera can't paste into it. You can copy the transcript from History.",
     "postProcessFailedTitle": "Pasted Without Post-Processing",
     "postProcessFailed": "Post Process didn't finish, so the transcript was pasted as is.",
     "filePostProcessFailedTitle": "Transcribed Without Post-Processing",
@@ -968,11 +1045,11 @@
   },
   "appLanguage": {
     "title": "Application Language",
-    "description": "Change the language of the Handy interface"
+    "description": "Change the language of the Diktera interface"
   },
   "theme": {
     "title": "Application Theme",
-    "description": "Choose whether Handy follows your system theme or stays light or dark",
+    "description": "Choose whether Diktera follows your system theme or stays light or dark",
     "options": {
       "system": "System",
       "light": "Light",
@@ -994,5 +1071,22 @@
     "learnMore": "How to fix",
     "recorderBlocked": "Can't record shortcuts right now — macOS Secure Input is blocking key events. Resolve the Secure Input warning first.",
     "dismiss": "Dismiss"
+  },
+  "palette": {
+    "title": "Color theme",
+    "description": "Choose the color for buttons, highlights and the recording bar",
+    "options": {
+      "barnsten": "Bärnsten",
+      "lagun": "Lagun"
+    }
+  },
+  "modelDescriptions": {
+    "pianissimo": "Klang's Swedish model, trained on dialects too. Fast even on basic computers.",
+    "kbSmall": "The National Library of Sweden's Swedish model. Good balance of accuracy and speed.",
+    "kbBase": "Smallest and fastest, for the weakest computers. Makes more mistakes.",
+    "kbMedium": "The most accurate KB model, but needs a faster computer.",
+    "parakeetV3": "Fast and accurate in 25 European languages. Good if you speak several languages.",
+    "whisperSmall": "A small model that handles many languages, but makes more mistakes.",
+    "whisperTurbo": "Accurate in many languages, but slow without a graphics card."
   }
 }

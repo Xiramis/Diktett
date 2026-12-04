@@ -16,7 +16,7 @@ export const RecordingRetentionPeriodSelector: React.FC<RecordingRetentionPeriod
     const { getSetting, updateSetting, isUpdating } = useSettings();
 
     const selectedRetentionPeriod =
-      getSetting("recording_retention_period") || "never";
+      getSetting("recording_retention_period") || "off";
     const historyLimit = getSetting("history_limit") || 5;
 
     const handleRetentionPeriodSelect = async (period: string) => {
@@ -27,7 +27,7 @@ export const RecordingRetentionPeriodSelector: React.FC<RecordingRetentionPeriod
     };
 
     const retentionOptions = [
-      { value: "never", label: t("settings.debug.recordingRetention.never") },
+      { value: "off", label: t("settings.debug.recordingRetention.off") },
       {
         value: "preserve_limit",
         label: t("settings.debug.recordingRetention.preserveLimit", {
@@ -40,6 +40,7 @@ export const RecordingRetentionPeriodSelector: React.FC<RecordingRetentionPeriod
         value: "months3",
         label: t("settings.debug.recordingRetention.months3"),
       },
+      { value: "never", label: t("settings.debug.recordingRetention.never") },
     ];
 
     return (

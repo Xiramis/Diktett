@@ -19,13 +19,15 @@
     "postProcessing": "Utófeldolgozás",
     "history": "Előzmények",
     "debug": "Hibakeresés",
-    "about": "Névjegy"
+    "about": "Névjegy",
+    "words": "Custom words",
+    "label": "Settings"
   },
   "onboarding": {
     "customModelDescription": "Hivatalosan nem támogatott",
     "migration": {
       "title": "A modelljeidet frissíteni kell",
-      "description": "A Handy mostantól újabb típusú modellt használ. Töltsd le az új verziót, hogy továbbra is működjön az átírás. A régi verziók törlődnek.",
+      "description": "A Diktera mostantól újabb típusú modellt használ. Töltsd le az új verziót, hogy továbbra is működjön az átírás. A régi verziók törlődnek.",
       "replaces": "Ezt váltja fel: {{name}}",
       "oldFormat": "Régi formátum",
       "failed": "A letöltés sikertelen",
@@ -62,11 +64,11 @@
     "permissions": {
       "microphone": {
         "name": "Mikrofon",
-        "why": "Hogy a Handy hallja a hangodat. A hang ezen a számítógépen alakul szöveggé, és soha nem töltődik fel."
+        "why": "Hogy a Diktera hallja a hangodat. A hang ezen a számítógépen alakul szöveggé, és soha nem töltődik fel."
       },
       "accessibility": {
         "name": "Kisegítő lehetőségek",
-        "why": "Hogy a billentyűparancs minden alkalmazásban működjön, és a Handy oda írhassa a szöveget, ahol a kurzor van."
+        "why": "Hogy a billentyűparancs minden alkalmazásban működjön, és a Diktera oda írhassa a szöveget, ahol a kurzor van."
       },
       "errors": {
         "checkFailed": "Az engedélyek ellenőrzése sikertelen. Próbáld újra.",
@@ -80,12 +82,12 @@
       "openSettings": "Beállítások megnyitása",
       "allowed": "Engedélyezve",
       "waiting": "Várakozás",
-      "turnOnMac": "Kapcsold be a Handyt a Rendszerbeállításokban, majd gyere vissza ide.",
+      "turnOnMac": "Kapcsold be a Dikterat a Rendszerbeállításokban, majd gyere vissza ide.",
       "turnOnWindows": "Kapcsold be a mikrofonhozzáférést a Windows beállításaiban, majd gyere vissza ide.",
       "hintBoth": "A folytatáshoz engedélyezd mindkettőt",
       "hintMicrophone": "A folytatáshoz engedélyezd a mikrofont",
       "welcomeBack": "Üdv újra! Ott folytatjuk, ahol abbahagytad.",
-      "relaunch": "Ezután sem reagál a billentyűparancs? <relaunch>Indítsd újra a Handyt</relaunch>, és pontosan ide térsz vissza."
+      "relaunch": "Ezután sem reagál a billentyűparancs? <relaunch>Indítsd újra a Dikterat</relaunch>, és pontosan ide térsz vissza."
     },
     "shell": {
       "back": "Vissza",
@@ -96,11 +98,11 @@
       "title": "Beszélj gépelés helyett, bármelyik alkalmazásban",
       "subtitle": "Válaszd ki a nyelveket, amelyeken diktálni fogsz",
       "languagesLabel": "Nyelvek",
-      "noMatch": "Nincs találat erre: „{{query}}”. A Handy modelljei körülbelül 100 nyelvet ismernek; a többit a beállításokban találod.",
+      "noMatch": "Nincs találat erre: „{{query}}”. A Diktera modelljei körülbelül 100 nyelvet ismernek; a többit a beállításokban találod.",
       "appLanguage": "Az alkalmazás nyelve",
       "menusIn": "Menük nyelve: <b>{{language}}</b>",
       "chinese": {
-        "question": "Beszélt nyelveid: {{languages}}. Milyen írásjegyekkel írjon a Handy?",
+        "question": "Beszélt nyelveid: {{languages}}. Milyen írásjegyekkel írjon a Diktera?",
         "label": "Kínai írásjegyek",
         "zh-Hans": "Egyszerűsített",
         "zh-Hant": "Tajvani",
@@ -170,7 +172,7 @@
     },
     "try": {
       "title": "Próbáld ki!",
-      "subtitle": "A Handy ott van a sarokban, és végigvezet rajta",
+      "subtitle": "A Diktera ott van a sarokban, és végigvezet rajta",
       "noteLabel": "Jegyzet",
       "placeholder": "Új jegyzet",
       "hold": "Tartsd lenyomva: <keys/>, és beszélj.",
@@ -198,14 +200,14 @@
     },
     "done": {
       "title": "Minden kész",
-      "subMac": "A Handy mostantól a menüsorban van. Bármelyik alkalmazásban tartsd lenyomva vagy koppints: <keys/>, és beszélj.",
-      "subTray": "A Handy mostantól a tálcán van. Bármelyik alkalmazásban tartsd lenyomva vagy koppints: <keys/>, és beszélj.",
+      "subMac": "A Diktera mostantól a menüsorban van. Bármelyik alkalmazásban tartsd lenyomva vagy koppints: <keys/>, és beszélj.",
+      "subTray": "A Diktera mostantól a tálcán van. Bármelyik alkalmazásban tartsd lenyomva vagy koppints: <keys/>, és beszélj.",
       "hint": "Ezeket később módosíthatod a Beállításokban",
       "highFiveLabel": "Pacsi",
-      "atLogin": "A Handy indítása bejelentkezéskor",
+      "atLogin": "A Diktera indítása bejelentkezéskor",
       "finish": "Kész",
       "panel": {
-        "name": "Handy",
+        "name": "Diktera",
         "ready": "Kész",
         "languages": "Nyelvek",
         "model": "Beszédmodell",
@@ -217,6 +219,44 @@
     "linux": {
       "tryIt": "Nem működik? <guide>Linux beállítási útmutató</guide>",
       "done": "Más alkalmazásokban nem működik? <guide>Linux beállítási útmutató</guide>"
+    },
+    "diktera": {
+      "welcome": {
+        "title": "Speak.\nDiktera writes.",
+        "body": "Hold a shortcut and say what you want to write. The text lands where your cursor is, in any app.",
+        "private": "Everything happens on your computer. Audio is never sent anywhere.",
+        "languagesTitle": "Which languages do you speak?",
+        "languagesSub": "Pick one or more. The next step suggests a model that handles them."
+      },
+      "model": {
+        "title": "Choose a voice model",
+        "subtitle": "The model downloads once and then runs on your computer. You can switch any time.",
+        "download": "Download and continue",
+        "downloaded": "Downloaded",
+        "more_one": "More models ({{count}})",
+        "more_other": "More models ({{count}})",
+        "languages_one": "{{count}} language",
+        "languages_other": "{{count}} languages",
+        "wait": "About {{seconds}} s",
+        "waitNote": "Time is the wait after 30 seconds of speech",
+        "role": {
+          "pick": "Recommended",
+          "faster": "Faster",
+          "accurate": "Most accurate"
+        },
+        "allYours": "All your languages",
+        "only": "Only {{languages}}"
+      },
+      "try": {
+        "title": "Try it",
+        "sub": "Hold the keys and speak. Let go when you're done.",
+        "label": "Write here by speaking",
+        "placeholder": "For example: I spoke with the family and we'll meet on Thursday.",
+        "tip": "It works in every app, just like here.",
+        "done": "Done",
+        "downloading": "{{model}} is downloading. Try it once it's ready, or press Done and try later.",
+        "microphone": "Microphone"
+      }
     }
   },
   "modelTable": {
@@ -330,7 +370,7 @@
     "general": {
       "title": "Általános",
       "shortcut": {
-        "title": "Handy billentyűparancsok",
+        "title": "Diktera billentyűparancsok",
         "description": "Állítsd be a billentyűparancsokat, amelyek elindítják a beszédfelvételt és az átírást",
         "loading": "Billentyűparancsok betöltése...",
         "none": "Nincs beállított billentyűparancs",
@@ -372,7 +412,7 @@
       },
       "preferredLanguages": {
         "title": "Előnyben részesített nyelvek",
-        "description": "A nyelvek, amelyeken beszélsz. A Handy ezek alapján ajánl modelleket.",
+        "description": "A nyelvek, amelyeken beszélsz. A Diktera ezek alapján ajánl modelleket.",
         "noMatch": "Nincs találat erre: „{{query}}”",
         "weak": "Ezt egyik modell sem ismeri fel még jól: {{languages}}."
       },
@@ -399,17 +439,17 @@
         "fits": "A nyelveidhez",
         "untested": "Nem tesztelt"
       },
-      "untestedNote": "Nem teszteltük őket a Handyvel. Lassabbak lehetnek, vagy több hibát véthetnek.",
+      "untestedNote": "Nem teszteltük őket a Dikteravel. Lassabbak lehetnek, vagy több hibát véthetnek.",
       "untestedHidden_one": "Még {{count}} modell nincs diktálásra hangolva. Kereséssel megtalálod.",
       "untestedHidden_other": "Még {{count}} modell nincs diktálásra hangolva. Kereséssel megtalálod őket.",
-      "emptyYours": "Még nincs modell. Válassz egyet lent: letöltődik, majd a Handy használja.",
+      "emptyYours": "Még nincs modell. Válassz egyet lent: letöltődik, majd a Diktera használja.",
       "showMore": "Még {{count}} megjelenítése",
       "showFewer": "Kevesebb megjelenítése",
       "download": "Letöltés és használat",
       "downloadingThenUse": "{{percent}}% letöltve ({{total}}), utána átvált",
       "loading": "Betöltés…",
       "deleteAsk": "Törlöd ezt: {{name}}? {{size}} szabadul fel.",
-      "deleteAskActive": "Törlöd ezt: {{name}}? A Handy nem tud átírni, amíg másikat nem választasz.",
+      "deleteAskActive": "Törlöd ezt: {{name}}? A Diktera nem tud átírni, amíg másikat nem választasz.",
       "cancel": "Mégse",
       "deleteModel": "Törlés: {{name}}",
       "cancelDownload": "Letöltés leállítása: {{name}}",
@@ -423,14 +463,14 @@
         "marks": "? még nem mértük. – nem érti az adott nyelvet."
       },
       "retiredNotice": {
-        "title": "A régi modellek már nem működnek a Handyvel",
+        "title": "A régi modellek már nem működnek a Dikteravel",
         "description": "{{size}} helyet foglalnak a számítógépeden.",
         "delete": "Modellek törlése",
         "deleteFailed": "Néhány régi modellt nem sikerült törölni. A részleteket a naplóban találod."
       },
       "rescan": {
         "label": "Újrakeresés",
-        "tooltip": "A modellek mappájába vagy a Hugging Face gyorsítótárába a Handyn kívül hozzáadott modellek keresése"
+        "tooltip": "A modellek mappájába vagy a Hugging Face gyorsítótárába a Dikteran kívül hozzáadott modellek keresése"
       }
     },
     "languages": {
@@ -500,11 +540,11 @@
       },
       "autostart": {
         "label": "Automatikus indítás",
-        "description": "A Handy automatikus indítása, amikor bejelentkezel a számítógépedre."
+        "description": "A Diktera automatikus indítása, amikor bejelentkezel a számítógépedre."
       },
       "showTrayIcon": {
         "label": "Tálcaikon megjelenítése",
-        "description": "A Handy ikonjának megjelenítése a tálcán."
+        "description": "A Diktera ikonjának megjelenítése a tálcán."
       },
       "overlay": {
         "style": {
@@ -716,7 +756,8 @@
       "showMore": "Több megjelenítése",
       "showLess": "Kevesebb megjelenítése",
       "dropTitle": "Engedd el az átíráshoz",
-      "dropDescription": "Megjelenik az Előzményekben."
+      "dropDescription": "Megjelenik az Előzményekben.",
+      "off": "History is off. Diktera keeps no recordings or text. Turn it on under General → History and privacy."
     },
     "debug": {
       "title": "Hibakeresés",
@@ -741,7 +782,7 @@
       },
       "updateChecks": {
         "label": "Frissítések keresése",
-        "description": "A Handy új verzióinak automatikus keresése",
+        "description": "A Diktera új verzióinak automatikus keresése",
         "lockedDescription": "A rendszerkonfiguráció letiltotta (HANDY_DISABLE_UPDATER)"
       },
       "whatsNewPreview": {
@@ -794,7 +835,8 @@
         "days3": "3 nap után",
         "weeks2": "2 hét után",
         "months3": "3 hónap után",
-        "placeholder": "Megőrzési idő kiválasztása..."
+        "placeholder": "Megőrzési idő kiválasztása...",
+        "off": "Don't save"
       },
       "alwaysOnMicrophone": {
         "label": "Mindig bekapcsolt mikrofon",
@@ -847,7 +889,7 @@
       },
       "keyboardDiagnostic": {
         "title": "Billentyűzet-diagnosztika",
-        "description": "Ellenőrzi, eljutnak-e a billentyűesemények a Handyhez. Csak az események számát rögzíti, soha azt, hogy mely billentyűket nyomod meg.",
+        "description": "Ellenőrzi, eljutnak-e a billentyűesemények a Dikterahez. Csak az események számát rögzíti, soha azt, hogy mely billentyűket nyomod meg.",
         "run": "10 mp-es diagnosztika futtatása",
         "running": "Figyelés… nyomd meg néhányszor a billentyűparancsodat (pl. Option+Space)",
         "secureInputLabel": "Biztonságos bevitel",
@@ -861,7 +903,7 @@
         "mouse": "Egér",
         "verdictBlocked": "A Biztonságos bevitel blokkolja a billentyűeseményeket, a billentyűparancsok nem működhetnek, amíg ez meg nem oldódik.",
         "verdictSuspicious": "Módosítóesemények érkeztek, de billentyűesemények nem: valami elnyeli a billentyűket, bár a Biztonságos bevitel kikapcsoltnak jelzi magát. Jelezd ezt a GitHubon.",
-        "verdictOk": "A billentyűesemények rendesen eljutnak a Handyhez.",
+        "verdictOk": "A billentyűesemények rendesen eljutnak a Dikterahez.",
         "verdictNoEvents": "Nem érkezett esemény. Nyomtál meg billentyűket a teszt alatt?",
         "failed": "A diagnosztika sikertelen: {{error}}"
       }
@@ -870,34 +912,69 @@
       "title": "Névjegy",
       "version": {
         "title": "Verzió",
-        "description": "A Handy jelenlegi verziója"
+        "description": "A Diktera jelenlegi verziója"
       },
       "whatsNewUpdates": {
         "label": "Újdonságok megjelenítése",
-        "description": "A kiadási jegyzetek megjelenítése a Handy frissítései után"
+        "description": "A kiadási jegyzetek megjelenítése a Diktera frissítései után"
       },
       "appDataDirectory": {
         "title": "Alkalmazásadatok mappája",
-        "description": "A hely, ahol a Handy az adatait tárolja"
-      },
-      "sourceCode": {
-        "title": "Forráskód",
-        "description": "A forráskód megtekintése és közreműködés",
-        "button": "Megtekintés a GitHubon"
-      },
-      "supportDevelopment": {
-        "title": "A fejlesztés támogatása",
-        "description": "Segíts, hogy tovább építhessük a Handyt",
-        "button": "Adományozás"
+        "description": "A hely, ahol a Diktera az adatait tárolja"
       },
       "acknowledgments": {
         "title": "Köszönetnyilvánítás",
+        "handy": {
+          "title": "Handy",
+          "description": "Diktera is built on Handy, an open speech-to-text app by CJ Pais.",
+          "details": "Handy is free software under the MIT license. Diktera is an independent fork with its own design and Swedish voice models."
+        },
+        "kbWhisper": {
+          "title": "KB-Whisper",
+          "description": "Swedish voice models from KBLab at the National Library of Sweden.",
+          "details": "Trained on tens of thousands of hours of Swedish speech and released openly for everyone."
+        },
+        "pianissimo": {
+          "title": "Klang Pianissimo",
+          "description": "Swedish voice model from Klang.",
+          "details": "A fast, accurate model for Swedish, made to run locally."
+        },
         "ggml": {
           "title": "ggml",
           "description": "Nagy teljesítményű tenzorkönyvtár gépi tanulási modellek eszközön történő futtatásához",
-          "details": "A Handy helyi beszédfelismerése a transcribe.cpp-re és a ggml-re épül. Köszönet Georgi Gerganov és a közreműködők csodálatos munkájáért."
+          "details": "A Diktera helyi beszédfelismerése a transcribe.cpp-re és a ggml-re épül. Köszönet Georgi Gerganov és a közreműködők csodálatos munkájáért."
         }
+      },
+      "privacy": {
+        "title": "Everything stays on this computer",
+        "description": "Audio and text are never sent to an external server. Speech recognition runs entirely on this computer."
       }
+    },
+    "appearance": {
+      "title": "Appearance"
+    },
+    "privacy": {
+      "title": "History and privacy"
+    },
+    "words": {
+      "intro": "Add names, terms and abbreviations Diktera should spell right, such as names of systems, places and colleagues."
+    },
+    "translation": {
+      "title": "Translate into",
+      "description": "With the post-processing shortcut, the local model translates what you say. The regular shortcut writes as usual.",
+      "off": "No translation",
+      "promptName": "Translate into {{language}}"
+    },
+    "voiceModels": {
+      "intro": "Models for {{languages}}. You can download several and switch any time.",
+      "changeLanguages": "Change languages",
+      "download": "Download",
+      "use": "Use",
+      "inUse": "In use",
+      "cancel": "Cancel",
+      "checking": "Checking…",
+      "remove": "Remove {{model}}",
+      "own": "Your own model"
     }
   },
   "footer": {
@@ -916,7 +993,7 @@
     "portableUpdateBrowseButton": "GitHub Releases megnyitása"
   },
   "whatsNew": {
-    "title": "A Handy v{{version}} újdonságai"
+    "title": "A Diktera v{{version}} újdonságai"
   },
   "common": {
     "playbackPosition": "Lejátszási pozíció",
@@ -943,7 +1020,7 @@
     "microphoneSilentTitle": "A mikrofon néma",
     "microphoneSilent": "A mikrofonod csak csendet küldött. Ellenőrizd, hogy nincs-e némítva, vagy válassz másik mikrofont a Beállításokban.",
     "recordingFailedTitle": "A felvétel indítása sikertelen",
-    "modelLoadFailed": "A Handy nem tudta betölteni ezt a modellt. Próbáld újra, vagy válassz másikat.",
+    "modelLoadFailed": "A Diktera nem tudta betölteni ezt a modellt. Próbáld újra, vagy válassz másikat.",
     "modelLoadFailedTitle": "A modell betöltése sikertelen",
     "noModelSelected": "Tölts le vagy válassz modellt a Beállítások > Modellek részben.",
     "noModelSelectedTitle": "Nincs kiválasztott modell",
@@ -951,7 +1028,7 @@
     "pasteFailedTitle": "A szöveg beillesztése sikertelen",
     "pasteFailed": "A szöveget nem sikerült beilleszteni az aktív alkalmazásba.",
     "pasteBlockedElevatedTitle": "Rendszergazdai alkalmazásba nem lehet beilleszteni",
-    "pasteBlockedElevated": "Az aktív alkalmazás rendszergazdaként fut, ezért a Handy nem tud beilleszteni bele. Az átiratot az Előzményekből másolhatod ki.",
+    "pasteBlockedElevated": "Az aktív alkalmazás rendszergazdaként fut, ezért a Diktera nem tud beilleszteni bele. Az átiratot az Előzményekből másolhatod ki.",
     "postProcessFailedTitle": "Beillesztve utófeldolgozás nélkül",
     "postProcessFailed": "Az utófeldolgozás nem fejeződött be, ezért az eredeti átirat lett beillesztve.",
     "filePostProcessFailedTitle": "Átírva utófeldolgozás nélkül",
@@ -968,11 +1045,11 @@
   },
   "appLanguage": {
     "title": "Az alkalmazás nyelve",
-    "description": "A Handy felületének nyelve"
+    "description": "A Diktera felületének nyelve"
   },
   "theme": {
     "title": "Az alkalmazás témája",
-    "description": "Válaszd ki, hogy a Handy kövesse a rendszer témáját, vagy maradjon világos vagy sötét",
+    "description": "Válaszd ki, hogy a Diktera kövesse a rendszer témáját, vagy maradjon világos vagy sötét",
     "options": {
       "system": "Rendszer",
       "light": "Világos",
@@ -994,5 +1071,22 @@
     "learnMore": "Megoldás",
     "recorderBlocked": "Most nem lehet billentyűparancsot rögzíteni: a macOS Biztonságos bevitele blokkolja a billentyűeseményeket. Előbb szüntesd meg a Biztonságos bevitel okozta problémát.",
     "dismiss": "Elrejtés"
+  },
+  "palette": {
+    "title": "Color theme",
+    "description": "Choose the color for buttons, highlights and the recording bar",
+    "options": {
+      "barnsten": "Bärnsten",
+      "lagun": "Lagun"
+    }
+  },
+  "modelDescriptions": {
+    "pianissimo": "Klang's Swedish model, trained on dialects too. Fast even on basic computers.",
+    "kbSmall": "The National Library of Sweden's Swedish model. Good balance of accuracy and speed.",
+    "kbBase": "Smallest and fastest, for the weakest computers. Makes more mistakes.",
+    "kbMedium": "The most accurate KB model, but needs a faster computer.",
+    "parakeetV3": "Fast and accurate in 25 European languages. Good if you speak several languages.",
+    "whisperSmall": "A small model that handles many languages, but makes more mistakes.",
+    "whisperTurbo": "Accurate in many languages, but slow without a graphics card."
   }
 }

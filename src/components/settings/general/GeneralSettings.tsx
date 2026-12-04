@@ -15,11 +15,18 @@ import { ModelSettingsCard } from "./ModelSettingsCard";
 import { PreferredLanguages } from "../PreferredLanguages";
 import { ChineseScriptSetting } from "../ChineseScript";
 import { isChinese } from "@/lib/utils/languageSuggestions";
+import { PaletteSelector } from "../PaletteSelector";
+import { RecordingRetentionPeriodSelector } from "../RecordingRetentionPeriod";
+import { HistoryLimit } from "../HistoryLimit";
+import { AppendTrailingSpace } from "../AppendTrailingSpace";
+import { ThemeSelector } from "../ThemeSelector";
 
 export const GeneralSettings: React.FC = () => {
   const { t } = useTranslation();
   const { audioFeedbackEnabled, getSetting } = useSettings();
   const isLinux = type() === "linux";
+  const keepsLatest =
+    getSetting("recording_retention_period") === "preserve_limit";
   // Only for Chinese speakers, or anyone who already picked a script.
   const speaksChinese =
     (getSetting("spoken_languages") ?? []).some(isChinese) ||
@@ -29,16 +36,10 @@ export const GeneralSettings: React.FC = () => {
       <SettingsGroup title={t("settings.general.title")}>
         <ShortcutInput shortcutId="transcribe" grouped={true} />
         <ShortcutActivationSetting descriptionMode="tooltip" grouped={true} />
+        <AppendTrailingSpace descriptionMode="tooltip" grouped={true} />
         {/* Cancel shortcut remains hidden on Linux because of dynamic shortcut instability. */}
         {!isLinux && <ShortcutInput shortcutId="cancel" grouped={true} />}
       </SettingsGroup>
-      <SettingsGroup title={t("settings.languages.title")}>
-        <PreferredLanguages descriptionMode="tooltip" grouped={true} />
-        {speaksChinese && (
-          <ChineseScriptSetting descriptionMode="tooltip" grouped={true} />
-        )}
-      </SettingsGroup>
-      <ModelSettingsCard />
       <SettingsGroup title={t("settings.sound.title")}>
         <MicrophoneSelector descriptionMode="tooltip" grouped={true} />
         <ChannelSelector descriptionMode="tooltip" grouped={true} />
@@ -50,6 +51,26 @@ export const GeneralSettings: React.FC = () => {
           disabled={!audioFeedbackEnabled}
         />
         <VolumeSlider disabled={!audioFeedbackEnabled} />
+      </SettingsGroup>
+      <SettingsGroup title={t("settings.languages.title")}>
+        <PreferredLanguages descriptionMode="tooltip" grouped={true} />
+        {speaksChinese && (
+          <ChineseScriptSetting descriptionMode="tooltip" grouped={true} />
+        )}
+      </SettingsGroup>
+      <ModelSettingsCard />
+      <SettingsGroup title={t("settings.privacy.title")}>
+        <RecordingRetentionPeriodSelector
+          descriptionMode="inline"
+          grouped={true}
+        />
+        {keepsLatest && (
+          <HistoryLimit descriptionMode="tooltip" grouped={true} />
+        )}
+      </SettingsGroup>
+      <SettingsGroup title={t("settings.appearance.title")}>
+        <PaletteSelector descriptionMode="tooltip" grouped={true} />
+        <ThemeSelector descriptionMode="tooltip" grouped={true} />
       </SettingsGroup>
     </div>
   );

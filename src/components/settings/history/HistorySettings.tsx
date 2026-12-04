@@ -19,6 +19,7 @@ import {
   X,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { useSettings } from "@/hooks/useSettings";
 import { notify } from "@/stores/noticeStore";
 import {
   commands,
@@ -114,8 +115,8 @@ const HeaderButton: React.FC<HeaderButtonProps> = ({
 }) => (
   <Button
     onClick={onClick}
-    variant="secondary"
-    size="sm"
+    variant="outline"
+    size="md"
     className="flex items-center gap-2"
     title={label}
   >
@@ -126,6 +127,8 @@ const HeaderButton: React.FC<HeaderButtonProps> = ({
 
 export const HistorySettings: React.FC = () => {
   const { t } = useTranslation();
+  const { getSetting } = useSettings();
+  const historyOff = getSetting("recording_retention_period") === "off";
   const osType = useOsType();
   const jobs = useTranscriptionJobsStore((state) => state.jobs);
   const reads = useFileReadsStore((state) => state.reads);
@@ -314,7 +317,7 @@ export const HistorySettings: React.FC = () => {
   } else if (entries.length === 0 && reads.length === 0) {
     content = (
       <div className="px-4 py-3 text-center text-ink-2">
-        {t("settings.history.empty")}
+        {historyOff ? t("settings.history.off") : t("settings.history.empty")}
       </div>
     );
   } else {
@@ -348,13 +351,11 @@ export const HistorySettings: React.FC = () => {
 
   return (
     <div className="max-w-3xl w-full mx-auto space-y-6">
-      <div className="space-y-2">
-        <div className="px-4 flex items-center justify-between">
-          <div>
-            <h2 className="text-xs font-medium text-ink-3 uppercase tracking-wide">
-              {t("settings.history.title")}
-            </h2>
-          </div>
+      <div className="space-y-[16px]">
+        <div className="flex flex-wrap items-center justify-between gap-[12px]">
+          <h1 className="m-0 font-display text-[28px] font-semibold tracking-[-0.01em]">
+            {t("settings.history.title")}
+          </h1>
           <div className="flex items-center gap-2">
             <HeaderButton
               onClick={transcribeFile}
@@ -368,7 +369,7 @@ export const HistorySettings: React.FC = () => {
             />
           </div>
         </div>
-        <div className="bg-background border border-line rounded-lg overflow-visible">
+        <div className="overflow-visible rounded-[18px] border border-line bg-surface">
           {content}
         </div>
       </div>

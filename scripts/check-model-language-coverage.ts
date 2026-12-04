@@ -1,4 +1,5 @@
 import catalog from "../src-tauri/src/catalog/catalog.json";
+import kommun from "../src-tauri/src/catalog/kommun.json";
 import { LANGUAGES, supportsLanguage } from "../src/lib/constants/languages.ts";
 
 interface CatalogModel {
@@ -24,7 +25,12 @@ for (const [a, b] of [
 
 // Only transcription models reach the language picker; the catalog also lists
 // the language-ID, VAD and diarization models transcribe.cpp publishes.
-const transcriptionModels = (catalog.models as CatalogModel[]).filter(
+// Kommunversionen: med `kommunOnly` erbjuds bara modellerna i kommun.json.
+const offeredModels = [
+  ...(kommun.kommunOnly ? [] : (catalog.models as CatalogModel[])),
+  ...(kommun.models as CatalogModel[]),
+];
+const transcriptionModels = offeredModels.filter(
   (model) => model.role === "asr",
 );
 

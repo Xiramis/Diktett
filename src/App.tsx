@@ -335,8 +335,13 @@ function App() {
             <div ref={settingsScrollRef} className="flex-1 overflow-y-auto">
               {/* Models fills the window: its table scrolls, not the page. */}
               <div
-                className={`flex flex-col items-center p-4 gap-4 ${currentSection === "models" ? "h-full" : ""}`}
+                className={`flex flex-col items-center px-[36px] pt-[34px] pb-[28px] gap-[22px]`}
               >
+                {currentSection !== "history" && (
+                  <h1 className="m-0 w-full max-w-3xl font-display text-[28px] font-semibold tracking-[-0.01em]">
+                    {t(SECTIONS_CONFIG[currentSection].labelKey)}
+                  </h1>
+                )}
                 <SecureInputWarning />
                 {renderSettingsContent(
                   currentSection,

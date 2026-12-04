@@ -1,8 +1,16 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
-import { Cog, FlaskConical, History, Info, Sparkles, Cpu } from "lucide-react";
+import {
+  Cog,
+  FlaskConical,
+  History,
+  Info,
+  Sparkles,
+  Cpu,
+  SlidersHorizontal,
+  PenLine,
+} from "lucide-react";
 import HandyTextLogo from "./icons/HandyTextLogo";
-import HandyHand from "./icons/HandyHand";
 import { useSettings } from "../hooks/useSettings";
 import {
   GeneralSettings,
@@ -11,6 +19,7 @@ import {
   AboutSettings,
   PostProcessingSettings,
   ModelsSettings,
+  WordsSettings,
 } from "./settings";
 
 export type SidebarSection = keyof typeof SECTIONS_CONFIG;
@@ -34,20 +43,26 @@ interface SectionConfig {
 export const SECTIONS_CONFIG = {
   general: {
     labelKey: "sidebar.general",
-    icon: HandyHand,
+    icon: SlidersHorizontal,
     component: GeneralSettings,
-    enabled: () => true,
-  },
-  history: {
-    labelKey: "sidebar.history",
-    icon: History,
-    component: HistorySettings,
     enabled: () => true,
   },
   models: {
     labelKey: "sidebar.models",
     icon: Cpu,
     component: ModelsSettings,
+    enabled: () => true,
+  },
+  words: {
+    labelKey: "sidebar.words",
+    icon: PenLine,
+    component: WordsSettings,
+    enabled: () => true,
+  },
+  history: {
+    labelKey: "sidebar.history",
+    icon: History,
+    component: HistorySettings,
     enabled: () => true,
   },
   advanced: {
@@ -93,34 +108,38 @@ export const Sidebar: React.FC<SidebarProps> = ({
     .map(([id, config]) => ({ id: id as SidebarSection, ...config }));
 
   return (
-    <div className="flex flex-col w-40 h-full border-e border-line items-center px-2">
-      <HandyTextLogo width={120} className="m-4" />
-      <div className="flex flex-col w-full items-center gap-1 pt-2 border-t border-line">
-        {availableSections.map((section) => {
-          const Icon = section.icon;
-          const isActive = activeSection === section.id;
+    <nav
+      aria-label={t("sidebar.label")}
+      className="flex h-full w-[216px] shrink-0 flex-col gap-[4px] bg-[color-mix(in_srgb,var(--color-text)_4%,var(--color-background))] px-[12px] pb-[12px]"
+    >
+      <HandyTextLogo width={136} className="mx-[10px] mt-[18px] mb-[20px]" />
+      {availableSections.map((section) => {
+        const Icon = section.icon;
+        const isActive = activeSection === section.id;
 
-          return (
-            <div
-              key={section.id}
-              className={`flex gap-2 items-center p-2 w-full rounded-lg cursor-pointer transition-colors ${
-                isActive
-                  ? "bg-logo-primary/80"
-                  : "hover:bg-line hover:opacity-100 opacity-85"
-              }`}
-              onClick={() => onSectionChange(section.id)}
-            >
-              <Icon width={24} height={24} className="shrink-0" />
-              <p
-                className="text-sm font-medium truncate"
-                title={t(section.labelKey)}
-              >
-                {t(section.labelKey)}
-              </p>
-            </div>
-          );
-        })}
-      </div>
-    </div>
+        return (
+          <button
+            key={section.id}
+            type="button"
+            aria-current={isActive ? "page" : undefined}
+            onClick={() => onSectionChange(section.id)}
+            className={`flex h-[44px] w-full cursor-pointer items-center gap-[12px] rounded-[12px] px-[12px] text-start text-[15px] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-logo-primary ${
+              isActive
+                ? "bg-surface font-medium text-text shadow-[0_1px_2px_rgba(0,0,0,0.06)]"
+                : "text-text hover:bg-surface/60"
+            }`}
+          >
+            <Icon
+              width={20}
+              height={20}
+              className={`shrink-0 ${isActive ? "text-accent-ink" : "text-ink-2"}`}
+            />
+            <span className="truncate" title={t(section.labelKey)}>
+              {t(section.labelKey)}
+            </span>
+          </button>
+        );
+      })}
+    </nav>
   );
 };

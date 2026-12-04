@@ -18,9 +18,9 @@ export const STEP_ORDER: OnboardingStep[] = [
   "welcome",
   "permissions",
   "model",
-  "demo",
+  // Diktera: no separate demo screen; Try it teaches the shortcut.
   "try",
-  "done",
+  // Diktera: Try it's Done button finishes; no separate All set screen.
 ];
 
 /** What the flow remembers between screens, and across a relaunch. */

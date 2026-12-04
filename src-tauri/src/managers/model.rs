@@ -2742,6 +2742,9 @@ mod tests {
 
     #[test]
     fn test_every_retired_model_has_a_downloadable_replacement() {
+        if crate::catalog::kommun_only() {
+            return; // Exercises Handy's full catalog, hidden in the kommun build.
+        }
         // A missing replacement would silently hide a row in the migration UI.
         let mut registry = HashMap::new();
         ModelManager::seed_catalog_models(&mut registry);
@@ -2793,6 +2796,9 @@ mod tests {
 
     #[test]
     fn test_old_q5_is_discovered_and_survives_deleting_all_q8_copies() {
+        if crate::catalog::kommun_only() {
+            return; // Exercises Handy's full catalog, hidden in the kommun build.
+        }
         let desc = catalog_model("handy-computer/whisper-large-v3-gguf/");
         let (repo, revision) = hf_source(desc);
         let q5 = desc.files.iter().find(|f| f.quant == "Q5_K_M").unwrap();
@@ -3306,6 +3312,9 @@ mod tests {
 
     #[test]
     fn test_discover_hf_cache_keeps_the_cache_folder_casing() {
+        if crate::catalog::kommun_only() {
+            return; // Exercises Handy's full catalog, hidden in the kommun build.
+        }
         // HF repo ids are case-insensitive, so another tool can cache a catalog
         // repo under other casing. On a case-sensitive filesystem only that
         // casing finds the file again, so it must not take the catalog's.

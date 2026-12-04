@@ -1,0 +1,7 @@
+# Kommun: Rust 1.100 ändrade cargo:s byggmappsstruktur, och tauri-build 2.6.x
+# kopierar då resurserna (ikoner, ljud) till fel mapp så att appen kraschar vid
+# start. Ta bort låsningen när tauri-build uppgraderats till en version som
+# stödjer den nya strukturen.
+[toolchain]
+channel = "1.99"
+components = ["rustfmt", "clippy"]

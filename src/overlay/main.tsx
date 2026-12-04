@@ -2,12 +2,19 @@ import React from "react";
 import ReactDOM from "react-dom/client";
 import { listen } from "@tauri-apps/api/event";
 import RecordingOverlay from "./RecordingOverlay";
+import "@fontsource-variable/lexend";
 import {
   applyTheme,
   getStoredTheme,
   syncThemeFromSettings,
 } from "@/lib/utils/theme";
 import type { Theme } from "@/bindings";
+import {
+  applyPalette,
+  getStoredPalette,
+  parsePalette,
+  PALETTE_EVENT,
+} from "@/lib/utils/palette";
 import "@/i18n";
 
 // A separate webview from the settings window, so the overlay has to set
@@ -17,6 +24,10 @@ import "@/i18n";
 applyTheme(getStoredTheme());
 syncThemeFromSettings();
 listen<Theme>("theme-changed", (event) => applyTheme(event.payload));
+applyPalette(getStoredPalette());
+listen<string>(PALETTE_EVENT, (event) =>
+  applyPalette(parsePalette(event.payload)),
+);
 
 // The overlay floats over other apps, so a stray right-click must not open the
 // webview's default menu (Reload, Save as, Print, ...). Kept in dev for Inspect.

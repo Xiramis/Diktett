@@ -221,6 +221,9 @@ pub enum AutoSubmitKey {
 #[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq, Type)]
 #[serde(rename_all = "snake_case")]
 pub enum RecordingRetentionPeriod {
+    /// Diktera: keep no history at all. No recording is written to disk and
+    /// no transcript is stored; starred entries and transcribed files stay.
+    Off,
     Never,
     PreserveLimit,
     Days3,
@@ -499,7 +502,8 @@ pub struct AppSettings {
     pub post_process_selected_prompt_id: Option<String>,
     #[serde(default)]
     pub mute_while_recording: bool,
-    #[serde(default)]
+    /// Diktera: on by default, so consecutive dictations don't run together.
+    #[serde(default = "default_append_trailing_space")]
     pub append_trailing_space: bool,
     #[serde(default = "default_app_language")]
     pub app_language: String,
@@ -609,7 +613,8 @@ fn default_update_checks_enabled() -> bool {
 }
 
 fn default_show_whats_new_on_update() -> bool {
-    true
+    // Diktera has no release notes of its own yet.
+    false
 }
 
 fn default_whats_new_last_seen_version() -> String {
@@ -694,8 +699,13 @@ fn default_history_limit() -> usize {
     5
 }
 
+fn default_append_trailing_space() -> bool {
+    true
+}
+
 fn default_recording_retention_period() -> RecordingRetentionPeriod {
-    RecordingRetentionPeriod::PreserveLimit
+    // Diktera: nothing is stored unless the user turns history on.
+    RecordingRetentionPeriod::Off
 }
 
 fn default_audio_feedback_volume() -> f32 {
@@ -725,7 +735,16 @@ fn default_show_tray_icon() -> bool {
 }
 
 fn default_post_process_provider_id() -> String {
-    "openai".to_string()
+    // Diktera: post-processing only ever talks to a local model.
+    "custom".to_string()
+}
+
+/// Diktera keeps only post-processing providers that run on this computer or
+/// the local network: Apple Intelligence (on-device) and the custom provider,
+/// whose address `llm_client` restricts to local hosts. Handy's cloud
+/// providers are dropped, so transcripts never leave the organisation.
+pub fn provider_is_local(provider_id: &str) -> bool {
+    provider_id == "custom" || provider_id == APPLE_INTELLIGENCE_PROVIDER_ID
 }
 
 fn default_post_process_providers() -> Vec<PostProcessProvider> {
@@ -817,7 +836,7 @@ fn default_post_process_providers() -> Vec<PostProcessProvider> {
     // Custom provider always comes last
     providers.push(PostProcessProvider {
         id: "custom".to_string(),
-        label: "Custom".to_string(),
+        label: "Lokal modell".to_string(),
         base_url: "http://localhost:11434/v1".to_string(),
         allow_base_url_edit: true,
         models_endpoint: Some("/models".to_string()),
@@ -825,6 +844,7 @@ fn default_post_process_providers() -> Vec<PostProcessProvider> {
         api_format: PostProcessApiFormat::OpenAi,
     });
 
+    providers.retain(|p| provider_is_local(&p.id));
     providers
 }
 
@@ -889,6 +909,25 @@ fn default_typing_tool() -> TypingTool {
 
 fn ensure_post_process_defaults(settings: &mut AppSettings) -> bool {
     let mut changed = false;
+    // Diktera: drop any cloud provider (and its key) an older settings file has.
+    let before = settings.post_process_providers.len();
+    settings
+        .post_process_providers
+        .retain(|p| provider_is_local(&p.id));
+    if settings.post_process_providers.len() != before {
+        changed = true;
+    }
+    let keys_before = settings.post_process_api_keys.len();
+    settings
+        .post_process_api_keys
+        .retain(|id, _| provider_is_local(id));
+    if settings.post_process_api_keys.len() != keys_before {
+        changed = true;
+    }
+    if !provider_is_local(&settings.post_process_provider_id) {
+        settings.post_process_provider_id = default_post_process_provider_id();
+        changed = true;
+    }
     for provider in default_post_process_providers() {
         // Use match to do a single lookup - either sync existing or add new
         match settings
@@ -1051,7 +1090,7 @@ pub fn get_default_settings() -> AppSettings {
         post_process_prompts: default_post_process_prompts(),
         post_process_selected_prompt_id: None,
         mute_while_recording: false,
-        append_trailing_space: false,
+        append_trailing_space: default_append_trailing_space(),
         app_language: default_app_language(),
         theme: default_theme(),
         experimental_enabled: false,
@@ -1469,11 +1508,18 @@ fn self_update_possible() -> bool {
 /// `HANDY_DISABLE_UPDATER` is set — e.g. by the Nix package, since self-update
 /// can't work against an immutable /nix/store install — or when this build
 /// cannot install its own update (see `linux_self_update_possible`).
+/// Diktera has no update server yet. Handy's would replace this fork with
+/// Handy, so self-update stays off until Diktera publishes its own releases.
+const DIKTERA_UPDATER_ENABLED: bool = false;
+
 pub fn update_checks_forced_disabled() -> bool {
     use std::sync::OnceLock;
     static IS_UPDATER_DISABLED: OnceLock<bool> = OnceLock::new();
-    *IS_UPDATER_DISABLED
-        .get_or_init(|| utils::env_flag_enabled("HANDY_DISABLE_UPDATER") || !self_update_possible())
+    *IS_UPDATER_DISABLED.get_or_init(|| {
+        !DIKTERA_UPDATER_ENABLED
+            || utils::env_flag_enabled("HANDY_DISABLE_UPDATER")
+            || !self_update_possible()
+    })
 }
 
 /// Effective updater state: the user's stored preference, overridden to `false`
@@ -1514,6 +1560,12 @@ pub fn get_history_limit(app: &AppHandle) -> usize {
 pub fn get_recording_retention_period(app: &AppHandle) -> RecordingRetentionPeriod {
     let settings = get_settings(app);
     settings.recording_retention_period
+}
+
+/// Whether dictations are kept at all: recordings written to disk and
+/// transcripts stored in history.
+pub fn history_enabled(app: &AppHandle) -> bool {
+    get_recording_retention_period(app) != RecordingRetentionPeriod::Off
 }
 
 #[cfg(test)]
@@ -2095,22 +2147,38 @@ mod tests {
     }
 
     #[test]
-    fn post_process_defaults_sync_builtin_api_format_but_keep_custom() {
+    fn post_process_defaults_keep_only_local_providers() {
+        // Diktera: cloud providers from an older settings file are dropped,
+        // the custom provider's chosen format is kept.
         let mut settings = get_default_settings();
+        settings.post_process_providers.push(PostProcessProvider {
+            id: "openai".to_string(),
+            label: "OpenAI".to_string(),
+            base_url: "https://api.openai.com/v1".to_string(),
+            allow_base_url_edit: false,
+            models_endpoint: Some("/models".to_string()),
+            supports_structured_output: true,
+            api_format: PostProcessApiFormat::OpenAi,
+        });
+        settings
+            .post_process_api_keys
+            .insert("openai".to_string(), "sk-test".to_string());
+        settings.post_process_provider_id = "openai".to_string();
         for provider in settings.post_process_providers.iter_mut() {
-            match provider.id.as_str() {
-                // Settings saved before the built-in provider moved to Messages
-                "anthropic" => provider.api_format = PostProcessApiFormat::OpenAi,
-                "custom" => provider.api_format = PostProcessApiFormat::Anthropic,
-                _ => {}
+            if provider.id == "custom" {
+                provider.api_format = PostProcessApiFormat::Anthropic;
             }
         }
 
         assert!(ensure_post_process_defaults(&mut settings));
 
-        let format_of = |id: &str| settings.post_process_provider(id).unwrap().api_format;
-        assert_eq!(format_of("anthropic"), PostProcessApiFormat::Anthropic);
-        assert_eq!(format_of("custom"), PostProcessApiFormat::Anthropic);
+        assert!(settings.post_process_provider("openai").is_none());
+        assert!(!settings.post_process_api_keys.contains_key("openai"));
+        assert_eq!(settings.post_process_provider_id, "custom");
+        assert_eq!(
+            settings.post_process_provider("custom").unwrap().api_format,
+            PostProcessApiFormat::Anthropic
+        );
     }
 
     #[test]

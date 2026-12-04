@@ -2,12 +2,14 @@ import React from "react";
 import ReactDOM from "react-dom/client";
 import { platform } from "@tauri-apps/plugin-os";
 import App from "./App";
+import "@fontsource-variable/lexend";
 import { installCompatShims } from "./lib/compat";
 import {
   applyTheme,
   getStoredTheme,
   syncThemeFromSettings,
 } from "./lib/utils/theme";
+import { applyPalette, getStoredPalette } from "./lib/utils/palette";
 
 installCompatShims();
 
@@ -18,6 +20,7 @@ document.documentElement.dataset.platform = platform();
 // the wrong palette, then reconcile with the persisted setting once it loads.
 applyTheme(getStoredTheme());
 syncThemeFromSettings();
+applyPalette(getStoredPalette());
 
 // Initialize i18n
 import "./i18n";

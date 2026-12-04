@@ -1,5 +1,6 @@
 import { useMemo } from "react";
 import type { ModelInfo } from "@/bindings";
+import { modelMatchesLanguage } from "@handy-computer/models";
 import { useModelStore } from "@/stores/modelStore";
 import {
   CURATED_ASR,
@@ -38,10 +39,16 @@ export const useModelCatalog = (languages: string[]) => {
 
   // Keyed by the codes: callers may pass a new array every render.
   const langsKey = languages.join();
-  const langs = useMemo(
-    () => (langsKey ? langsKey.split(",") : []),
-    [langsKey],
-  );
+  // Kommun: only the languages an offered model hears. With Swedish-only
+  // models, "sv, en" would otherwise match no model fully, leave no picks and
+  // render an empty Model screen. Falls back to all languages if none match.
+  const langs = useMemo(() => {
+    const all = langsKey ? langsKey.split(",") : [];
+    const heard = all.filter((l) =>
+      offered.some((m) => modelMatchesLanguage(m, l)),
+    );
+    return heard.length ? heard : all;
+  }, [langsKey, offered]);
 
   const picks = useMemo(
     () => picksFor(langs, (m) => infoByRepo.has(m.repository)),

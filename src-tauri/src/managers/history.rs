@@ -436,6 +436,10 @@ impl HistoryManager {
         let retention_period = crate::settings::get_recording_retention_period(&self.app_handle);
 
         match retention_period {
+            crate::settings::RecordingRetentionPeriod::Off => {
+                // History off: remove every unstarred dictation and its audio.
+                self.cleanup_by_count(0)
+            }
             crate::settings::RecordingRetentionPeriod::Never => {
                 // Don't delete anything
                 Ok(())

@@ -1,5 +1,5 @@
+import { catalog } from "./kommunCatalog";
 import {
-  catalog,
   modelMatchesLanguage,
   type CatalogModel,
   type MachineTier,

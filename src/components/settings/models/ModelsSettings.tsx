@@ -1,181 +1,259 @@
-import React, { useState } from "react";
+import React from "react";
 import { useTranslation } from "react-i18next";
-import { RefreshCw } from "lucide-react";
-import { Tooltip } from "@/components/ui/Tooltip";
+import { Trash2 } from "lucide-react";
 import { useModelStore } from "@/stores/modelStore";
-import {
-  ModelTable,
-  Note,
-  useModelFilters,
-  type TableSection,
-} from "@/components/shared/modelTable/ModelTable";
+import { useSettings } from "@/hooks/useSettings";
+import { useModelCatalog } from "@/hooks/useModelCatalog";
+import { downloadStateOf } from "@/lib/models/downloadState";
+import { formatModelSize } from "@/lib/utils/format";
+import { languageName } from "@/lib/constants/languages";
+import type { CatalogModel, PickRole } from "@/lib/models/catalog";
+import type { ModelInfo } from "@/bindings";
+import { useModelText } from "@/lib/models/modelText";
+import { Button } from "@/components/ui/Button";
 import RetiredModelsNotice from "./RetiredModelsNotice";
-import { ModelRow } from "./ModelRow";
-import { Legend } from "./Legend";
-import { useModelEntries } from "./modelEntries";
-
-/** Past this many models on disk, the rest fold under "Show N more". */
-const YOURS_LIMIT = 5;
-
-/** Look for model files added outside Handy: quiet, beside its section's name. */
-const Rescan: React.FC = () => {
-  const { t } = useTranslation();
-  const rescanning = useModelStore((s) => s.isRescanning);
-  return (
-    <Tooltip text={t("settings.models.rescan.tooltip")}>
-      <button
-        type="button"
-        onClick={() => useModelStore.getState().rescanLocalModels()}
-        disabled={rescanning}
-        aria-label={t("settings.models.rescan.tooltip")}
-        className="ms-[6px] grid size-[22px] cursor-pointer place-items-center rounded-full text-ink-3 hover:bg-wash hover:text-text disabled:cursor-default focus:outline-none focus-visible:ring-1 focus-visible:ring-logo-primary"
-      >
-        <RefreshCw
-          className={`size-[12px] ${rescanning ? "animate-spin" : ""}`}
-          aria-hidden="true"
-        />
-      </button>
-    </Tooltip>
-  );
-};
 
 interface ModelsSettingsProps {
   /** Where the languages are changed (General). */
   onChangeLanguages?: () => void;
 }
 
-/** The Models page: onboarding's model table, filling the window. */
+const Fact: React.FC<{ icon: React.ReactNode; children: React.ReactNode }> = ({
+  icon,
+  children,
+}) => (
+  <span className="inline-flex items-center gap-[5px]">
+    {icon}
+    {children}
+  </span>
+);
+
+const svg = (d: string) => (
+  <svg
+    width="16"
+    height="16"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <path d={d} />
+  </svg>
+);
+const CLOCK = svg("M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2");
+const DOWNLOAD = svg("M12 4v11M7 10l5 5 5-5M5 20h14");
+const GLOBE = svg(
+  "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18",
+);
+
+/**
+ * Diktera's voice model page, after the design sketch: one card per model
+ * with what it's good at, the wait, the size and its languages, and plain
+ * actions (Download, Use, Remove). Handy's table stays in ModelsTableSettings.
+ */
 export const ModelsSettings: React.FC<ModelsSettingsProps> = ({
   onChangeLanguages,
 }) => {
-  const { t } = useTranslation();
-  const loading = useModelStore((s) => s.loading);
-  const { facts, lists } = useModelEntries();
-  const { filters, setFilters, searching, matches } = useModelFilters();
-  const [more, setMore] = useState(false);
+  const { t, i18n } = useTranslation();
+  const { getSetting } = useSettings();
+  const spoken = getSetting("spoken_languages");
+  const languages = spoken && spoken.length ? spoken : ["sv"];
+  const { offered, picks, grading, infoFor } = useModelCatalog(languages);
+  const store = useModelStore();
+  const {
+    loading,
+    currentModel,
+    models,
+    selectModel,
+    downloadModel,
+    cancelDownload,
+    deleteModel,
+  } = store;
 
   if (loading) {
     return (
-      <div className="max-w-3xl w-full mx-auto">
-        <div className="flex items-center justify-center py-16">
-          <div className="w-8 h-8 border-2 border-logo-primary border-t-transparent rounded-full animate-spin" />
-        </div>
+      <div className="flex w-full max-w-3xl items-center justify-center py-16">
+        <div className="size-8 animate-spin rounded-full border-2 border-logo-primary border-t-transparent" />
       </div>
     );
   }
 
-  const keep = (xs: typeof lists.yours) => xs.filter(matches);
-  const moreButton = !searching && lists.yours.length > YOURS_LIMIT && (
-    <button
-      type="button"
-      onClick={() => setMore((m) => !m)}
-      className="ms-[40px] mt-[2px] flex h-[28px] cursor-pointer items-center gap-[8px] rounded-[7px] px-[2px] text-small font-medium text-ink-2 hover:text-text focus:outline-none focus-visible:ring-1 focus-visible:ring-logo-primary"
-    >
-      {more
-        ? t("settings.models.showFewer")
-        : t("settings.models.showMore", {
-            count: lists.yours.length - YOURS_LIMIT,
-          })}
-      <span
-        aria-hidden="true"
-        className={`inline-block size-[6px] shrink-0 border-e-[1.5px] border-b-[1.5px] border-current ${more ? "mt-[3px] -rotate-[135deg]" : "-mt-[3px] rotate-45"}`}
-      />
-    </button>
+  const roleOf = new Map<string, PickRole>(
+    picks.map((p) => [p.model.id, p.role]),
+  );
+  // In use first, then downloaded, then the picks, then the rest.
+  const rank = (m: CatalogModel) => {
+    const info = infoFor(m);
+    if (info?.id === currentModel) return 0;
+    if (info?.is_downloaded) return 1;
+    if (roleOf.has(m.id)) return 2;
+    return 3;
+  };
+  const ordered = offered
+    .map((m, i) => ({ m, i }))
+    .sort((a, b) => rank(a.m) - rank(b.m) || a.i - b.i)
+    .map(({ m }) => m);
+
+  // Downloaded models outside the list (custom or older files).
+  const offeredIds = new Set(
+    offered.map((m) => infoFor(m)?.id).filter(Boolean),
+  );
+  const others = models.filter(
+    (m: ModelInfo) => m.is_downloaded && !offeredIds.has(m.id),
   );
 
-  const sections: TableSection[] = searching
-    ? [
-        {
-          key: "yours",
-          label: t("settings.models.sections.yours"),
-          rows: keep(lists.yours),
-        },
-        {
-          key: "fits",
-          label: t("settings.models.sections.fits"),
-          rows: keep(lists.fits),
-        },
-        {
-          key: "partial",
-          label: t("modelTable.missingLanguage"),
-          rows: keep(lists.partial),
-        },
-        {
-          key: "untested",
-          label: t("settings.models.sections.untested"),
-          rows: filters.query.trim() ? keep(lists.untested) : [],
-          note: t("settings.models.untestedNote"),
-        },
-      ]
-    : [
-        {
-          key: "yours",
-          label: (
-            <>
-              {t("settings.models.sections.yours")}
-              <Rescan />
-            </>
-          ),
-          rows: more ? lists.yours : lists.yours.slice(0, YOURS_LIMIT),
-          after: lists.yours.length ? (
-            moreButton
-          ) : (
-            <Note>{t("settings.models.emptyYours")}</Note>
-          ),
-        },
-        {
-          key: "fits",
-          label: t("settings.models.sections.fits"),
-          rows: lists.fits,
-        },
-        {
-          key: "partial",
-          label: t("modelTable.missingLanguage"),
-          rows: lists.partial,
-        },
-      ];
+  const { description, coverage } = useModelText(grading.langs);
+
+  const actions = (info: ModelInfo) => {
+    const state = downloadStateOf(store, info.id);
+    if (state.state === "downloading")
+      return (
+        <div className="flex items-center gap-[10px]">
+          <span className="text-[14px] tabular-nums text-ink-2">
+            {Math.min(99, Math.floor(state.progress * 100))}%
+          </span>
+          <Button variant="outline" onClick={() => cancelDownload(info.id)}>
+            {t("settings.voiceModels.cancel")}
+          </Button>
+        </div>
+      );
+    if (state.state === "checking")
+      return (
+        <span className="text-[14px] text-ink-2">
+          {t("settings.voiceModels.checking")}
+        </span>
+      );
+    if (info.id === currentModel)
+      return (
+        <span className="rounded-full bg-moss-wash px-[12px] py-[5px] text-[13.5px] font-medium text-moss">
+          {t("settings.voiceModels.inUse")}
+        </span>
+      );
+    if (info.is_downloaded)
+      return (
+        <div className="flex items-center gap-[6px]">
+          <button
+            type="button"
+            onClick={() => deleteModel(info.id)}
+            aria-label={t("settings.voiceModels.remove", { model: info.name })}
+            title={t("settings.voiceModels.remove", { model: info.name })}
+            className="grid size-[36px] cursor-pointer place-items-center rounded-full text-ink-2 hover:bg-error-wash hover:text-error focus:outline-none focus-visible:ring-2 focus-visible:ring-logo-primary"
+          >
+            <Trash2 size={17} aria-hidden="true" />
+          </button>
+          <Button variant="primary" onClick={() => selectModel(info.id)}>
+            {t("settings.voiceModels.use")}
+          </Button>
+        </div>
+      );
+    return (
+      <Button variant="outline" onClick={() => downloadModel(info.id)}>
+        {t("settings.voiceModels.download")}
+      </Button>
+    );
+  };
 
   return (
-    <div className="mx-auto flex min-h-0 w-full max-w-3xl flex-1 flex-col">
-      {/* The title, and across from it where to change the languages the
-          grades are for. */}
-      <div className="mb-[16px] flex flex-none items-center justify-between gap-[12px] px-[12px]">
-        <h1 className="text-xl font-semibold">{t("settings.models.title")}</h1>
+    <div className="flex w-full max-w-3xl flex-col gap-[18px]">
+      <RetiredModelsNotice />
+      <p className="m-0 px-[4px] text-[15px] leading-[1.6] text-ink-2">
+        {t("settings.voiceModels.intro", {
+          languages: languages
+            .map((l) => languageName(l, i18n.language))
+            .join(", "),
+        })}{" "}
         {onChangeLanguages && (
           <button
             type="button"
             onClick={onChangeLanguages}
-            className="shrink-0 cursor-pointer text-sm text-text underline decoration-line-strong underline-offset-[3px] hover:decoration-text focus:outline-none focus-visible:ring-1 focus-visible:ring-logo-primary"
+            className="cursor-pointer font-medium text-accent-ink underline-offset-2 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-logo-primary"
           >
-            {t("settings.models.changeLanguages")}
+            {t("settings.voiceModels.changeLanguages")}
           </button>
         )}
+      </p>
+      <div className="flex flex-col gap-[12px]">
+        {ordered.map((m) => {
+          const info = infoFor(m);
+          if (!info) return null;
+          const role = roleOf.get(m.id);
+          const wait = grading.wait(m);
+          const inUse = info.id === currentModel;
+          return (
+            <div
+              key={m.id}
+              className={`flex items-center gap-[18px] rounded-[18px] bg-surface px-[20px] py-[16px] ${
+                inUse
+                  ? "border-[2px] border-logo-primary"
+                  : "m-[0.5px] border-[1.5px] border-line"
+              }`}
+            >
+              <div className="flex min-w-0 flex-1 flex-col gap-[6px]">
+                <div className="flex flex-wrap items-center gap-[8px]">
+                  <span className="text-[17px] font-semibold">{m.name}</span>
+                  {role && (
+                    <span className="rounded-full bg-logo-primary/15 px-[9px] py-[2px] text-[12.5px] font-medium text-accent-ink">
+                      {t(`onboarding.diktera.model.role.${role}`)}
+                    </span>
+                  )}
+                </div>
+                {description(m) && (
+                  <span className="text-[14px] leading-[1.5] text-ink-2">
+                    {description(m)}
+                  </span>
+                )}
+                <span className="flex flex-wrap gap-x-[16px] gap-y-[4px] text-[13.5px] text-ink-2">
+                  {wait != null && (
+                    <Fact icon={CLOCK}>
+                      {t("onboarding.diktera.model.wait", {
+                        seconds: Math.max(1, Math.round(wait)),
+                      })}
+                    </Fact>
+                  )}
+                  <Fact icon={DOWNLOAD}>{formatModelSize(info.size_mb)}</Fact>
+                  <Fact icon={GLOBE}>
+                    <span
+                      className={
+                        coverage(m).kind === "some"
+                          ? "font-semibold text-text"
+                          : undefined
+                      }
+                    >
+                      {coverage(m).label}
+                    </span>
+                  </Fact>
+                </span>
+              </div>
+              <div className="shrink-0">{actions(info)}</div>
+            </div>
+          );
+        })}
+        {others.map((info: ModelInfo) => (
+          <div
+            key={info.id}
+            className={`flex items-center gap-[18px] rounded-[18px] bg-surface px-[20px] py-[16px] ${
+              info.id === currentModel
+                ? "border-[2px] border-logo-primary"
+                : "m-[0.5px] border-[1.5px] border-line"
+            }`}
+          >
+            <div className="flex min-w-0 flex-1 flex-col gap-[4px]">
+              <span className="text-[17px] font-semibold">{info.name}</span>
+              <span className="text-[13.5px] text-ink-2">
+                {t("settings.voiceModels.own")} ·{" "}
+                {formatModelSize(info.size_mb)}
+              </span>
+            </div>
+            <div className="shrink-0">{actions(info)}</div>
+          </div>
+        ))}
       </div>
-      <div className="mx-[12px] mb-[16px] flex-none empty:hidden">
-        <RetiredModelsNotice />
-      </div>
-      <ModelTable
-        grading={facts}
-        filters={filters}
-        setFilters={setFilters}
-        // "Yours" always shows at rest; a search hides empty sections.
-        sections={sections.filter(
-          (s) => s.rows.length || (s.key === "yours" && !searching),
-        )}
-        renderRow={(e) => <ModelRow key={e.id} entry={e} />}
-        actionsHead={<Legend tier={facts.tier} />}
-        footer={
-          !searching &&
-          lists.untested.length > 0 && (
-            <Note>
-              {t("settings.models.untestedHidden", {
-                count: lists.untested.length,
-              })}
-            </Note>
-          )
-        }
-        thinEdge
-      />
+      <p className="m-0 px-[4px] text-[13px] text-ink-3">
+        {t("onboarding.diktera.model.waitNote")}
+      </p>
     </div>
   );
 };
