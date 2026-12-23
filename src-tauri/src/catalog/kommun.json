@@ -25,9 +25,7 @@
       "revision": "3db1f0f9e0e8a26cf367416f5238420728332874",
       "license": "cc-by-4.0",
       "family": "parakeet",
-      "languages": [
-        "sv"
-      ],
+      "languages": ["sv"],
       "capabilities": {
         "streaming": false,
         "translate": false,
@@ -68,9 +66,7 @@
       "revision": "3564d61a42fc210ceaa55a22a96dd64478959c78",
       "license": "apache-2.0",
       "family": "whisper",
-      "languages": [
-        "sv"
-      ],
+      "languages": ["sv"],
       "capabilities": {
         "streaming": false,
         "translate": false,
@@ -106,9 +102,7 @@
       "revision": "1499d2d2f0c7ed545bd6f2eec85287cf8d8c8b38",
       "license": "apache-2.0",
       "family": "whisper",
-      "languages": [
-        "sv"
-      ],
+      "languages": ["sv"],
       "capabilities": {
         "streaming": false,
         "translate": false,
@@ -144,9 +138,7 @@
       "revision": "0abe10b9d7f75d0902656e5c06c5c4d549604dc5",
       "license": "apache-2.0",
       "family": "whisper",
-      "languages": [
-        "sv"
-      ],
+      "languages": ["sv"],
       "capabilities": {
         "streaming": false,
         "translate": false,

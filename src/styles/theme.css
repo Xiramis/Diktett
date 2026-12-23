@@ -32,7 +32,11 @@
   /* Diktett: card surface, and accent-colored text that passes 4.5:1 on the
      background in each mode. */
   --light-color-surface: #ffffff;
-  --dark-color-surface: color-mix(in srgb, #ffffff 6%, var(--dark-color-background));
+  --dark-color-surface: color-mix(
+    in srgb,
+    #ffffff 6%,
+    var(--dark-color-background)
+  );
   --light-color-accent-ink: var(--color-background-ui);
   --dark-color-accent-ink: var(--dark-color-logo-primary);
 
