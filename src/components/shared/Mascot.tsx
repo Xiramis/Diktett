@@ -1,5 +1,5 @@
 import React from "react";
-import HandyHand from "../icons/HandyHand";
+import AppLetter from "../icons/AppLetter";
 
 interface MascotProps {
   /** Height in px. */
@@ -9,8 +9,8 @@ interface MascotProps {
 }
 
 /**
- * Diktett's mark in place of Handy's glove mascot: the speech bubble on an
- * accent tile, in the active palette.
+ * Diktett's mark in place of Handy's glove mascot: the app icon's letter on
+ * an accent tile, in the active palette.
  */
 export const Mascot: React.FC<MascotProps> = ({ size }) => (
   <span
@@ -18,6 +18,8 @@ export const Mascot: React.FC<MascotProps> = ({ size }) => (
     style={{ width: size, height: size, borderRadius: size * 0.26 }}
     className="flex shrink-0 select-none items-center justify-center bg-logo-primary text-white"
   >
-    <HandyHand width={size * 0.58} height={size * 0.58} />
+    <svg width={size} height={size} viewBox="0 0 72 72">
+      <AppLetter />
+    </svg>
   </span>
 );

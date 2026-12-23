@@ -1,6 +1,8 @@
+import AppLetter from "./AppLetter";
+
 /**
- * Diktett's logo: the speech-bubble mark in the palette's accent, then the
- * name. Kept under Handy's component name so callers needn't change.
+ * Diktett's logo: the letter from the app icon on the palette's accent, then
+ * the name. Kept under Handy's component name so callers needn't change.
  */
 /** The product name, a brand mark rather than translatable copy. */
 const APP_NAME = "Diktett";
@@ -33,15 +35,8 @@ const HandyTextLogo = ({
         rx="18"
         style={{ fill: "var(--color-logo-primary)" }}
       />
-      <g
-        transform="translate(9 13) scale(2.25)"
-        stroke="#ffffff"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-9l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z" />
-        <path d="M12 8v6M10.5 8h3M10.5 14h3" />
+      <g className="text-white">
+        <AppLetter transform="translate(0 4)" />
       </g>
       <text
         x="90"

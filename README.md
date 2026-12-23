@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="src-tauri/icons/diktett-icon.svg" alt="" width="96" height="96">
+  <img src="src-tauri/icons/diktett-icon.png" alt="" width="96" height="96">
 </p>
 
 <h1 align="center">Diktett</h1>
