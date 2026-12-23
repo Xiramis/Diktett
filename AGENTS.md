@@ -168,6 +168,8 @@ All user-facing strings must use i18next translations. ESLint enforces this (no 
 1. Add key to `src/i18n/locales/en/translation.json`
 2. Use in component: `const { t } = useTranslation(); t('key.path')`
 
+Diktett ships Swedish and English only. When merging from Handy, leave its other locale folders deleted.
+
 **File structure:**
 
 ```
@@ -176,10 +178,8 @@ src/i18n/
 ├── languages.ts       # Language metadata
 └── locales/
     ├── en/translation.json  # English (source)
-    ├── de/, es/, fr/, ja/, ru/, zh/, ...
-    └── ...
+    └── sv/translation.json  # Swedish
 ```
-
 
 ## Code Style
 
