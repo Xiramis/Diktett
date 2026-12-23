@@ -854,13 +854,13 @@ pub fn change_update_checks_setting(app: AppHandle, enabled: bool) -> Result<(),
     }
 
     let mut settings = settings::get_settings(&app);
-    settings.update_checks_enabled = enabled;
+    settings.update_notice_enabled = enabled;
     settings::write_settings(&app, settings);
 
     let _ = app.emit(
         "settings-changed",
         serde_json::json!({
-            "setting": "update_checks_enabled",
+            "setting": "update_notice_enabled",
             "value": enabled
         }),
     );

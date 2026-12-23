@@ -1,7 +1,7 @@
 {
   "tray": {
     "settings": "Inställningar...",
-    "checkUpdates": "Sök efter uppdateringar...",
+    "checkUpdates": "Sök efter ny version...",
     "copyLastTranscript": "Kopiera senaste transkriptionen",
     "unloadModel": "Avlasta modell",
     "model": "Modell",
@@ -628,7 +628,18 @@
         "placeholder": "Lägg till ett ord",
         "add": "Lägg till",
         "remove": "Ta bort {{word}}",
-        "duplicate": "\"{{word}}\" finns redan"
+        "duplicate": "\"{{word}}\" finns redan",
+        "share": "Dela ordlistan",
+        "shareDescription": "Spara dina ord i en textfil som kollegor kan läsa in, eller läs in en lista du har fått. Ett ord per rad. Orden läggs till, inget tas bort.",
+        "export": "Spara lista",
+        "import": "Läs in lista",
+        "fileName": "ordlista",
+        "fileType": "Textfil",
+        "imported_one": "1 ord lades till",
+        "imported_other": "{{count}} ord lades till",
+        "importedNone": "Inga nya ord i listan",
+        "importFailed": "Listan kunde inte läsas in",
+        "exportFailed": "Listan kunde inte sparas"
       },
       "voiceActivityDetection": {
         "title": "Röstaktivitetsdetektering",
@@ -779,11 +790,6 @@
         "copied": "Kopierad",
         "lineCount": "{{count}} rader",
         "empty": "Väntar på loggar… Poster visas här när appen skickar dem."
-      },
-      "updateChecks": {
-        "label": "Sök efter uppdateringar",
-        "description": "Sök automatiskt efter nya versioner av Diktett",
-        "lockedDescription": "Inaktiverad av systemkonfiguration (HANDY_DISABLE_UPDATER)"
       },
       "whatsNewPreview": {
         "title": "Förhandsvisa nyheter",
@@ -948,6 +954,11 @@
       "privacy": {
         "title": "Allt stannar på datorn",
         "description": "Ljud och text skickas aldrig till någon extern server. Taligenkänningen körs helt på den här datorn."
+      },
+      "updateNotice": {
+        "label": "Säg till när det finns en ny version",
+        "description": "Diktett frågar GitHub en gång om dagen om det finns en ny version. GitHub ser din IP-adress, men inget ljud och ingen text skickas. Inget laddas ned av sig självt.",
+        "lockedDescription": "Avstängt av din IT-avdelning eller av systemet"
       }
     },
     "appearance": {
@@ -979,18 +990,10 @@
   },
   "footer": {
     "checkingUpdates": "Söker efter uppdateringar...",
-    "updateAvailableShort": "Uppdatering tillgänglig",
-    "upToDate": "Uppdaterad",
-    "updateCheckingDisabled": "Uppdateringskontroll inaktiverad",
-    "downloading": "Laddar ner... {{progress}}%",
-    "installing": "Installerar...",
-    "preparing": "Förbereder...",
-    "checkForUpdates": "Sök efter uppdateringar",
-    "portableUpdateTitle": "Manuell uppdatering krävs",
-    "portableUpdateMessage": "Portabla installationer kan inte uppdateras automatiskt. Ladda ner installeraren för ditt system nedan, kör den och installera i samma mapp — din Data/-mapp (inställningar, modeller, inspelningar) behålls.",
-    "portableUpdateButton": "Ladda ner installeraren",
-    "portableUpdateBrowseMessage": "Portabla installationer kan inte uppdateras automatiskt. Ladda ner den senaste versionen för ditt system från GitHub Releases och installera den i samma mapp — din Data/-mapp (inställningar, modeller, inspelningar) behålls.",
-    "portableUpdateBrowseButton": "Öppna GitHub Releases"
+    "newVersion": "Version {{version}} finns att hämta",
+    "upToDate": "Du har den senaste versionen",
+    "checkFailed": "Kunde inte söka efter ny version",
+    "checkForUpdates": "Sök efter ny version"
   },
   "whatsNew": {
     "title": "Nytt i Diktett v{{version}}"

@@ -428,8 +428,8 @@ pub struct AppSettings {
     pub start_hidden: bool,
     #[serde(default = "default_autostart_enabled")]
     pub autostart_enabled: bool,
-    #[serde(default = "default_update_checks_enabled")]
-    pub update_checks_enabled: bool,
+    #[serde(default = "default_update_notice_enabled")]
+    pub update_notice_enabled: bool,
     #[serde(default = "default_show_whats_new_on_update")]
     pub show_whats_new_on_update: bool,
     /// The app version whose What's New the user has already seen. Fresh installs
@@ -608,8 +608,9 @@ fn default_autostart_enabled() -> bool {
     false
 }
 
-fn default_update_checks_enabled() -> bool {
-    true
+fn default_update_notice_enabled() -> bool {
+    // Opt-in: Diktett promises not to contact the internet on its own.
+    false
 }
 
 fn default_show_whats_new_on_update() -> bool {
@@ -1057,7 +1058,7 @@ pub fn get_default_settings() -> AppSettings {
         sound_theme: default_sound_theme(),
         start_hidden: default_start_hidden(),
         autostart_enabled: default_autostart_enabled(),
-        update_checks_enabled: default_update_checks_enabled(),
+        update_notice_enabled: default_update_notice_enabled(),
         show_whats_new_on_update: default_show_whats_new_on_update(),
         whats_new_last_seen_version: default_whats_new_last_seen_version(),
         selected_model: "".to_string(),
@@ -1446,88 +1447,20 @@ fn os_languages() -> &'static [String] {
     }
 }
 
-/// How this build was packaged, as far as the updater is concerned. Mirrors
-/// the Linux cases of `tauri::utils::platform::BundleType`; `Other` covers
-/// every other stamped type and `None` (at the call site) a binary the bundler
-/// did not stamp, such as a source, AUR or other distro build.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-#[cfg_attr(not(target_os = "linux"), allow(dead_code))]
-enum BundleKind {
-    AppImage,
-    Deb,
-    Rpm,
-    Other,
-}
-
-/// Whether the updater plugin can install an update on Linux. It runs
-/// `dpkg -i` for a deb build, `rpm -U` for an rpm build, and otherwise swaps
-/// the running AppImage. A build with no bundle type, or one whose tool is
-/// missing (the deb repacked for Arch), would only fail after a password
-/// prompt. Pure so it can be tested on any OS.
-#[cfg_attr(not(target_os = "linux"), allow(dead_code))]
-fn linux_self_update_possible(kind: Option<BundleKind>, has_tool: impl Fn(&str) -> bool) -> bool {
-    match kind {
-        Some(BundleKind::AppImage) => true,
-        Some(BundleKind::Deb) => has_tool("dpkg"),
-        Some(BundleKind::Rpm) => has_tool("rpm"),
-        Some(BundleKind::Other) | None => false,
-    }
-}
-
-#[cfg(target_os = "linux")]
-fn self_update_possible() -> bool {
-    use std::os::unix::fs::PermissionsExt;
-    use tauri::utils::config::BundleType;
-    use tauri::utils::platform::bundle_type;
-
-    let kind = bundle_type().map(|b| match b {
-        BundleType::AppImage => BundleKind::AppImage,
-        BundleType::Deb => BundleKind::Deb,
-        BundleType::Rpm => BundleKind::Rpm,
-        _ => BundleKind::Other,
-    });
-    let has_tool = |name: &str| {
-        let path = std::env::var_os("PATH").unwrap_or_default();
-        std::env::split_paths(&path)
-            .chain(["/usr/bin", "/bin", "/usr/sbin", "/sbin"].map(std::path::PathBuf::from))
-            .any(|dir| {
-                std::fs::metadata(dir.join(name))
-                    .map(|m| m.is_file() && m.permissions().mode() & 0o111 != 0)
-                    .unwrap_or(false)
-            })
-    };
-    linux_self_update_possible(kind, has_tool)
-}
-
-#[cfg(not(target_os = "linux"))]
-fn self_update_possible() -> bool {
-    true
-}
-
-/// Update checks are forced off (without touching the persisted setting) when
-/// `HANDY_DISABLE_UPDATER` is set — e.g. by the Nix package, since self-update
-/// can't work against an immutable /nix/store install — or when this build
-/// cannot install its own update (see `linux_self_update_possible`).
-/// Diktett has no update server yet. Handy's would replace this fork with
-/// Handy, so self-update stays off until Diktett publishes its own releases.
-const DIKTETT_UPDATER_ENABLED: bool = false;
-
+/// Update notices are forced off (without touching the persisted setting) when
+/// `HANDY_DISABLE_UPDATER` is set, for example by IT or by the Nix package.
 pub fn update_checks_forced_disabled() -> bool {
     use std::sync::OnceLock;
-    static IS_UPDATER_DISABLED: OnceLock<bool> = OnceLock::new();
-    *IS_UPDATER_DISABLED.get_or_init(|| {
-        !DIKTETT_UPDATER_ENABLED
-            || utils::env_flag_enabled("HANDY_DISABLE_UPDATER")
-            || !self_update_possible()
-    })
+    static IS_DISABLED: OnceLock<bool> = OnceLock::new();
+    *IS_DISABLED.get_or_init(|| utils::env_flag_enabled("HANDY_DISABLE_UPDATER"))
 }
 
-/// Effective updater state: the user's stored preference, overridden to `false`
+/// Effective update notice state: the user's stored preference, overridden to `false`
 /// while `HANDY_DISABLE_UPDATER` is set. Callers deciding whether to actually
-/// check for updates must use this rather than reading `update_checks_enabled`
+/// check for updates must use this rather than reading `update_notice_enabled`
 /// directly, so the forced-off state never leaks into the persisted setting.
 pub fn update_checks_effectively_enabled(settings: &AppSettings) -> bool {
-    settings.update_checks_enabled && !update_checks_forced_disabled()
+    settings.update_notice_enabled && !update_checks_forced_disabled()
 }
 
 pub fn write_settings(app: &AppHandle, settings: AppSettings) {
@@ -1656,7 +1589,7 @@ mod tests {
             "sound_theme": "pop",
             "start_hidden": false,
             "autostart_enabled": true,
-            "update_checks_enabled": true,
+            "update_notice_enabled": true,
             "show_whats_new_on_update": true,
             "whats_new_last_seen_version": "0.9.0",
             "selected_model": "whisper-large-v3-turbo",
@@ -2208,35 +2141,5 @@ mod tests {
         let out = format!("{:?}", map);
         assert!(!out.contains("secret"));
         assert!(out.contains("[REDACTED]"));
-    }
-
-    #[test]
-    fn linux_self_update_possible_depends_on_bundle_and_tool() {
-        let all = |_: &str| true;
-        let none = |_: &str| false;
-        let only = |want: &'static str| move |name: &str| name == want;
-
-        assert!(linux_self_update_possible(Some(BundleKind::AppImage), none));
-        assert!(linux_self_update_possible(Some(BundleKind::Deb), all));
-        assert!(linux_self_update_possible(
-            Some(BundleKind::Deb),
-            only("dpkg")
-        ));
-        assert!(!linux_self_update_possible(Some(BundleKind::Deb), none));
-        assert!(!linux_self_update_possible(
-            Some(BundleKind::Deb),
-            only("rpm")
-        ));
-        assert!(linux_self_update_possible(
-            Some(BundleKind::Rpm),
-            only("rpm")
-        ));
-        assert!(!linux_self_update_possible(Some(BundleKind::Rpm), none));
-        assert!(!linux_self_update_possible(
-            Some(BundleKind::Rpm),
-            only("dpkg")
-        ));
-        assert!(!linux_self_update_possible(Some(BundleKind::Other), all));
-        assert!(!linux_self_update_possible(None, all));
     }
 }

@@ -100,7 +100,7 @@ const settingUpdaters: {
     commands.changeAutostartSetting(value as boolean),
   spoken_languages: (value) =>
     commands.changeSpokenLanguagesSetting(value as string[]),
-  update_checks_enabled: (value) =>
+  update_notice_enabled: (value) =>
     commands.changeUpdateChecksSetting(value as boolean),
   show_whats_new_on_update: (value) =>
     commands.changeShowWhatsNewOnUpdateSetting(value as boolean),

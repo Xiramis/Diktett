@@ -15,19 +15,19 @@ export const UpdateChecksToggle: React.FC<UpdateChecksToggleProps> = ({
   const { t } = useTranslation();
   const { getSetting, updateSetting, isUpdating, updateChecksLocked } =
     useSettings();
-  const updateChecksEnabled = getSetting("update_checks_enabled") ?? true;
+  const updateChecksEnabled = getSetting("update_notice_enabled") ?? false;
 
   return (
     <ToggleSwitch
       checked={updateChecksLocked ? false : updateChecksEnabled}
-      onChange={(enabled) => updateSetting("update_checks_enabled", enabled)}
-      isUpdating={isUpdating("update_checks_enabled")}
+      onChange={(enabled) => updateSetting("update_notice_enabled", enabled)}
+      isUpdating={isUpdating("update_notice_enabled")}
       disabled={updateChecksLocked !== false}
-      label={t("settings.debug.updateChecks.label")}
+      label={t("settings.about.updateNotice.label")}
       description={
         updateChecksLocked
-          ? t("settings.debug.updateChecks.lockedDescription")
-          : t("settings.debug.updateChecks.description")
+          ? t("settings.about.updateNotice.lockedDescription")
+          : t("settings.about.updateNotice.description")
       }
       descriptionMode={descriptionMode}
       grouped={grouped}

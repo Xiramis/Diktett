@@ -14,12 +14,12 @@ Modellerna ligger i `src-tauri/src/catalog/kommun.json`. Filen läses av både
 Rust-sidan (`catalog/mod.rs`) och gränssnittet (`src/lib/models/kommunCatalog.ts`),
 så en modell läggs till på ett enda ställe.
 
-| Modell | Fil (standard) | Storlek | Svenskt fel (FLEURS) | Väntan efter 30 s tal* |
-|---|---|---|---|---|
-| Klang Pianissimo | `pianissimo-sv-Q8_0.gguf` | 740 MB | 6,5 % (Klang) | ca 2 s |
-| KB-Whisper Small | `ggml-model-q5_0.bin` | 175 MB | 7,3 % (KBLab) | ca 5 s |
-| KB-Whisper Base | `ggml-model-q5_0.bin` | 55 MB | 9,1 % (KBLab) | ca 1,5 s |
-| KB-Whisper Medium | `ggml-model-q5_0.bin` | 539 MB | 6,6 % (KBLab) | ca 15 s |
+| Modell            | Fil (standard)            | Storlek | Svenskt fel (FLEURS) | Väntan efter 30 s tal\* |
+| ----------------- | ------------------------- | ------- | -------------------- | ----------------------- |
+| Klang Pianissimo  | `pianissimo-sv-Q8_0.gguf` | 740 MB  | 6,5 % (Klang)        | ca 2 s                  |
+| KB-Whisper Small  | `ggml-model-q5_0.bin`     | 175 MB  | 7,3 % (KBLab)        | ca 5 s                  |
+| KB-Whisper Base   | `ggml-model-q5_0.bin`     | 55 MB   | 9,1 % (KBLab)        | ca 1,5 s                |
+| KB-Whisper Medium | `ggml-model-q5_0.bin`     | 539 MB  | 6,6 % (KBLab)        | ca 15 s                 |
 
 \* Uppskattning från Handys mätningar av basmodellerna (whisper-small osv. och
 parakeet-tdt-0.6b-v3) på en Ryzen 4750U, endast processor. Felsiffrorna kommer
@@ -89,8 +89,8 @@ inklistring) är oförändrat.
 Handy har funktioner som skickar data över nätet eller sparar text på disk.
 De är inte ändrade än:
 
-- Uppdateringskontroll (`tauri-plugin-updater`) och spegelservern
-  `blob.handy.computer` (används inte av de svenska modellerna).
+- Spegelservern `blob.handy.computer`: reserv om Hugging Face inte svarar.
+  Används inte av de svenska modellerna.
 - Efterbearbetning med språkmodell (`llm_client.rs`): ska tas bort helt.
 - Historiken (`managers/history.rs`) sparar transkriberingar i SQLite: ska
   stängas av eller bara finnas i minnet.

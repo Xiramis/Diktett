@@ -58,6 +58,9 @@ jobs:
       - name: Test keyboard utilities
         run: bun run test:keyboard
 
+      - name: Test word list import
+        run: bun run test:word-list
+
       - name: Run ESLint
         run: bun run lint
 

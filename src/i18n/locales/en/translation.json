@@ -1,7 +1,7 @@
 {
   "tray": {
     "settings": "Settings...",
-    "checkUpdates": "Check for Updates...",
+    "checkUpdates": "Check for New Version...",
     "copyLastTranscript": "Copy Last Transcript",
     "unloadModel": "Unload Model",
     "model": "Model",
@@ -628,7 +628,18 @@
         "placeholder": "Add a word",
         "add": "Add",
         "remove": "Remove {{word}}",
-        "duplicate": "\"{{word}}\" already exists"
+        "duplicate": "\"{{word}}\" already exists",
+        "share": "Share the word list",
+        "shareDescription": "Save your words to a text file that colleagues can import, or import a list you were given. One word per line. Words are added, nothing is removed.",
+        "export": "Save list",
+        "import": "Import list",
+        "fileName": "word-list",
+        "fileType": "Text file",
+        "imported_one": "1 word was added",
+        "imported_other": "{{count}} words were added",
+        "importedNone": "No new words in the list",
+        "importFailed": "Couldn't import the list",
+        "exportFailed": "Couldn't save the list"
       },
       "voiceActivityDetection": {
         "title": "Voice Activity Detection",
@@ -779,11 +790,6 @@
         "copied": "Copied",
         "lineCount": "{{count}} lines",
         "empty": "Waiting for logs… Entries appear here as the app emits them."
-      },
-      "updateChecks": {
-        "label": "Check for Updates",
-        "description": "Automatically check for new versions of Diktett",
-        "lockedDescription": "Disabled by system configuration (HANDY_DISABLE_UPDATER)"
       },
       "whatsNewPreview": {
         "title": "Preview What's New",
@@ -948,6 +954,11 @@
       "privacy": {
         "title": "Everything stays on this computer",
         "description": "Audio and text are never sent to an external server. Speech recognition runs entirely on this computer."
+      },
+      "updateNotice": {
+        "label": "Tell me when there is a new version",
+        "description": "Diktett asks GitHub once a day whether there is a new version. GitHub sees your IP address, but no audio or text is sent. Nothing is downloaded by itself.",
+        "lockedDescription": "Turned off by your IT department or by the system"
       }
     },
     "appearance": {
@@ -979,18 +990,10 @@
   },
   "footer": {
     "checkingUpdates": "Checking for updates...",
-    "updateAvailableShort": "Update available",
-    "upToDate": "Up to date",
-    "updateCheckingDisabled": "Update Checking Disabled",
-    "downloading": "Downloading... {{progress}}%",
-    "installing": "Installing...",
-    "preparing": "Preparing...",
-    "checkForUpdates": "Check for updates",
-    "portableUpdateTitle": "Manual update required",
-    "portableUpdateMessage": "Portable installs cannot be updated automatically. Download the installer for your system below, run it, and install to the same folder — your Data/ folder (settings, models, recordings) is kept in place.",
-    "portableUpdateButton": "Download installer",
-    "portableUpdateBrowseMessage": "Portable installs cannot be updated automatically. Download the latest version for your system from GitHub Releases and install it to the same folder — your Data/ folder (settings, models, recordings) is kept in place.",
-    "portableUpdateBrowseButton": "Open GitHub Releases"
+    "newVersion": "Version {{version}} is available",
+    "upToDate": "You have the latest version",
+    "checkFailed": "Couldn't check for a new version",
+    "checkForUpdates": "Check for new version"
   },
   "whatsNew": {
     "title": "New in Diktett v{{version}}"

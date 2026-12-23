@@ -7,6 +7,7 @@ import { SettingContainer } from "../../ui/SettingContainer";
 import { AppDataDirectory } from "../AppDataDirectory";
 import { AppLanguageSelector } from "../AppLanguageSelector";
 import { LogDirectory } from "../debug";
+import { UpdateChecksToggle } from "../UpdateChecksToggle";
 
 const ACKNOWLEDGMENTS = ["handy", "kbWhisper", "pianissimo", "ggml"] as const;
 
@@ -49,6 +50,7 @@ export const AboutSettings: React.FC = () => {
             <span className="text-sm font-mono">v{version}</span>
           )}
         </SettingContainer>
+        <UpdateChecksToggle descriptionMode="inline" grouped={true} />
         <AppDataDirectory descriptionMode="tooltip" grouped={true} />
         <LogDirectory grouped={true} />
       </SettingsGroup>

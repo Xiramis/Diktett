@@ -20,7 +20,7 @@ const Footer: React.FC<FooterProps> = ({ onShowHistory }) => {
         setVersion(appVersion);
       } catch (error) {
         console.error("Failed to get app version:", error);
-        setVersion("0.1.2");
+        setVersion("");
       }
     };
 
@@ -39,7 +39,6 @@ const Footer: React.FC<FooterProps> = ({ onShowHistory }) => {
           {/* Update Status */}
           <div className="flex items-center gap-1">
             <UpdateChecker />
-            <span>•</span>
             {/* eslint-disable-next-line i18next/no-literal-string */}
             <span>v{version}</span>
           </div>

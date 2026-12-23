@@ -3,6 +3,11 @@ import { useTranslation } from "react-i18next";
 import { notify } from "@/stores/noticeStore";
 import { useSettings } from "../../hooks/useSettings";
 import { isComposingKeyEvent } from "../../lib/utils/keyboard";
+import {
+  exportWordList,
+  importWordList,
+  normalizeCustomWord,
+} from "@/lib/wordList";
 import { Input } from "../ui/Input";
 import { Button } from "../ui/Button";
 import { SettingContainer } from "../ui/SettingContainer";
@@ -12,17 +17,12 @@ interface CustomWordsProps {
   grouped?: boolean;
 }
 
-const normalizeCustomWord = (word: string) =>
-  word
-    .replace(/[<>"']/g, "")
-    .replace(/\s+/g, " ")
-    .trim();
-
 export const CustomWords: React.FC<CustomWordsProps> = React.memo(
   ({ descriptionMode = "tooltip", grouped = false }) => {
     const { t } = useTranslation();
     const { getSetting, updateSetting, isUpdating } = useSettings();
     const [newWord, setNewWord] = useState("");
+    const [importResult, setImportResult] = useState("");
     const customWords = getSetting("custom_words") || [];
     const normalizedWord = normalizeCustomWord(newWord);
 
@@ -38,6 +38,42 @@ export const CustomWords: React.FC<CustomWordsProps> = React.memo(
         }
         updateSetting("custom_words", [...customWords, normalizedWord]);
         setNewWord("");
+      }
+    };
+
+    const handleExport = async () => {
+      try {
+        await exportWordList(customWords, {
+          fileName: t("settings.advanced.customWords.fileName"),
+          fileType: t("settings.advanced.customWords.fileType"),
+        });
+      } catch (error) {
+        console.error("Failed to export word list:", error);
+        notify({ title: t("settings.advanced.customWords.exportFailed") });
+      }
+    };
+
+    const handleImport = async () => {
+      setImportResult("");
+      try {
+        const added = await importWordList(
+          customWords,
+          t("settings.advanced.customWords.fileType"),
+        );
+        if (added === null) return;
+        if (added.length > 0) {
+          await updateSetting("custom_words", [...customWords, ...added]);
+        }
+        setImportResult(
+          added.length > 0
+            ? t("settings.advanced.customWords.imported", {
+                count: added.length,
+              })
+            : t("settings.advanced.customWords.importedNone"),
+        );
+      } catch (error) {
+        console.error("Failed to import word list:", error);
+        notify({ title: t("settings.advanced.customWords.importFailed") });
       }
     };
 
@@ -121,6 +157,37 @@ export const CustomWords: React.FC<CustomWordsProps> = React.memo(
             ))}
           </div>
         )}
+        <SettingContainer
+          title={t("settings.advanced.customWords.share")}
+          description={t("settings.advanced.customWords.shareDescription")}
+          descriptionMode={descriptionMode}
+          grouped={grouped}
+        >
+          <div className="flex items-center gap-2">
+            <Button
+              onClick={handleImport}
+              disabled={isUpdating("custom_words")}
+              variant="secondary"
+              size="md"
+            >
+              {t("settings.advanced.customWords.import")}
+            </Button>
+            <Button
+              onClick={handleExport}
+              disabled={customWords.length === 0}
+              variant="secondary"
+              size="md"
+            >
+              {t("settings.advanced.customWords.export")}
+            </Button>
+          </div>
+        </SettingContainer>
+        <p
+          role="status"
+          className={`text-sm text-ink-2 ${importResult ? "px-5 py-2" : ""}`}
+        >
+          {importResult}
+        </p>
       </>
     );
   },

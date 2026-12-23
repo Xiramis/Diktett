@@ -31,13 +31,13 @@ Första gången du startar Diktett väljer du språk och laddar ned en röstmode
 
 Du väljer en eller flera modeller och byter när du vill. Modellerna laddas ned en gång, och varje fil kontrolleras mot en kontrollsumma.
 
-| Modell | Språk | Storlek | Passar för |
-| --- | --- | --- | --- |
-| Klang Pianissimo | Svenska | ca 740 MB | Rekommenderas. Snabb och träffsäker, tränad på cirka 50 000 timmar svenskt tal. |
-| KB-Whisper Small | Svenska | ca 170 MB | Bra balans för vanliga arbetsdatorer. |
-| KB-Whisper Base | Svenska | ca 55 MB | De svagaste datorerna. Gör fler fel. |
-| KB-Whisper Medium | Svenska | ca 540 MB | Högst träffsäkerhet, kräver en snabbare dator. |
-| Parakeet V3, Whisper Turbo m.fl. | Många språk | varierar | Om du pratar flera språk, till exempel svenska och engelska. |
+| Modell                           | Språk       | Storlek   | Passar för                                                                      |
+| -------------------------------- | ----------- | --------- | ------------------------------------------------------------------------------- |
+| Klang Pianissimo                 | Svenska     | ca 740 MB | Rekommenderas. Snabb och träffsäker, tränad på cirka 50 000 timmar svenskt tal. |
+| KB-Whisper Small                 | Svenska     | ca 170 MB | Bra balans för vanliga arbetsdatorer.                                           |
+| KB-Whisper Base                  | Svenska     | ca 55 MB  | De svagaste datorerna. Gör fler fel.                                            |
+| KB-Whisper Medium                | Svenska     | ca 540 MB | Högst träffsäkerhet, kräver en snabbare dator.                                  |
+| Parakeet V3, Whisper Turbo m.fl. | Många språk | varierar  | Om du pratar flera språk, till exempel svenska och engelska.                    |
 
 ## Fler funktioner
 
@@ -48,7 +48,11 @@ Du väljer en eller flera modeller och byter när du vill. Modellerna laddas ned
 
 ## Installera
 
-Färdiga installationsfiler byggs automatiskt under [Actions](../../actions) (välj senaste körningen av "Bygg Windows", "Bygg Mac" eller "Bygg Linux" och ladda ned filen under *Artifacts*). Programmet är ännu inte kodsignerat, så Windows kan visa en varning första gången: välj **Mer info → Kör ändå**.
+Ladda ned senaste versionen under [Releases](../../releases/latest): `-setup.exe` för Windows, `.dmg` för Mac med Apple-chip. `SHA256SUMS.txt` innehåller kontrollsummor. Finns det ingen version där ännu ligger testbyggen under [Actions](../../actions).
+
+Diktett uppdaterar sig inte av sig självt. Under **Om** kan du slå på en avisering som säger till när det finns en ny version.
+
+Fungerar något inte? Se [hjälpsidan](docs/hjalp.md).
 
 ## Bygga själv
 

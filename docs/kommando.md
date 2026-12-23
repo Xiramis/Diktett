@@ -65,7 +65,7 @@ open ~/Library/Application\ Support/se.diktett.app
 
 ```bash
 bun run lint                 # letar fel i koden
-bun run check:translations   # kollar att alla språk har alla texter
+bun run check:translations   # kollar att svenskan och engelskan har samma texter
 ```
 
 ## Bygga en riktig app
@@ -75,6 +75,10 @@ bun run tauri build
 ```
 
 Färdiga filer hamnar i `src-tauri/target/release/bundle/` som `Diktett.app` och en `.dmg`. Appen är inte signerad än, så första gången öppnar du den med högerklick → Öppna. Windows-versionen byggs via GitHub.
+
+## Släppa en version
+
+Se [slappa-version.md](slappa-version.md).
 
 ## Översättning
 
