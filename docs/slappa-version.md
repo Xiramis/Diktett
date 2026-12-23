@@ -10,10 +10,10 @@
    git push
    ```
 
-2. Gå till **Actions → Släpp version → Run workflow**. Räkna med ungefär en timme.
+2. Gå till **Actions → Släpp version → Run workflow**. Windows, Mac och Linux byggs på en gång. Räkna med ungefär en timme.
 3. Gå till **Releases** i repot. Där ligger ett utkast med installationsfilerna och `SHA256SUMS.txt`. Bara du ser det.
 4. Ladda ned filerna och testa dem.
-5. Öppna utkastet, skriv vad som är nytt och klicka på **Publish release**.
+5. Öppna utkastet och skriv vad som är nytt. Ta bort raden om att Windows-versionen inte är provad när det inte längre stämmer, även i `docs/versionstext.md`. Klicka sedan på **Publish release**.
 
 När du har publicerat får de som har slagit på aviseringen veta att versionen finns, inom ett dygn. Bocka inte i _Set as a pre-release_, för då skickas ingen avisering.
 

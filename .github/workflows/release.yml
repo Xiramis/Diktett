@@ -17,9 +17,9 @@ on:
         type: boolean
         default: false
       linux:
-        description: "Bygg även för Linux"
+        description: "Ta med Linux"
         type: boolean
-        default: false
+        default: true
 
 concurrency:
   group: release
@@ -165,13 +165,19 @@ jobs:
           path: artifacts
 
       - name: Samla filerna och räkna ut kontrollsummor
+        env:
+          LINUX: ${{ inputs.linux }}
         run: |
           set -euo pipefail
           mkdir release
           find artifacts -type f \( -name '*.msi' -o -name '*-setup.exe' -o -name '*.dmg' \
             -o -name '*.deb' -o -name '*.rpm' -o -name '*.AppImage' \) -exec cp -v {} release/ \;
           cd release
-          for pattern in '*-setup.exe' '*.msi' '*.dmg'; do
+          patterns=('*-setup.exe' '*.msi' '*.dmg')
+          if [ "$LINUX" = "true" ]; then
+            patterns+=('*.deb' '*.rpm' '*.AppImage')
+          fi
+          for pattern in "${patterns[@]}"; do
             compgen -G "$pattern" >/dev/null || { echo "::error::Saknar $pattern"; exit 1; }
           done
           sha256sum -- * > ../SHA256SUMS.txt

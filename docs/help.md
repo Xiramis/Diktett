@@ -22,7 +22,7 @@ The warning in Diktett goes away by itself once the shortcut works again.
 
 ## Diktett on Linux
 
-The Linux version is less tested than the Windows and Mac versions.
+The Linux version has not been tested much yet.
 
 ### The text isn't pasted
 

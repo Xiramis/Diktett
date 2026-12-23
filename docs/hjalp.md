@@ -22,7 +22,7 @@ Varningen i Diktett försvinner av sig själv när kortkommandot fungerar igen.
 
 ## Diktett på Linux
 
-Linux-versionen är inte lika väl testad som versionerna för Windows och Mac.
+Linux-versionen är ännu inte särskilt väl testad.
 
 ### Texten klistras inte in
 
