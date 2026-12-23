@@ -2,7 +2,8 @@ name: "Bygg Windows"
 
 # Körs vid varje push till main och när man startar den för hand under
 # Actions. Installationsfilerna (.msi och -setup.exe) sparas i 30 dagar
-# under körningen (Artifacts). Ingen kodsignering ännu.
+# under körningen (Artifacts). Testbygge utan signering: riktiga
+# versioner görs med "Släpp version".
 
 on:
   push:

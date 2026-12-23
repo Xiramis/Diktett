@@ -49,7 +49,7 @@ on:
         default: false
 
 env:
-  TSC_VERSION: "0.9.0"
+  ASC_VERSION: "0.12.0"
 
 jobs:
   build:
@@ -158,17 +158,35 @@ jobs:
           version: 1.4.309.0
           cache: true
 
-      - name: Cache trusted-signing-cli
+      - name: Cache artifact-signing-cli
         if: contains(inputs.platform, 'windows') && inputs.sign-binaries
-        id: cache-tsc
+        id: cache-asc
         uses: actions/cache@v5
         with:
-          path: ~/.cargo/bin/trusted-signing-cli*
-          key: trusted-signing-cli-${{ env.TSC_VERSION }}-${{ runner.os }}-${{ runner.arch }}
+          path: ~/.cargo/bin/artifact-signing-cli*
+          key: artifact-signing-cli-${{ env.ASC_VERSION }}-${{ runner.os }}-${{ runner.arch }}
 
-      - name: Install trusted-signing-cli
-        if: contains(inputs.platform, 'windows') && inputs.sign-binaries && steps.cache-tsc.outputs.cache-hit != 'true'
-        run: cargo install --locked --force trusted-signing-cli@${{ env.TSC_VERSION }}
+      - name: Install artifact-signing-cli
+        if: contains(inputs.platform, 'windows') && inputs.sign-binaries && steps.cache-asc.outputs.cache-hit != 'true'
+        run: cargo install --locked --force artifact-signing-cli@${{ env.ASC_VERSION }}
+
+      # Tauri signs the app, its DLLs and both installers with this command.
+      # Tauri merges tauri.windows.conf.json into the main config on Windows.
+      # The account name and profile are not secret, so they are variables.
+      - name: Configure Windows signing
+        if: contains(inputs.platform, 'windows') && inputs.sign-binaries
+        shell: pwsh
+        env:
+          ENDPOINT: ${{ vars.AZURE_SIGNING_ENDPOINT }}
+          ACCOUNT: ${{ vars.AZURE_SIGNING_ACCOUNT }}
+          PROFILE: ${{ vars.AZURE_SIGNING_PROFILE }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $path = "src-tauri/tauri.windows.conf.json"
+          $config = Get-Content $path -Raw | ConvertFrom-Json
+          $sign = @{ signCommand = "artifact-signing-cli -e $env:ENDPOINT -a $env:ACCOUNT -c $env:PROFILE -d Diktett %1" }
+          $config.bundle | Add-Member -NotePropertyName windows -NotePropertyValue $sign
+          $config | ConvertTo-Json -Depth 10 | Set-Content $path
 
       - name: Prepare Vulkan SDK for Ubuntu 24.04
         if: contains(inputs.platform, 'ubuntu-24.04') && !contains(inputs.platform, 'arm')
@@ -218,8 +236,9 @@ jobs:
         env:
           APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
           APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
-          KEYCHAIN_PASSWORD: ${{ secrets.KEYCHAIN_PASSWORD }}
         run: |
+          # Only protects the temporary keychain on this runner.
+          KEYCHAIN_PASSWORD="$(openssl rand -hex 16)"
           echo $APPLE_CERTIFICATE | base64 --decode > certificate.p12
           security create-keychain -p "$KEYCHAIN_PASSWORD" build.keychain
           security default-keychain -s build.keychain
@@ -446,7 +465,6 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           APPLE_ID: ${{ inputs.sign-binaries && secrets.APPLE_ID || '' }}
-          APPLE_ID_PASSWORD: ${{ inputs.sign-binaries && secrets.APPLE_ID_PASSWORD || '' }}
           APPLE_PASSWORD: ${{ inputs.sign-binaries && secrets.APPLE_PASSWORD || '' }}
           APPLE_TEAM_ID: ${{ inputs.sign-binaries && secrets.APPLE_TEAM_ID || '' }}
           APPLE_CERTIFICATE: ${{ inputs.sign-binaries && secrets.APPLE_CERTIFICATE || '' }}
@@ -455,8 +473,6 @@ jobs:
           AZURE_CLIENT_ID: ${{ inputs.sign-binaries && secrets.AZURE_CLIENT_ID || '' }}
           AZURE_CLIENT_SECRET: ${{ inputs.sign-binaries && secrets.AZURE_CLIENT_SECRET || '' }}
           AZURE_TENANT_ID: ${{ inputs.sign-binaries && secrets.AZURE_TENANT_ID || '' }}
-          TAURI_SIGNING_PRIVATE_KEY: ${{ inputs.sign-binaries && secrets.TAURI_SIGNING_PRIVATE_KEY || '' }}
-          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ inputs.sign-binaries && secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD || '' }}
           # The Vulkan loader and Wayland client library must come from the host
           # graphics stack. Bundling Ubuntu's copies ahead of the system libraries can
           # prevent a newer distro's Vulkan ICD or Mesa stack from loading.
@@ -507,6 +523,15 @@ jobs:
               exit 1
             fi
           )
+
+      # Fail here rather than publish a Mac app that Gatekeeper refuses to open.
+      - name: Verify signature and notarization (macOS)
+        if: inputs.sign-binaries && contains(inputs.platform, 'macos')
+        run: |
+          APP="src-tauri/target/${{ inputs.target }}/${{ steps.build-profile.outputs.profile }}/bundle/macos/Diktett.app"
+          codesign --verify --deep --strict --verbose=2 "$APP"
+          xcrun stapler validate "$APP"
+          spctl --assess --type execute --verbose=2 "$APP"
 
       - name: Upload artifacts (macOS)
         if: inputs.upload-artifacts && contains(inputs.platform, 'macos')
@@ -802,6 +827,18 @@ jobs:
             }
             Assert-PackageContents -Root $installDir -Label "Installed MSI"
             Remove-Item -Recurse -Force $installDir
+          }
+
+      - name: Verify signatures (Windows)
+        if: inputs.sign-binaries && contains(inputs.platform, 'windows')
+        shell: pwsh
+        run: |
+          $files = Get-ChildItem "src-tauri/target" -Recurse -Include *.msi, *-setup.exe
+          if (-not $files) { throw "No installers found" }
+          foreach ($file in $files) {
+            $signature = Get-AuthenticodeSignature $file.FullName
+            Write-Host "$($file.Name): $($signature.Status) $($signature.SignerCertificate.Subject)"
+            if ($signature.Status -ne 'Valid') { throw "$($file.Name) is not validly signed" }
           }
 
       - name: Upload artifacts (Windows)

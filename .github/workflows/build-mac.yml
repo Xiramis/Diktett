@@ -1,8 +1,8 @@
 name: "Bygg Mac"
 
 # Startas för hand under Actions. Bygger för Mac med Apple-chip (M1 och
-# senare). Appen är inte signerad, så första gången öppnar man den med
-# högerklick → Öppna.
+# senare). Testbygge utan signering. Signerade versioner görs med
+# "Släpp version".
 
 on:
   workflow_dispatch:
