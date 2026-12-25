@@ -3,7 +3,7 @@ name: "Släpp version"
 # Startas för hand under Actions. Bygger alla installationsfiler, räknar ut
 # kontrollsummor och lägger allt i ett UTKAST under Releases. Inget syns för
 # andra förrän du själv öppnar utkastet och klickar på Publish release.
-# Hela gången står i docs/slappa-version.md.
+# Texten i utkastet kommer från docs/versionstext.md.
 
 on:
   workflow_dispatch:
@@ -74,7 +74,7 @@ jobs:
             [ -n "${!name}" ] || missing="$missing $name"
           done
           if [ -n "$missing" ]; then
-            echo "::error::Saknas under Settings → Secrets and variables → Actions:$missing. Se docs/slappa-version.md."
+            echo "::error::Saknas under Settings → Secrets and variables → Actions:$missing."
             exit 1
           fi
 
@@ -93,7 +93,7 @@ jobs:
             [ -n "${!name}" ] || missing="$missing $name"
           done
           if [ -n "$missing" ]; then
-            echo "::error::Saknas under Settings → Secrets and variables → Actions:$missing. Se docs/slappa-version.md."
+            echo "::error::Saknas under Settings → Secrets and variables → Actions:$missing."
             exit 1
           fi
 

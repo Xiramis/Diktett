@@ -56,7 +56,7 @@ Fungerar något inte? Se [hjälpsidan](docs/hjalp.md).
 
 ## Bygga själv
 
-Se [docs/kommando.md](docs/kommando.md) för de vanligaste kommandona och [BUILD.md](BUILD.md) för vad som behöver installeras. Kort version:
+Se [BUILD.md](BUILD.md) för vad som behöver installeras och [docs/modeller.md](docs/modeller.md) för hur röstmodellerna läggs in. Kort version:
 
 ```bash
 bun install
