@@ -6,7 +6,7 @@
 
 <p align="center"><strong>Tal till text på svenska som stannar på din dator.</strong></p>
 
-Diktett är ett litet program för Windows, Mac och Linux som skriver det du säger, i vilket program som helst: Treserva, Word, webbläsaren eller mejlet. Håll ned ett kortkommando, prata och släpp. Texten hamnar där markören står.
+Diktett är ett litet program för Mac och Linux, och snart Windows, som skriver det du säger, i vilket program som helst: Treserva, Word, webbläsaren eller mejlet. Håll ned ett kortkommando, prata och släpp. Texten hamnar där markören står.
 
 Diktett är gjort i första hand som stöd för personer med dyslexi, men passar alla som hellre pratar än skriver.
 
@@ -48,7 +48,7 @@ Du väljer en eller flera modeller och byter när du vill. Modellerna laddas ned
 
 ## Installera
 
-Ladda ned senaste versionen under [Releases](../../releases/latest): `-setup.exe` för Windows, `.dmg` för Mac med Apple-chip och `.deb`, `.rpm` eller `.AppImage` för Linux. `SHA256SUMS.txt` innehåller kontrollsummor. Finns det ingen version där ännu ligger testbyggen under [Actions](../../actions).
+Ladda ned senaste versionen under [Releases](../../releases/latest): `.dmg` för Mac med Apple-chip och `.deb`, `.rpm` eller `.AppImage` för Linux. Windows-versionen kommer senare. `SHA256SUMS.txt` innehåller kontrollsummor. Finns det ingen version där ännu ligger testbyggen under [Actions](../../actions).
 
 Diktett uppdaterar sig inte av sig självt. Under **Om** kan du slå på en avisering som säger till när det finns en ny version.
 
@@ -71,4 +71,4 @@ Diktett bygger på [Handy](https://github.com/cjpais/Handy) av CJ Pais, ett öpp
 
 ---
 
-**In English:** Diktett is a local, offline speech-to-text app for Windows, macOS and Linux, focused on Swedish and built as an accessibility aid for people with dyslexia. Audio never leaves the computer. It is a fork of [Handy](https://github.com/cjpais/Handy) and released under the MIT license.
+**In English:** Diktett is a local, offline speech-to-text app for macOS and Linux (Windows coming later), focused on Swedish and built as an accessibility aid for people with dyslexia. Audio never leaves the computer. It is a fork of [Handy](https://github.com/cjpais/Handy) and released under the MIT license.

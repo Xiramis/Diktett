@@ -12,6 +12,10 @@ on:
         description: "Signera och notarisera Mac-versionen (kräver Apple-hemligheterna)"
         type: boolean
         default: true
+      windows:
+        description: "Ta med Windows"
+        type: boolean
+        default: false
       signera_windows:
         description: "Signera Windows-versionen (kräver Azure Artifact Signing)"
         type: boolean
@@ -75,7 +79,7 @@ jobs:
           fi
 
       - name: Kontrollera Azure-uppgifterna
-        if: inputs.signera_windows
+        if: inputs.windows && inputs.signera_windows
         env:
           AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
           AZURE_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
@@ -95,6 +99,7 @@ jobs:
 
   windows:
     needs: check
+    if: inputs.windows
     permissions:
       contents: write
     uses: ./.github/workflows/build.yml
@@ -148,7 +153,7 @@ jobs:
   release:
     name: "Skapa utkast"
     needs: [check, windows, mac, linux]
-    if: ${{ !cancelled() && needs.windows.result == 'success' && needs.mac.result == 'success' && (needs.linux.result == 'success' || needs.linux.result == 'skipped') }}
+    if: ${{ !cancelled() && (needs.windows.result == 'success' || needs.windows.result == 'skipped') && needs.mac.result == 'success' && (needs.linux.result == 'success' || needs.linux.result == 'skipped') }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -167,13 +172,17 @@ jobs:
       - name: Samla filerna och räkna ut kontrollsummor
         env:
           LINUX: ${{ inputs.linux }}
+          WINDOWS: ${{ inputs.windows }}
         run: |
           set -euo pipefail
           mkdir release
           find artifacts -type f \( -name '*.msi' -o -name '*-setup.exe' -o -name '*.dmg' \
             -o -name '*.deb' -o -name '*.rpm' -o -name '*.AppImage' \) -exec cp -v {} release/ \;
           cd release
-          patterns=('*-setup.exe' '*.msi' '*.dmg')
+          patterns=('*.dmg')
+          if [ "$WINDOWS" = "true" ]; then
+            patterns+=('*-setup.exe' '*.msi')
+          fi
           if [ "$LINUX" = "true" ]; then
             patterns+=('*.deb' '*.rpm' '*.AppImage')
           fi
@@ -187,12 +196,15 @@ jobs:
       - name: Skapa utkastet
         env:
           MAC_SIGNED: ${{ inputs.signera_mac }}
+          WINDOWS: ${{ inputs.windows }}
           WINDOWS_SIGNED: ${{ inputs.signera_windows }}
         run: |
           set -euo pipefail
           {
             cat docs/versionstext.md
-            if [ "$WINDOWS_SIGNED" != "true" ]; then
+            if [ "$WINDOWS" != "true" ]; then
+              printf '\n**Windows:** kommer i en senare version.\n'
+            elif [ "$WINDOWS_SIGNED" != "true" ]; then
               printf '\n**Windows:** programmet är inte kodsignerat ännu, så Windows varnar första gången. Välj *Mer info → Kör ändå*.\n'
             fi
             if [ "$MAC_SIGNED" != "true" ]; then

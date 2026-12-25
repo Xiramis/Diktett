@@ -2,7 +2,7 @@
 
 ## Varje gång
 
-1. Höj versionen. Numret måste vara högre än det förra, annars får användarna ingen avisering.
+1. Höj versionen. Hoppa över det här första gången, för numret står redan på 0.1.0. Numret måste vara högre än det förra, annars får användarna ingen avisering.
 
    ```bash
    bun run version 0.2.0
@@ -10,10 +10,10 @@
    git push
    ```
 
-2. Gå till **Actions → Släpp version → Run workflow**. Windows, Mac och Linux byggs på en gång. Räkna med ungefär en timme.
+2. Gå till **Actions → Släpp version → Run workflow**. Mac och Linux är ibockade från början. Bocka i _Ta med Windows_ när Windows-versionen ska släppas. Räkna med ungefär en timme.
 3. Gå till **Releases** i repot. Där ligger ett utkast med installationsfilerna och `SHA256SUMS.txt`. Bara du ser det.
 4. Ladda ned filerna och testa dem.
-5. Öppna utkastet och skriv vad som är nytt. Ta bort raden om att Windows-versionen inte är provad när det inte längre stämmer, även i `docs/versionstext.md`. Klicka sedan på **Publish release**.
+5. Öppna utkastet och skriv vad som är nytt. Texten kommer från `docs/versionstext.md`, så ändra gärna där före nästa version. När Windows är med ska filerna för Windows också stå där (`-setup.exe`, och `.msi` för IT-avdelningar). Klicka sedan på **Publish release**.
 
 När du har publicerat får de som har slagit på aviseringen veta att versionen finns, inom ett dygn. Bocka inte i _Set as a pre-release_, för då skickas ingen avisering.
 
@@ -54,4 +54,4 @@ När kontot är godkänt läggs de här in på samma ställe på GitHub:
 - **Secrets:** `AZURE_CLIENT_ID`, `AZURE_CLIENT_SECRET`, `AZURE_TENANT_ID`
 - **Variables:** `AZURE_SIGNING_ENDPOINT`, `AZURE_SIGNING_ACCOUNT`, `AZURE_SIGNING_PROFILE`
 
-Bocka sedan i **Signera Windows-versionen** när du startar _Släpp version_.
+Bocka sedan i **Ta med Windows** och **Signera Windows-versionen** när du startar _Släpp version_.
